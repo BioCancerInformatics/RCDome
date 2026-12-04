@@ -31,6 +31,7 @@ The **dome** is RCDome's visual signature. Its cupola rim carries the 53 canonic
 | Canonicalized RCD-related entities | **53** (from 62 original name strings) |
 | Source databases and resources | **20** |
 | Independent analyses | **4** — DeepSeek · Elicit · Consensus · **Evidence-first adjudication** |
+| Mechanistically involved (evidence-first) | **3,500** (16.2%) |
 | Executors / regulators / markers / unresolved | 139 / 3,352 / 76 / 17,939 |
 | Direction (promotes / protects) | 1,884 / 1,497 |
 | PMID titles verified against PubMed | **10,141 / 10,141 (100%)** |
