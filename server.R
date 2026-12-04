@@ -68,7 +68,7 @@ server <- function(input, output, session) {
     shinyjs::runjs("document.getElementById('evidence_drawer').style.display='block';")
   })
 
-  # ── Chat module (RCDchat tab) — standalone (context wired to V027 later) ──
+  # ── Chat module (RCDchat tab) — standalone (context wired to V028 later) ──
   # ── Digital Molecular RCD Board (synthesis) + nested RCDome Q&A AI submodule ──
   board_reactive <- reactiveVal(NULL)
   mod_board_server("board", board_reactive)
@@ -644,7 +644,7 @@ server <- function(input, output, session) {
     )
 
     # ── Status-aware adjudication block (all rows) ──────────────────────
-    status <- f(r$decision_status)
+    status <- f(r$decision_status_v22)
     has_axis <- !is.null(extra) && !is.null(extra$axis) && nzchar(extra$axis)
     axis_label <- if (has_axis) {
       switch(extra$axis, direction = "Direction", role = "Role", mechanistic = "Mechanistic", extra$axis)
@@ -666,7 +666,7 @@ server <- function(input, output, session) {
       sprintf("<span style='display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;background:%s;margin-right:6px;'>%s</span>", col, txt)
     }
 
-    fin_val <- switch(axis_key, role = f(r$final_role), direction = f(r$final_direction), f(r$final_mechanistic))
+    fin_val <- switch(axis_key, role = f(r$final_role_v22), direction = f(r$final_direction_v22), f(r$final_mechanistic_v22))
     fin_map <- switch(axis_key,
       role = c(EXECUTOR = "#E53935", REGULATOR = "#3949AB", MARKER = "#00897B", UNCERTAIN = "#9E9E9E"),
       direction = c(PROMOTES = "#2E7D32", PROTECTS = "#1565C0", UNCLEAR = "#757575"),
@@ -676,7 +676,7 @@ server <- function(input, output, session) {
     cur1 <- ext_lab(r$curator_1_verdict)
     cur2 <- ext_lab(r$curator_2_verdict)
 
-    ev_txt <- f(r$deciding_evidence)
+    ev_txt <- f(r$deciding_evidence_v22)
     if (ev_txt != "—" && nchar(ev_txt) > 380) ev_txt <- paste0(substr(ev_txt, 1, 380), "…")
 
     adj_html <- ""
@@ -715,11 +715,11 @@ server <- function(input, output, session) {
       adj_html <- paste0(
         votes_html,
         "<div style='margin-top:14px;padding:12px 14px;background:#0b1020;border-radius:8px;font-size:13px;color:#fff;'><strong style='color:#fbbf24;'>Human adjudication (evidence-first):</strong> ",
-        vbadge(f(r$final_mechanistic), fcol(f(r$final_mechanistic), mech_map3)), " <span style='color:#78716c;'>\u00b7</span> ",
-        vbadge(f(r$final_role), fcol(f(r$final_role), role_col)), " <span style='color:#78716c;'>\u00b7</span> ",
-        vbadge(f(r$final_direction), fcol(f(r$final_direction), dir_col)),
+        vbadge(f(r$final_mechanistic_v22), fcol(f(r$final_mechanistic_v22), mech_map3)), " <span style='color:#78716c;'>\u00b7</span> ",
+        vbadge(f(r$final_role_v22), fcol(f(r$final_role_v22), role_col)), " <span style='color:#78716c;'>\u00b7</span> ",
+        vbadge(f(r$final_direction_v22), fcol(f(r$final_direction_v22), dir_col)),
         "<div style='color:#d6d3d1;margin-top:6px;font-size:12px;'>", htmltools::htmlEscape(ev_txt), "</div>",
-        "<div style='color:#a8a29e;margin-top:4px;font-size:11px;'>decision_status: ", htmltools::htmlEscape(status),
+        "<div style='color:#a8a29e;margin-top:4px;font-size:11px;'>decision_status_v22: ", htmltools::htmlEscape(status),
         " · evidence_source: ", htmltools::htmlEscape(f(r$evidence_source)),
         if (status == "AGREED_LABEL_ABSTRACT") paste0(" · abstract_check: ", htmltools::htmlEscape(f(r$abstract_check))) else "",
         "</div></div>"
@@ -728,7 +728,7 @@ server <- function(input, output, session) {
       adj_html <- "<div style='margin-top:14px;padding:10px 12px;background:#f5f5f4;border-radius:8px;font-size:13px;color:#57534e;'><strong>Adjudication:</strong> Pending (curator review — all complete)</div>"
     } else if (status == "AGREED_LABEL_ABSTRACT") {
       adj_html <- paste0(
-        "<div style='margin-top:14px;padding:10px 12px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:8px;font-size:13px;color:#1c1917;'><strong>Human adjudication (evidence-first, agreement stands):</strong>",
+        "<div style='margin-top:14px;padding:10px 12px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:8px;font-size:13px;color:#1c1917;'><strong>Human adjudication (evidence-first, verbatim-grounded):</strong>",
         vbadge(fin_val, fin_col),
         " <span style='color:#78716c;'>· abstract check: ", htmltools::htmlEscape(f(r$abstract_check)), "</span></div>"
       )
@@ -771,7 +771,7 @@ server <- function(input, output, session) {
         "<div style='margin-top:10px;padding:12px 14px;background:#0b1020;border-radius:8px;font-size:13px;color:#fff;'><strong style='color:#fbbf24;'>Human adjudication (evidence-first, the resolution):</strong>",
         vbadge(fin_val, fin_col),
         "<div style='color:#d6d3d1;margin-top:6px;font-size:12px;'>", htmltools::htmlEscape(ev_txt), "</div>",
-        "<div style='color:#a8a29e;margin-top:4px;font-size:11px;'>decision_status: ", htmltools::htmlEscape(status), " · evidence_source: ", htmltools::htmlEscape(f(r$evidence_source)), "</div></div>"
+        "<div style='color:#a8a29e;margin-top:4px;font-size:11px;'>decision_status_v22: ", htmltools::htmlEscape(status), " · evidence_source: ", htmltools::htmlEscape(f(r$evidence_source)), "</div></div>"
       )
       adj_html <- paste0(gpt_line, cur_line("Curator 1", cur1), cur_line("Curator 2", cur2), fin_line)
     }
@@ -955,6 +955,10 @@ server <- function(input, output, session) {
   output$dl_ris <- downloadHandler(
     filename = function() "rcdome_citation.ris",
     content  = function(file) writeLines(CITATION_RIS, file, useBytes = TRUE)
+  )
+  output$dl_endnote <- downloadHandler(
+    filename = function() "rcdome_citation.enw",
+    content  = function(file) file.copy(file.path("www", "cite", "rcdome.enw"), file, overwrite = TRUE)
   )
 
 

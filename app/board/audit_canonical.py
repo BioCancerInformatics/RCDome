@@ -49,15 +49,21 @@ RELATIONSHIP_RAW = [
 
 # canonical key fields for the board's input payload
 MATRIX_KEYS = ["mechanistic_class", "cot_role", "cot_direction",
-               "cot_mechanistic", "required_for_death", "pmid_list",
-               "evidence_tier", "num_sources"]
+               "cot_mechanistic", "final_role_v22", "final_direction_v22",
+               "final_mechanistic_v22", "decision_status_v22", "deciding_evidence_v22",
+               "required_for_death", "pmid_list", "evidence_tier", "num_sources"]
 DECODER_KEYS = ["category", "hard_gate_status", "relationship_type",
                 "parent_entity", "operational_definition", "key_molecules",
                 "core_mechanism", "species_scope", "evidence_maturity",
-                "independent_replication", "C1", "C2", "C3", "C4", "C5",
-                "C6", "S", "founding_pmid"]
+                "Independent maturity (BG5)", "RS1", "RS2", "RS3", "RS4", "RS5", "RS6",
+                "S", "founding_pmid"]
 
 MATRIX_DESC = {
+    "final_role_v22": ("Evidence-first role", "22-rule evidence-first adjudication — executor / regulator / marker / uncertain"),
+    "final_direction_v22": ("Evidence-first direction", "22-rule evidence-first adjudication — promotes / protects / unclear"),
+    "final_mechanistic_v22": ("Evidence-first mechanistic", "22-rule evidence-first adjudication — yes / no"),
+    "decision_status_v22": ("Evidence-first status", "22-rule evidence-first adjudication decision status"),
+    "deciding_evidence_v22": ("Verbatim evidence", "The exact verbatim source sentence that grounded the 22-rule verdict"),
     "mechanistic_class": ("Mechanistic class", "Evidence & validation — the gene's mechanistic classification"),
     "cot_role": ("Role", "Chain-of-thought classification — executor / regulator / marker"),
     "cot_direction": ("Direction", "Chain-of-thought classification — promotes / protects / unclear"),
@@ -78,7 +84,7 @@ DECODER_DESC = {
     "core_mechanism": ("Core mechanism", "Short core mechanism (from the 25-Forms Reference Table)"),
     "species_scope": ("Species scope", "Species scope of the modality (human / mammalian / vertebrate / invertebrate_model / plant / cross_species / uncertain)"),
     "evidence_maturity": ("Evidence maturity", "Evidence maturity (established / supported / emerging / legacy / provisional)"),
-    "independent_replication": ("Independent replication", "Independent replication (none / limited / multiple; pending until curated)"),
+    "Independent maturity (BG5)": ("Independent replication", "Independent replication (none / limited / multiple; pending until curated)"),
     "RS1": ("RS1 — Extent of Research", "Extent of Research criterion (1-10, weight 25%)"),
     "RS2": ("RS2 — Direct Involvement", "Direct Involvement criterion (1-10, weight 25%)"),
     "RS3": ("RS3 — Impact on homeostasis", "Impact on cell/tissue homeostasis criterion (1-10, weight 20%)"),

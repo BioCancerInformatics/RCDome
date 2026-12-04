@@ -81,10 +81,10 @@ mod_gene_catalog_ui <- function(id) {
         tags$input(type = "radio", name = ns("source_sel_r"), value = "curator_2", style = "margin:0;"),
         "Curator 2"),
       actionButton(ns("death_core"), "Death core (executors)",
-        `data-tip` = "One-click filter to the 225 EXECUTOR gene-RCD pairs (evidence-first) — the genes the verbatim grounds as directly executing cell death.",
+        `data-tip` = "One-click filter to the 139 EXECUTOR gene-RCD pairs (evidence-first) — the genes the verbatim grounds as directly executing cell death.",
         class = "search-evidence-btn", style = "margin-left:auto; height:32px; padding:0 14px; font-size:12.5px;"),
       downloadButton(ns("download_death_core"), "Download death core (CSV)",
-        `data-tip` = "Download the 225 EXECUTOR gene-RCD pairs (evidence-first, pair-level) as a CSV file with all provenance columns.",
+        `data-tip` = "Download the 139 EXECUTOR gene-RCD pairs (evidence-first, pair-level) as a CSV file with all provenance columns.",
         class = "search-evidence-btn", style = "height:32px; padding:0 14px; font-size:12.5px;"),
       actionButton(ns("reset_filters"), "Reset filters",
         class = "search-evidence-btn",
@@ -178,8 +178,8 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
         genes_rv(if (exists("genes_df", inherits = TRUE) && is.data.frame(genes_df) && nrow(genes_df) > 0) {
           genes_df
         } else {
-          tryCatch(readRDS("data/unified_gene_rcd_matrix_V027.rds"),
-                   error = function(e) { message("RCDome load error: unified_gene_rcd_matrix_V027.rds - ", conditionMessage(e)); data.frame(gene_symbol = character(0)) })
+          tryCatch(readRDS("data/unified_gene_rcd_matrix_V028.rds"),
+                   error = function(e) { message("RCDome load error: unified_gene_rcd_matrix_V028.rds - ", conditionMessage(e)); data.frame(gene_symbol = character(0)) })
         })
       }
       genes_rv()
@@ -246,7 +246,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
         ),
         size = "l", easyClose = TRUE, footer = modalButton("Close"),
 
-        # RCD entities (canonical, from V027)
+        # RCD entities (canonical, from V028)
         tags$h5(paste0("RCD entities (", length(rcd_all), ")")),
         tags$div(
           style = "display:flex; flex-wrap:wrap; gap:4px;",
@@ -307,10 +307,10 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
           tags$p(tags$strong("Consensus SJR: "), f("consensus_sjr")),
           tags$p(tags$strong("Consensus Year: "), f("consensus_year")),
           tags$p(tags$strong("Consensus Status: "), f("consensus_status")),
-          tags$p(tags$strong("Evidence-first Mechanistic: "), f("final_mechanistic")),
-          tags$p(tags$strong("Evidence-first Role: "), f("final_role")),
-          tags$p(tags$strong("Evidence-first Direction: "), f("final_direction")),
-          tags$p(tags$strong("Decision Status: "), f("decision_status")),
+          tags$p(tags$strong("Evidence-first Mechanistic: "), f("final_mechanistic_v22")),
+          tags$p(tags$strong("Evidence-first Role: "), f("final_role_v22")),
+          tags$p(tags$strong("Evidence-first Direction: "), f("final_direction_v22")),
+          tags$p(tags$strong("Decision Status: "), f("decision_status_v22")),
           tags$p(tags$strong("Abstract Check: "), f("abstract_check")),
           tags$p(tags$strong("Evidence Source: "), f("evidence_source")),
           tags$p(tags$strong("Required for Death: "), f("required_for_death")),
@@ -387,14 +387,14 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
     src_cols <- reactive({
       src <- if (is.null(input$source_sel) || length(input$source_sel) == 0) "evidence" else input$source_sel[1]
       switch(src,
-        evidence = list(role = "final_role", dir = "final_direction", mech = "final_mechanistic", label = "Evidence-first"),
+        evidence = list(role = "final_role_v22", dir = "final_direction_v22", mech = "final_mechanistic_v22", label = "Evidence-first"),
         deepseek = list(role = "cot_role", dir = "cot_direction", mech = "cot_mechanistic", label = "DeepSeek"),
         consensus = list(role = "consensus_role", dir = "consensus_direction", mech = "consensus_mechanistic", label = "Consensus"),
         elicit = list(role = "rcd_gene_type", dir = "role_direction", mech = "cot_mechanistic", label = "Compiled gene role"),
         gpt = list(role = "gpt_mapped_role", dir = "gpt_mapped_dir", mech = "cot_mechanistic", label = "GPT"),
         curator_1 = list(role = "curator_1_mapped_role", dir = "curator_1_mapped_dir", mech = "cot_mechanistic", label = "Curator 1"),
         curator_2 = list(role = "curator_2_mapped_role", dir = "curator_2_mapped_dir", mech = "cot_mechanistic", label = "Curator 2"),
-        list(role = "final_role", dir = "final_direction", mech = "final_mechanistic", label = "Evidence-first")
+        list(role = "final_role_v22", dir = "final_direction_v22", mech = "final_mechanistic_v22", label = "Evidence-first")
       )
     })
 
@@ -409,7 +409,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
       suppress_reset(TRUE)
       df <- get_genes()
       updateSelectizeInput(session, "f_role",
-        choices = sort(unique(df$final_role[df$final_role != ""])),
+        choices = sort(unique(df$final_role_v22[df$final_role_v22 != ""])),
         selected = "EXECUTOR")
     })
 
@@ -440,7 +440,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
       content = function(file) {
         df <- get_genes()
         pairs <- df[!duplicated(paste(df$gene_symbol, df$rcd_form_canonical)), , drop = FALSE]
-        ex <- pairs[pairs$final_role == "EXECUTOR", , drop = FALSE]
+        ex <- pairs[pairs$final_role_v22 == "EXECUTOR", , drop = FALSE]
         write.csv(ex, file, row.names = FALSE)
       }
     )
@@ -475,7 +475,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
       if (!is.null(input$f_rcd) && length(input$f_rcd) > 0) df <- df[df$rcd_form_canonical %in% input$f_rcd, , drop = FALSE]
       if (!is.null(input$f_cancer) && length(input$f_cancer) > 0) df <- df[df$cancer_gene_type %in% input$f_cancer, , drop = FALSE]
       if (!is.null(input$f_tier) && length(input$f_tier) > 0) df <- df[df$confidence_tier %in% input$f_tier, , drop = FALSE]
-      if (!is.null(input$f_status) && length(input$f_status) > 0) df <- df[df$decision_status %in% input$f_status, , drop = FALSE]
+      if (!is.null(input$f_status) && length(input$f_status) > 0) df <- df[df$decision_status_v22 %in% input$f_status, , drop = FALSE]
       if (!is.null(input$f_db) && length(input$f_db) > 0) {
         keep <- sapply(df$source_databases, function(s) any(vapply(input$f_db, function(d) grepl(d, s, fixed = TRUE), logical(1))))
         df <- df[keep, , drop = FALSE]
@@ -565,7 +565,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
       show[[sc$dir]] <- rc_pill(show[[sc$dir]], direction_class(show[[sc$dir]]))
       show$rcdome_level_name <- NULL
       ef_badge <- function(v, col) sprintf("<span style='display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;background:%s;margin-right:3px;'>%s</span>", col, v)
-      m  <- trimws(as.character(df$final_mechanistic)); ro <- trimws(as.character(df$final_role)); di <- trimws(as.character(df$final_direction))
+      m  <- trimws(as.character(df$final_mechanistic_v22)); ro <- trimws(as.character(df$final_role_v22)); di <- trimws(as.character(df$final_direction_v22))
       m[is.na(m) | !nzchar(m)] <- "—"; ro[is.na(ro) | !nzchar(ro)] <- "—"; di[is.na(di) | !nzchar(di)] <- "—"
       mc <- ifelse(m == "YES", "#2E7D32", ifelse(m == "OUT_OF_CONTEXT", "#F59E0B", "#9E9E9E"))
       rc <- c(EXECUTOR = "#E53935", REGULATOR = "#3949AB", MARKER = "#00897B", UNCERTAIN = "#9E9E9E")
@@ -594,7 +594,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
             "    'Mechanistic verdict of the selected source: YES = gene mechanistically participates in this RCD form; NO = association without mechanistic evidence.',",
             "    'Role of the selected source: EXECUTOR = directly executes death; REGULATOR = controls (promotes/inhibits); MARKER = associated but not causal; UNCERTAIN = unresolved.',",
             "    'Direction of the selected source: PROMOTES = favors death; PROTECTS = inhibits death; UNCLEAR = unresolved.',",
-            "    'Final evidence-first resolution (final_mechanistic · final_role · final_direction), read from the verbatim.',",
+            "    'Final evidence-first resolution (final_mechanistic_v22 · final_role_v22 · final_direction_v22), read from the verbatim.',",
             "    'Semicolon-separated source databases that reported this gene-RCD association (joined provenance).',",
             "    'Opens the global Evidence Trail drawer: classifiers, curator votes, and the evidence-first adjudication for this gene-RCD pair.'",
             "  ];",
@@ -658,7 +658,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
       shinyjs::runjs("document.getElementById('evidence_drawer').style.display='block';")
     })
 
-    # ── Download the FULL V027 matrix (all rows, all 100 columns) ───────
+    # ── Download the FULL V028 matrix (all rows, all 108 columns) ───────
     output$download_full <- downloadHandler(
       filename = function() { "RCDome_full_matrix.csv" },
       content = function(file) {

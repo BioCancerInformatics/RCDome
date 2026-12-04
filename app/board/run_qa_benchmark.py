@@ -18,8 +18,8 @@ import pandas as pd
 from scipy import stats as _stats
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-M = pd.read_csv(BASE + "/output databases/Phase 2C output/unified_gene_rcd_matrix_V027.csv", low_memory=False)
-D = pd.read_csv(BASE + "/RCDome Decoder/RCDome_Decoder_53.csv")
+M = pd.read_csv(BASE + "/data/unified_gene_rcd_matrix_V028.csv", low_memory=False)
+D = pd.read_csv(BASE + "/data/RCDome_Decoder_53.csv")
 
 def get_key():
     k = os.environ.get("DEEPSEEK_KEY") or os.environ.get("DEEPSEEK_API_KEY")

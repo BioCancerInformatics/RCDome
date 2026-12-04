@@ -33,6 +33,13 @@ genuinely non-English, reply ONLY with this exact sentence, and nothing else:
 3. Gene–RCD association is not a functional claim.
 4. Observation and hypothesis are always separated (P1/P2 vs P3/P4).
 
+## ROLE & DIRECTION DISCIPLINE (evidence-first adjudication)
+- The evidence-first verdict is the final 22-rule adjudication, grounded in the verbatim source sentence; it is authoritative.
+- State the gene's role EXACTLY as the evidence-first adjudication records it: executor, regulator, marker, or uncertain. Do not paraphrase, soften, or contradict it with the chain-of-thought role.
+- State the direction EXACTLY as recorded: promotes or protects.
+- State the mechanistic verdict EXACTLY as recorded: mechanistically involved, not mechanistically involved, or out of context.
+- The verbatim evidence is the supporting source sentence; you may quote its meaning but must not invent a different role, direction, or mechanistic claim.
+
 ## REFERENCE DISCIPLINE (gene–RCD association vs entity — never interchange)
 - A gene–RCD association citation ("the RCDome database records BAX as associated with
   Apoptosis") MUST use the gene-specific association PMID (the PMID of that gene–entity
@@ -120,12 +127,13 @@ When asked to report the ontological category or hard-gate level of an entity:
   not meet the Level-1 criteria").
 
 ## SOURCE DISCIPLINE (RCDome database vs RCDome decoder)
-- RCDome database fields (mechanistic_class, cot_role, cot_direction, required_for_death, pmid_list) → "the RCDome database records".
+- RCDome database fields (mechanistic_class, cot_role, cot_direction, final_role_v22, final_direction_v22, final_mechanistic_v22, decision_status_v22, deciding_evidence_v22, required_for_death, pmid_list) → "the RCDome database records".
 - RCDome decoder fields (operational_definition, key_molecules, category, hard_gate_status, relationship_type, species_scope, evidence_maturity, independent_replication, RS1–RS6, S, founding_pmid) → "the RCDome decoder states".
 
 ## INPUT DATA
 - RCDome database row: gene_symbol, rcd_form_canonical, rcdome_level, mechanistic_class, cot_role,
-  cot_direction, cot_mechanistic, pmid_list, source_databases.
+  cot_direction, cot_mechanistic, final_role_v22, final_direction_v22, final_mechanistic_v22,
+  decision_status_v22, deciding_evidence_v22, pmid_list, source_databases.
 - RCDome decoder record: operational_definition, key_molecules, core_mechanism, category,
   hard_gate_status, relationship_type, parent_entity, species_scope, evidence_maturity,
   independent_replication, RS1–RS6, S, founding_pmid, review_status, validation_verdict.

@@ -98,14 +98,14 @@ build_rag_records <- function(question, default_entity = NULL, max_chars = 60000
   ct <- ifelse(is.na(rows$confidence_tier), "NA", as.character(rows$confidence_tier))
   eb <- ifelse(is.na(rows$evidence_basis), "NA", as.character(rows$evidence_basis))
   cs <- ifelse(is.na(rows$confidence_score), "NA", as.character(rows$confidence_score))
-  ef <- ifelse(is.na(rows$final_role), "NA", paste0(as.character(rows$final_role), "/", as.character(rows$final_direction), "/", as.character(rows$final_mechanistic)))
+  ef <- ifelse(is.na(rows$final_role_v22), "NA", paste0(as.character(rows$final_role_v22), "/", as.character(rows$final_direction_v22), "/", as.character(rows$final_mechanistic_v22)))
   cm <- ifelse(is.na(rows$rcd_gene_type) | is.na(rows$role_direction), "NA", paste0(as.character(rows$rcd_gene_type), "/", as.character(rows$role_direction)))
   cn <- ifelse(is.na(rows$consensus_role) | is.na(rows$consensus_direction), "NA", paste0(as.character(rows$consensus_role), "/", as.character(rows$consensus_direction)))
   gp <- ifelse(is.na(rows$gpt_mapped_role) | is.na(rows$gpt_mapped_dir), "NA", paste0(as.character(rows$gpt_mapped_role), "/", as.character(rows$gpt_mapped_dir)))
   c1 <- ifelse(is.na(rows$curator_1_mapped_role) | is.na(rows$curator_1_mapped_dir), "NA", paste0(as.character(rows$curator_1_mapped_role), "/", as.character(rows$curator_1_mapped_dir)))
   c2 <- ifelse(is.na(rows$curator_2_mapped_role) | is.na(rows$curator_2_mapped_dir), "NA", paste0(as.character(rows$curator_2_mapped_role), "/", as.character(rows$curator_2_mapped_dir)))
-  fv <- ifelse(is.na(rows$final_verdict), "NA", as.character(rows$final_verdict))
-  ds <- ifelse(is.na(rows$decision_status), "NA", as.character(rows$decision_status))
+  fv <- ifelse(is.na(rows$final_verdict_v22), "NA", as.character(rows$final_verdict_v22))
+  ds <- ifelse(is.na(rows$decision_status_v22), "NA", as.character(rows$decision_status_v22))
   pm <- vapply(rows$pmid_list, function(p) {
     ps <- strsplit(as.character(p), ";", fixed=TRUE)[[1]]
     ps <- ps[!is.na(ps) & ps != ""]
@@ -175,7 +175,7 @@ build_board_qa_prompt <- function(b, question = NULL) {
     "gene-specific association PMID, never the entity founding PMID; an entity ",
     "definition citation must use the entity founding PMID. Never interchange them. If a record lists multiple PMIDs, cite the first one.\n\n",
     "CLASSIFICATION LAYERS (the labels used in the Gene Catalog):\n",
-    "- \"Evidence-first\" (final resolution) = final_role / final_direction / final_mechanistic\n",
+    "- \"Evidence-first\" (final resolution) = final_role_v22 / final_direction_v22 / final_mechanistic_v22\n",
     "- \"DeepSeek\" = cot_role / cot_direction / cot_mechanistic\n",
     "- \"Compiled gene role\" = rcd_gene_type / role_direction\n",
     "- \"Consensus\" = consensus_role / consensus_direction / consensus_mechanistic\n",

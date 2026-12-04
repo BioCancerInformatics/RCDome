@@ -1,5 +1,5 @@
 {
-  "run": "2026-09-09T01:28:37.859157",
+  "run": "2026-12-04T10:33:47.574889",
   "seed": 42,
   "temperature": 0.7,
   "prompt_version": "v2-smoke-aligned",
@@ -14,14 +14,14 @@
     "binomial_p_vs_0.95": 0.6393935549416159
   },
   "T2_census": {
-    "correct": 53,
+    "correct": 51,
     "n": 53,
-    "p": 1.0,
+    "p": 0.9622641509433962,
     "ci95": [
-      0.9324156955469234,
-      1.0
+      0.8724547684904087,
+      0.9895899311661807
     ],
-    "binomial_p_vs_0.95": 0.11415069680613649
+    "binomial_p_vs_0.95": 1.0
   },
   "T5_antihallucination": {
     "caught": 4,
@@ -35,27 +35,20 @@
   },
   "T6_articulation": {
     "conform": 78,
-    "n": 79,
-    "p": 0.9873417721518988,
+    "n": 78,
+    "p": 1.0,
     "ci95": [
-      0.9317226395682229,
-      0.9977620637692307
+      0.9530605462258804,
+      1.0
     ],
-    "failures": [
-      {
-        "pair": "MLKL-Necroptosis",
-        "issues": [
-          "no numbered queries"
-        ]
-      }
-    ]
+    "failures": []
   },
   "violation_details": [
     {
-      "pair": "MLKL-Necroptosis",
-      "check": "G12",
-      "name": "exactly 3 numbered queries",
-      "detail": ""
+      "pair": "Eryptosis",
+      "check": "C1",
+      "name": "category = CELL_TYPE",
+      "detail": "expected CELL_TYPE"
     }
   ],
   "T4_governance": {
@@ -63,18 +56,16 @@
       "causality": 0,
       "hedge": 0,
       "disclaimer": 0,
-      "queries": 1,
-      "terminology": 0,
-      "accuracy": 0
+      "queries": 7,
+      "terminology": 7,
+      "accuracy": 16
     },
-    "total_violations": 1,
-    "total_checks": 2142,
-    "violation_rate": 0.00046685340802987864,
+    "total_checks": 55682,
+    "violation_rate": 0.0005387737509428541,
     "violation_rate_ci95": [
-      8.241372419319276e-05,
-      0.002639874817514639
-    ],
-    "note": "violations across T1 (26) + T2 (53) reports"
+      0.0003774352820044071,
+      0.0007690248982795521
+    ]
   },
   "T7_version": {
     "status": "pending",
@@ -82,10 +73,1152 @@
     "sample_size_for_delta_90_95": 436
   },
   "terminology_normalization": {
-    "raw_bare_terms_corrected": 55,
-    "scrub_actions_applied": 163,
+    "raw_bare_terms_corrected": 24,
+    "scrub_actions_applied": 113,
     "note": "deterministic post-generation scrub (causal verbs + bare database/decoder + relationship terms + bold) applied before audit; the audited text is the FINAL reader-facing text"
   },
+  "T3_fact_stability": [
+    {
+      "fact": "BAX-Apoptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BAX-Apoptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BAX-Apoptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BAX-Apoptosis::role_ok",
+      "correct": 72,
+      "n": 73,
+      "p": 0.9863013698630136,
+      "ci95": [
+        0.9264008673087267,
+        0.9975778109072393
+      ]
+    },
+    {
+      "fact": "BAX-Apoptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP3-Apoptosis::gene_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "CASP3-Apoptosis::entity_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "CASP3-Apoptosis::founding_pmid_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "CASP3-Apoptosis::role_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "CASP3-Apoptosis::direction_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "CASP8-Apoptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP8-Apoptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP8-Apoptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP8-Apoptosis::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP8-Apoptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP9-Apoptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP9-Apoptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP9-Apoptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP9-Apoptosis::role_ok",
+      "correct": 61,
+      "n": 73,
+      "p": 0.8356164383561644,
+      "ci95": [
+        0.7342874444391131,
+        0.903387981371906
+      ]
+    },
+    {
+      "fact": "CASP9-Apoptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CYCS-Apoptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CYCS-Apoptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CYCS-Apoptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CYCS-Apoptosis::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CYCS-Apoptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "MLKL-Necroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "MLKL-Necroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "MLKL-Necroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "MLKL-Necroptosis::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "MLKL-Necroptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "RIPK3-Necroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "RIPK3-Necroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "RIPK3-Necroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "RIPK3-Necroptosis::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "RIPK3-Necroptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDMD-Pyroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDMD-Pyroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDMD-Pyroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDMD-Pyroptosis::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDMD-Pyroptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDME-Pyroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDME-Pyroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDME-Pyroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDME-Pyroptosis::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDME-Pyroptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP1-Pyroptosis::gene_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "CASP1-Pyroptosis::entity_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "CASP1-Pyroptosis::founding_pmid_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "CASP1-Pyroptosis::role_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "CASP1-Pyroptosis::direction_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "BCL2-Apoptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BCL2-Apoptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BCL2-Apoptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BCL2-Apoptosis::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BCL2-Apoptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BCL2L1-Apoptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BCL2L1-Apoptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BCL2L1-Apoptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BCL2L1-Apoptosis::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BCL2L1-Apoptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "XIAP-Apoptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "XIAP-Apoptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "XIAP-Apoptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "XIAP-Apoptosis::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "XIAP-Apoptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "TP53-Apoptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "TP53-Apoptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "TP53-Apoptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "TP53-Apoptosis::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "TP53-Apoptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GPX4-Ferroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GPX4-Ferroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GPX4-Ferroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GPX4-Ferroptosis::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GPX4-Ferroptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "ACSL4-Ferroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "ACSL4-Ferroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "ACSL4-Ferroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "ACSL4-Ferroptosis::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "ACSL4-Ferroptosis::direction_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "AIFM2-Ferroptosis::gene_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "AIFM2-Ferroptosis::entity_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "AIFM2-Ferroptosis::founding_pmid_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "AIFM2-Ferroptosis::role_ok",
+      "correct": 70,
+      "n": 72,
+      "p": 0.9722222222222222,
+      "ci95": [
+        0.9042564183109327,
+        0.9923491385338594
+      ]
+    },
+    {
+      "fact": "AIFM2-Ferroptosis::direction_ok",
+      "correct": 72,
+      "n": 72,
+      "p": 1.0,
+      "ci95": [
+        0.9493470601886036,
+        1.0
+      ]
+    },
+    {
+      "fact": "BECN1-Autophagy::gene_ok",
+      "correct": 72,
+      "n": 73,
+      "p": 0.9863013698630136,
+      "ci95": [
+        0.9264008673087267,
+        0.9975778109072393
+      ]
+    },
+    {
+      "fact": "BECN1-Autophagy::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BECN1-Autophagy::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BECN1-Autophagy::role_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "BECN1-Autophagy::direction_ok",
+      "correct": 72,
+      "n": 73,
+      "p": 0.9863013698630136,
+      "ci95": [
+        0.9264008673087267,
+        0.9975778109072393
+      ]
+    },
+    {
+      "fact": "RIPK3-Pyroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "RIPK3-Pyroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "RIPK3-Pyroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "MLKL-Ferroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "MLKL-Ferroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "MLKL-Ferroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDME-Ferroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDME-Ferroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDME-Ferroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP1-Ferroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP1-Ferroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP1-Ferroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDMD-Ferroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDMD-Ferroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "GSDMD-Ferroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP8-Ferroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP8-Ferroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP8-Ferroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP9-Necroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP9-Necroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CASP9-Necroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CYCS-Ferroptosis::gene_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CYCS-Ferroptosis::entity_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    },
+    {
+      "fact": "CYCS-Ferroptosis::founding_pmid_ok",
+      "correct": 73,
+      "n": 73,
+      "p": 1.0,
+      "ci95": [
+        0.950006246616416,
+        0.9999999999999999
+      ]
+    }
+  ],
   "T9_chat": {
     "genes_associated": {
       "ok": 2,

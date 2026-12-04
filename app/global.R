@@ -58,15 +58,15 @@ source("modules/mod_board_qa.R")
 source("modules/mod_board.R")
 
 # Load gene reference data (from omic directory) — with RDS cache
-# Fingerprint v2: sourced from the V027 matrix (the truth).
-v24_file <- "data/unified_gene_rcd_matrix_V027.rds"
+# Fingerprint v2: sourced from the V028 matrix (the truth).
+v24_file <- "data/unified_gene_rcd_matrix_V028.rds"
 v24_mtime <- file.info(v24_file)$mtime
 fingerprint_cache_file <- "data/fingerprint_cache.rds"
 fingerprint_cache_version <- 7L
 expected_canonical_pathways <- 53L
 
-# ── Gene table (V027 matrix — the truth) ─────────────────────────────────────
-message("Loading genes from V027 matrix...")
+# ── Gene table (V028 matrix — the truth) ─────────────────────────────────────
+message("Loading genes from V028 matrix...")
 # Evidence Trail reactive values are now created PER-SESSION in server.R
 # (fixes the cross-session leak — see INVESTIGATION_evidence_trail_autoopen_2026-10-26.md)
 
@@ -79,7 +79,7 @@ genes_df <- tryCatch({
   df$otheraliases           <- NA_character_
   df
 }, error = function(e) {
-  warning("Could not load V027 matrix: ", conditionMessage(e))
+  warning("Could not load V028 matrix: ", conditionMessage(e))
   data.frame(
     name = character(0), Pathway_Categorization = character(0),
     rcd_form_original = character(0), stringsAsFactors = FALSE
@@ -115,9 +115,9 @@ rcd_counts <- tryCatch({
     mech_yes = sum(g$cot_mechanistic == "YES", na.rm = TRUE),
     role_exec = sum(g$cot_role == "EXECUTOR", na.rm = TRUE),
     role_reg = sum(g$cot_role == "REGULATOR", na.rm = TRUE),
-    ef_mech = sum(g$final_mechanistic == "YES", na.rm = TRUE),
-    ef_exec = sum(g$final_role == "EXECUTOR", na.rm = TRUE),
-    ef_reg = sum(g$final_role == "REGULATOR", na.rm = TRUE),
+    ef_mech = sum(g$final_mechanistic_v22 == "YES", na.rm = TRUE),
+    ef_exec = sum(g$final_role_v22 == "EXECUTOR", na.rm = TRUE),
+    ef_reg = sum(g$final_role_v22 == "REGULATOR", na.rm = TRUE),
     compiled_exec = sum(g$rcd_gene_type == "EXECUTOR", na.rm = TRUE),
     compiled_reg = sum(g$rcd_gene_type == "REGULATOR", na.rm = TRUE)
   )

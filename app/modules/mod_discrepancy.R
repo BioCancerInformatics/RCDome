@@ -4,8 +4,6 @@
 # the GPT arbitration verdict, the two curator votes, and the evidence-first
 # resolution (DELTA_ADJUDICATED 950 rows + PENDING_DELTA 3).
 
-RCD_DISC_DIR <- "data/discrepancy"
-
 mod_discrepancy_ui <- function(id) {
   ns <- NS(id)
   tagList(
@@ -59,7 +57,7 @@ mod_discrepancy_ui <- function(id) {
   )
 }
 
-mod_discrepancy_server <- function(id) {
+mod_discrepancy_server <- function(id, evidence_trail_rv) {
   moduleServer(id, function(input, output, session) {
     ns <- session$ns
 

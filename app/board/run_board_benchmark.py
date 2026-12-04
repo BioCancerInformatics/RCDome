@@ -71,17 +71,18 @@ def mcnemar_p(b, c):
     return float(_stats.chi2.sf(chi2, 1))
 
 # ── data ────────────────────────────────────────────────────────────────────
-m = pd.read_csv(BASE + "/data/unified_gene_rcd_matrix_V027.csv",
+m = pd.read_csv(BASE + "/data/unified_gene_rcd_matrix_V028.csv",
                 low_memory=False)
 d = pd.read_csv(BASE + "/data/RCDome_Decoder_53.csv")
 
 MATRIX_KEYS = ["mechanistic_class", "cot_role", "cot_direction",
-               "cot_mechanistic", "required_for_death", "pmid_list",
-               "evidence_tier", "num_sources"]
+               "cot_mechanistic", "final_role_v22", "final_direction_v22",
+               "final_mechanistic_v22", "decision_status_v22", "deciding_evidence_v22",
+               "required_for_death", "pmid_list", "evidence_tier", "num_sources"]
 DECODER_KEYS = ["category", "hard_gate_status", "relationship_type",
                 "parent_entity", "operational_definition", "key_molecules",
                 "core_mechanism", "species_scope", "evidence_maturity",
-                "independent_replication", "C1", "C2", "C3", "C4", "C5", "C6",
+                "Independent maturity (BG5)", "RS1", "RS2", "RS3", "RS4", "RS5", "RS6",
                 "S", "founding_pmid"]
 
 GOLDEN = {

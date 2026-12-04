@@ -7,17 +7,17 @@ validate_data_files <- function(data_dir = "data", board_dir = "board", www_dir 
     if (!isTRUE(cond)) issues <<- c(issues, msg)
   }
 
-  # matrix RDS (22,473 x 100: 94 canonical + 6 mapped-vote helpers)
-  f <- file.path(data_dir, "unified_gene_rcd_matrix_V027.rds")
+  # matrix RDS (22,473 x 108: 100 original + 8 v22 columns)
+  f <- file.path(data_dir, "unified_gene_rcd_matrix_V028.rds")
   if (file.exists(f)) {
     m <- tryCatch(readRDS(f), error = function(e) NULL)
     if (is.null(m)) {
       chk(FALSE, "matrix RDS failed to load")
     } else {
-      chk(ncol(m) == 100, sprintf("matrix RDS: %d columns (expected 100)", ncol(m)))
+      chk(ncol(m) == 108, sprintf("matrix RDS: %d columns (expected 108)", ncol(m)))
       chk(nrow(m) == 22473, sprintf("matrix RDS: %d rows (expected 22,473)", nrow(m)))
     }
-  } else chk(FALSE, "missing data/unified_gene_rcd_matrix_V027.rds")
+  } else chk(FALSE, "missing data/unified_gene_rcd_matrix_V028.rds")
 
   # decoder CSV (53 x 39)
   f <- file.path(data_dir, "RCDome_Decoder_53.csv")
@@ -54,7 +54,7 @@ validate_data_files <- function(data_dir = "data", board_dir = "board", www_dir 
       chk(nrow(dd) == 7905, sprintf("disc_df.rds: %d rows (expected 7,905)", nrow(dd)))
       src_md5 <- attr(dd, "source_matrix_md5")
       if (!is.null(src_md5)) {
-        mat_md5 <- unname(tools::md5sum(file.path(data_dir, "unified_gene_rcd_matrix_V027.rds")))
+        mat_md5 <- unname(tools::md5sum(file.path(data_dir, "unified_gene_rcd_matrix_V028.rds")))
         chk(identical(src_md5, mat_md5),
             sprintf("disc_df.rds is STALE (derived from matrix md5 %s, current matrix md5 %s) — re-run code/precompute_disc_df.R", src_md5, mat_md5))
       }

@@ -27,7 +27,7 @@ mod_rcd_entities_ui <- function(id) {
   # Non-blocking: new Image() downloads are async and staggered 120 ms apart.
   preload_ents <- sort(gsub("\\.txt$", "", list.files(RCD_ENT_DESC_DIR, pattern = "\\.txt$")))
   preload_pngs <- RCD_ENT_FIG_LOOKUP[tolower(preload_ents)]
-  preload_urls <- paste0("rcd_figs/", URLencode(preload_pngs, reserved = TRUE))
+  preload_urls <- paste0("rcd_figs/", URLencode(preload_pngs, reserved = TRUE), "?v=20261204b")
   preload_js <- sprintf(
     "(function(){var u=%s;var i=0;function n(){if(i>=u.length)return;var m=new Image();m.src=u[i++];setTimeout(n,120);}n();})();",
     jsonlite::toJSON(preload_urls)
@@ -40,6 +40,9 @@ mod_rcd_entities_ui <- function(id) {
          style = "font-weight:700; color:#1c1917;"),
       p("Human-curated, anti-hallucination-audited narrative beyond the operational definition. Every claim is traceable: the in-text [n] points to its reference, and each DOI/PMID opens the source.",
         style = "color:#78716c; font-size:14px;"),
+      div(style = "background:#fff7ed; border:1px solid #fdba74; border-radius:8px; padding:10px 14px; margin:0 0 14px 0;",
+        p(HTML("<strong style='color:#c2410c;'>AI-generated.</strong> The entity cartoons and logos in this module are AI-generated. They were produced under the figure-generation (Supplementary Prompt S1) and logo creation (Supplementary Prompt S3) frameworks documented in the Supplementary Information of the manuscript."),
+          style = "color:#7c2d12; font-size:13px; margin:0; line-height:1.55;")),
       selectizeInput(ns("entity"), NULL, choices = NULL, width = "100%",
                      options = list(placeholder = "Select or type an RCD entity")),
       uiOutput(ns("entity_view"))
@@ -47,7 +50,7 @@ mod_rcd_entities_ui <- function(id) {
   )
 }
 
-mod_rcd_entities_server <- function(id) {
+mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
   moduleServer(id, function(input, output, session) {
     ns <- session$ns
 
@@ -126,7 +129,7 @@ mod_rcd_entities_server <- function(id) {
       # preload the cartoon image so the full-page modal opens instantly on click
       fig_file_pre <- file.path(RCD_ENT_FIG_DIR, RCD_ENT_FIG_LOOKUP[[tolower(ent)]])
       fig_url_pre  <- if (!is.null(fig_file_pre) && file.exists(fig_file_pre)) {
-        paste0("rcd_figs/", URLencode(RCD_ENT_FIG_LOOKUP[[tolower(ent)]], reserved = TRUE))
+        paste0("rcd_figs/", URLencode(RCD_ENT_FIG_LOOKUP[[tolower(ent)]], reserved = TRUE), "?v=20261204b")
       } else ""
 
       desc_path <- file.path(RCD_ENT_DESC_DIR, paste0(ent, ".txt"))
@@ -168,7 +171,7 @@ mod_rcd_entities_server <- function(id) {
           actionButton(ns("open_cartoon"), "View full schematic",
                        style = "background:#0b1020; color:#fff; border:none; border-radius:999px; padding:10px 22px; font-weight:700; cursor:pointer; margin-right:10px;"),
           actionButton(ns("open_legend"), "How to read this figure",
-                       style = "background:#f1f5f9; color:#1c1917; border:none; border-radius:999px; padding:10px 22px; font-weight:700; cursor:pointer;")
+                       style = "background:#FF9800; color:#0b1020; border:none; border-radius:999px; padding:10px 22px; font-weight:700; cursor:pointer;")
         ),
         tags$h4("Scientific description", style = "color:#1c1917; margin:18px 0 8px;"),
         tags$div(style = "background:#f5f5f4; border-left:4px solid #c0392b; padding:16px 18px; border-radius:6px;",
@@ -193,7 +196,7 @@ mod_rcd_entities_server <- function(id) {
       ent <- input$entity
       fig_file <- file.path(RCD_ENT_FIG_DIR, RCD_ENT_FIG_LOOKUP[[tolower(ent)]])
       fig_url <- if (!is.null(fig_file) && file.exists(fig_file)) {
-        paste0("rcd_figs/", URLencode(RCD_ENT_FIG_LOOKUP[[tolower(ent)]], reserved = TRUE))
+        paste0("rcd_figs/", URLencode(RCD_ENT_FIG_LOOKUP[[tolower(ent)]], reserved = TRUE), "?v=20261204b")
       } else ""
       showModal(modalDialog(
         title = tags$div(tags$strong(ent), style = "color:#1c1917;"),

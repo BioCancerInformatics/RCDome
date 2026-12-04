@@ -309,7 +309,8 @@ mod_network_ui <- function(id) {
 
 mod_network_server <- function(
     id,
-    genes_df
+    genes_df,
+    evidence_trail_rv
 ) {
   
   moduleServer(id, function(input, output, session) {
@@ -334,7 +335,7 @@ mod_network_server <- function(
       if (is.null(s) || length(s) == 0) s <- "evidence"
       lapply(s, function(x) {
         switch(x,
-          evidence = list(key = "evidence", label = "Evidence-first", role = "final_role", dir = "final_direction"),
+          evidence = list(key = "evidence", label = "Evidence-first", role = "final_role_v22", dir = "final_direction_v22"),
           elicit = list(key = "elicit", label = "Compiled gene role", role = "rcd_gene_type", dir = "role_direction"),
           consensus = list(key = "consensus", label = "Consensus", role = "consensus_role", dir = "consensus_direction"),
           gpt = list(key = "gpt", label = "GPT", role = "gpt_mapped_role", dir = "gpt_mapped_dir"),
@@ -358,7 +359,7 @@ mod_network_server <- function(
       updateSelectizeInput(session, "role_filter", choices = vals, server = TRUE)
     })
 
-    # ── Entity → ontological level (from the V027 matrix) ────────────────────
+    # ── Entity → ontological level (from the V028 matrix) ────────────────────
     entity_level <- reactive({
       df <- genes_df[
         !is.na(genes_df$Pathway_Categorization) &

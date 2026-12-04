@@ -9,7 +9,7 @@
 # (the module passes ns("disc_click"); the precompute script passes "@@NS@@" and
 # the module substitutes the real namespace at read time).
 
-`%||%` <- function(a, b) if (is.null(a) || length(a) == 0 || is.na(a)) b else a
+`%||%` <- function(a, b) if (is.null(a) || length(a) == 0 || anyNA(a)) b else a
 
 esc_html <- function(x) {
   x <- as.character(x)

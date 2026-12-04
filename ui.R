@@ -65,6 +65,7 @@ ui <- tagList(
   ")),
   navbarPage(
   title = HTML(rcdome_span()),
+  windowTitle = "RCDome",
   id    = "main_nav",
 
   # ── Home = FRONT PAGE ─────────────────────────────────────────────────
@@ -77,7 +78,7 @@ ui <- tagList(
       style = "position:relative; width:100%; height:calc(100vh - 100px);",
       tags$iframe(
         id = "home_iframe",
-        src = "landing_page.html?v=5",
+        src = "landing_page.html?v=20261204",
         style = "width:100%; height:100%; border:none; display:block;",
         scrolling = "auto"
       ),
@@ -99,7 +100,7 @@ ui <- tagList(
     title = HTML(paste0("Explore ", rcdome_span())),
     tags$iframe(
       id = "explore_iframe",
-      src = "explore.html?v=20261017",
+      src = "explore.html?v=20261204",
       style = "width:100%; height:calc(100vh - 100px); border:none; display:block;",
       scrolling = "auto"
     )
@@ -181,13 +182,13 @@ ui <- tagList(
     title = HTML(paste0("3D ", rcdome_span())),
     tags$iframe(
       id = "dome3d_iframe",
-      src = "dome_3d.html",
+      src = "dome_3d.html?v=20261204",
       style = "width:100%; height:calc(100vh - 100px); border:none; display:block;",
       scrolling = "no"
     )
   ),
 
-  # ── Multimedia ─────────────────────────────────────────────────────────
+              # ── Multimedia ─────────────────────────────────────────────────────────
   tabPanel(
     title = "Multimedia",
     div(
@@ -200,30 +201,44 @@ ui <- tagList(
         ),
         fluidRow(
           column(6,
-            tags$div(style = "background:#131a2e; border:1px solid #1e293b; border-radius:12px; padding:20px; height:100%;",
-              tags$div(style = "display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;",
-                tags$h4(style = "color:#60a5fa; margin:0;", "🎧 Podcast"),
+            tags$div(style = "background:#131a2e; border:1px solid #1e293b; border-radius:12px; padding:20px; height:100%; display:flex; flex-direction:column;",
+              tags$div(style = "display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;",
+                tags$h4(style = "color:#60a5fa; margin:0;", HTML('🎧 <a href="https://doi.org/10.13140/RG.2.2.33863.25763" target="_blank" rel="noopener" style="color:#60a5fa; text-decoration:none;">Podcast</a>')),
                 actionButton("btn_audio_desc", "Description", icon = icon("info-circle"),
                              class = "btn btn-sm", style = "color:#60a5fa; border:1px solid #60a5fa; background:transparent;")
               ),
-              tags$h5("RCDome: How AI Audited Cell Death Databases",
-                      style = "color:#cbd5e1; margin-bottom:16px; font-weight:600;"),
-              tags$audio(controls = NA, style = "width:100%; outline:none;",
-                tags$source(src = "media/002_Media_Potscat_How_AI_Audited_Cell_Death_Databases.m4a", type = "audio/mp4")
+              tags$h5("RCDome: How AI Audited Cell Death Databases", style = "color:#cbd5e1; margin:0 0 8px; font-weight:600;"),
+              tags$p(HTML("Emanuell Rodrigues de Souza &middot; Victor dos Santos Lopes &middot; Higor Almeida Cordeiro Nogueira &middot; Enrique Medina-Acosta"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px; line-height:1.5;"),
+              tags$p("October 2026 &middot; ResearchGate", style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px;"),
+              tags$p(HTML('DOI: <a href="https://doi.org/10.13140/RG.2.2.33863.25763" target="_blank" rel="noopener" style="color:#60a5fa;">https://doi.org/10.13140/RG.2.2.33863.25763</a>'),
+                     style = "color:#a8a29e; margin:0 0 12px; font-size:12.5px;"),
+              tags$audio(controls = NA, style = "width:100%; outline:none;", tags$source(src = "media/002_Media_Potscat_How_AI_Audited_Cell_Death_Databases.m4a", type = "audio/mp4")),
+              tags$div(style = "margin-top:14px; border-top:1px solid #1e293b; padding-top:12px;",
+                tags$strong("How to Cite", style = "color:#e7e5e4; font-size:12.5px;"),
+                tags$p(id = "podcast_cite", HTML('Rodrigues de Souza E, dos Santos Lopes V, Almeida Cordeiro Nogueira H, Medina-Acosta E. (2026). RCDome: How AI Audited Cell Death Databases [Audio podcast]. ResearchGate. <a href="https://doi.org/10.13140/RG.2.2.33863.25763" target="_blank" rel="noopener" style="color:#60a5fa;">https://doi.org/10.13140/RG.2.2.33863.25763</a>'), style = "color:#cbd5e1; font-size:12px; line-height:1.5; margin:6px 0 8px;"),
+                tags$button("Copy Citation", onclick = "var t=document.getElementById('podcast_cite'); var txt=t.textContent; var done=function(){this.textContent='✓ Copied!'; setTimeout(function(){this.textContent='Copy Citation';}.bind(this),2000);}.bind(this); if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done)}else{var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();}",
+                            style = "background:#FF9800; color:#0b1020; border:none; border-radius:6px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;")
               )
             )
           ),
           column(6,
-            tags$div(style = "background:#131a2e; border:1px solid #1e293b; border-radius:12px; padding:20px; height:100%;",
-              tags$div(style = "display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;",
-                tags$h4(style = "color:#f87171; margin:0;", "🎬 Video Presentation"),
+            tags$div(style = "background:#131a2e; border:1px solid #1e293b; border-radius:12px; padding:20px; height:100%; display:flex; flex-direction:column;",
+              tags$div(style = "display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;",
+                tags$h4(style = "color:#f87171; margin:0;", HTML('🎬 <a href="https://doi.org/10.13140/RG.2.2.10375.15527" target="_blank" rel="noopener" style="color:#f87171; text-decoration:none;">Video</a> Presentation')),
                 actionButton("btn_video_desc", "Description", icon = icon("info-circle"),
                              class = "btn btn-sm", style = "color:#f87171; border:1px solid #f87171; background:transparent;")
               ),
-              tags$h5("RCDome: A Multi-Database Human Gene Atlas of Regulated Cell Death",
-                      style = "color:#cbd5e1; margin-bottom:16px; font-weight:600;"),
-              tags$video(controls = NA, style = "width:100%; border-radius:8px;",
-                tags$source(src = "media/001_Media_Video_RCDome.mp4", type = "video/mp4")
+              tags$h5("RCDome: A Multi-Database Human Gene Atlas of Regulated Cell Death", style = "color:#cbd5e1; margin:0 0 8px; font-weight:600;"),
+              tags$p(HTML("Emanuell Rodrigues de Souza &middot; Victor dos Santos Lopes &middot; Higor Almeida Cordeiro Nogueira &middot; Enrique Medina-Acosta"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px; line-height:1.5;"),
+              tags$p("October 2026 &middot; ResearchGate", style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px;"),
+              tags$p(HTML('DOI: <a href="https://doi.org/10.13140/RG.2.2.10375.15527" target="_blank" rel="noopener" style="color:#f87171;">https://doi.org/10.13140/RG.2.2.10375.15527</a>'),
+                     style = "color:#a8a29e; margin:0 0 12px; font-size:12.5px;"),
+              tags$video(controls = NA, style = "width:100%; border-radius:8px;", tags$source(src = "media/001_Media_Video_RCDome.mp4", type = "video/mp4")),
+              tags$div(style = "margin-top:14px; border-top:1px solid #1e293b; padding-top:12px;",
+                tags$strong("How to Cite", style = "color:#e7e5e4; font-size:12.5px;"),
+                tags$p(id = "video_cite", HTML('Rodrigues de Souza E, dos Santos Lopes V, Almeida Cordeiro Nogueira H, Medina-Acosta E. (2026). RCDome: A Multi-Database Human Gene Atlas of Regulated Cell Death [Scientific video]. ResearchGate. <a href="https://doi.org/10.13140/RG.2.2.10375.15527" target="_blank" rel="noopener" style="color:#f87171;">https://doi.org/10.13140/RG.2.2.10375.15527</a>'), style = "color:#cbd5e1; font-size:12px; line-height:1.5; margin:6px 0 8px;"),
+                tags$button("Copy Citation", onclick = "var t=document.getElementById('video_cite'); var txt=t.textContent; var done=function(){this.textContent='✓ Copied!'; setTimeout(function(){this.textContent='Copy Citation';}.bind(this),2000);}.bind(this); if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done)}else{var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();}",
+                            style = "background:#FF9800; color:#0b1020; border:none; border-radius:6px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;")
               )
             )
           )
@@ -231,8 +246,7 @@ ui <- tagList(
       )
     )
   ),
-
-  # ── Evidence ─────────────────────────────────────────────────────────────
+# ── Evidence ─────────────────────────────────────────────────────────────
   # ── RCDchat ───────────────────────────────────────────────────────────
   # ── Infographics ─────────────────────────────────────────────────────────
   tabPanel(
@@ -261,31 +275,43 @@ ui <- tagList(
 
   # ── Cite RCDome ─────────────────────────────────────────────────────────
   tabPanel(
-    title = "Cite RCDome",
+    title = HTML(paste0("Cite ", rcdome_span())),
     div(class = "wrap", style = "max-width: 1100px; margin: 0 auto; padding: 20px;",
       tags$div(style = "background:#0b1020; color:#e7e5e4; border-radius:12px; padding:28px 26px; margin-bottom:24px;",
-        tags$h1("Cite RCDome", style = "font-size:35px; margin:0;"),
+        tags$h1(HTML(paste0("Cite ", rcdome_span())), style = "font-size:35px; margin:0;"),
         tags$p("Bibliographic references for the RCDome manuscript, software, and dataset.",
                style = "color:#d6d3d1; margin:6px 0 0; font-size:15px;")
       ),
       tags$div(style = "background:#ffffff; border:1px solid #e7e5e4; border-radius:12px; padding:22px 24px; margin-bottom:24px;",
         tags$h3("Manuscript", style = "margin-top:0;"),
-        tags$p("Submitted for publication — not yet published.", style = "color:#c2410c; font-weight:600; font-size:13px; margin-bottom:10px;"),
-        tags$textarea(id = "cite_text", CITATION_MANUSCRIPT, rows = 3, readonly = NA,
-                      style = "width:100%; padding:12px; border:1px solid #e7e5e4; border-radius:8px; font-size:14px; font-family:inherit; background:#f5f5f4; resize:vertical;"),
+        tags$p(HTML(paste0("Preprint — ", CITATION$journal, ". doi: ",
+          '<a href="https://doi.org/', CITATION$doi, '" target="_blank" rel="noopener">', CITATION$doi, '</a>')),
+          style = "color:#c2410c; font-weight:600; font-size:15px; margin-bottom:10px;"),
+        tags$div(id = "cite_text", HTML(CITATION_HTML),
+                 style = "width:100%; padding:14px; border:1px solid #e7e5e4; border-radius:8px; font-size:18px; line-height:1.6; font-family:inherit; background:#f5f5f4; word-wrap:break-word;"),
         tags$button(id = "cite_copy_btn", "Copy Citation",
-                    onclick = "var t=document.getElementById('cite_text'); t.focus(); t.select(); t.setSelectionRange(0,99999); var done=function(){document.getElementById('cite_copy_btn').textContent='✓ Copied!'; setTimeout(function(){document.getElementById('cite_copy_btn').textContent='Copy Citation';},2000);}; if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(done)}else{document.execCommand('copy'); done();}",
+                    onclick = "var t=document.getElementById('cite_text').textContent.trim(); var done=function(){document.getElementById('cite_copy_btn').textContent='✓ Copied!'; setTimeout(function(){document.getElementById('cite_copy_btn').textContent='Copy Citation';},2000);}; if(navigator.clipboard){navigator.clipboard.writeText(t).then(done)}else{var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();}",
                     style = "margin-top:10px; background:#FF9800; color:#0b1020; border:none; border-radius:8px; padding:8px 16px; font-size:14px; font-weight:700; cursor:pointer;"),
         tags$div(style = "margin-top:16px;",
           downloadButton("dl_bibtex", "BibTeX", class = "btn btn-sm", style = "margin-right:8px;"),
-          downloadButton("dl_ris", "RIS", class = "btn btn-sm")
+          downloadButton("dl_ris", "RIS", class = "btn btn-sm", style = "margin-right:8px;"),
+          downloadButton("dl_endnote", "EndNote", class = "btn btn-sm")
+        ),
+        tags$div(style = "margin-top:18px;",
+          tags$a(href = CITATION$article_url, target = "_blank", rel = "noopener", title = "Open the preprint on bioRxiv",
+            tags$img(src = "cite/qr_code.png", alt = "QR code to the RCDome preprint",
+                     style = "width:130px; height:auto; border:1px solid #e7e5e4; border-radius:8px; display:block;")),
+          tags$p(style = "font-size:13px; color:#57534e; margin-top:8px;",
+            "Scan to open the preprint — ",
+            tags$a(href = CITATION$article_url, target = "_blank", rel = "noopener", "bioRxiv", style = "color:#c2410c; font-weight:600;"))
         )
       ),
       tags$div(style = "background:#ffffff; border:1px solid #e7e5e4; border-radius:12px; padding:22px 24px;",
         tags$h3("Software & Data", style = "margin-top:0;"),
-        tags$ul(
+        tags$ul(style = "font-size:16px; line-height:1.8;",
           tags$li(tags$strong("RCDome website: "), tags$a(href = CITATION$website, target = "_blank", rel = "noopener", CITATION$website)),
           tags$li(tags$strong("GitHub repository: "), tags$a(href = CITATION$github, target = "_blank", rel = "noopener", CITATION$github)),
+          tags$li(tags$strong("Zenodo DOI: "), tags$a(href = paste0("https://doi.org/", CITATION$zenodo_doi), target = "_blank", rel = "noopener", CITATION$zenodo_doi)),
           tags$li(tags$strong("Dataset: "), CITATION$dataset)
         ),
         tags$p("The GitHub repository is a software resource, not a formally published or DOI-registered citation.",

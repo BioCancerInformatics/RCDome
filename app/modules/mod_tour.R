@@ -23,7 +23,7 @@ mod_tour_server <- function(id) {
       list(title = "The Network", icon = "\U0001F578", tab = "Network",
            text = "The Network shows the death core and its regulators. Click an edge to open the same Evidence Trail for that gene-RCD pair."),
       list(title = "The knowledge frontier", icon = "\u2696", tab = "Discrepancy Radar",
-           text = "The Discrepancy Radar shows where DeepSeek, Elicit, and Consensus disagree: 7,892 conflicts, color-coded, with the GPT arbitration and the human adjudication."),
+           text = "The Discrepancy Radar shows where DeepSeek, Elicit, and Consensus disagree: 7,905 disagreements (7,892 with third-opinion arbitration), color-coded, with the GPT arbitration and the human adjudication."),
       list(title = "A reference", icon = "\U0001F4C4", tab = NULL,
            text = "Every claim resolves to a real paper. Click a PMID or DOI to read the source; these links were benchmarked at 100% accuracy."),
       list(title = "You're ready", icon = "\u2728", tab = NULL,
