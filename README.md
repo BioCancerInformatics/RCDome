@@ -43,7 +43,7 @@ The **dome** is RCDome's visual signature. Its cupola rim carries the 53 canonic
   <img src="docs/figures/Figure_1_A4.png" width="1100">
 </p>
 
-The pipeline runs in one top-to-bottom workflow: **20 source databases and resources → five compilation channels (A recall · B precision · C AI screening · D manual curation · E Elicit Phase 3) → consolidation into 53 entities → three independent validations (DeepSeek six phases, Elicit, Consensus) → evidence-first adjudication → the 108-column matrix → the RCDome web application.**
+The pipeline runs in one top-to-bottom workflow: **20 source databases and resources → five compilation channels (A recall · B precision · C AI screening · D manual curation · E Elicit Phase 3) → consolidation into 53 entities → three independent analyses (DeepSeek six phases, Elicit, Consensus) → the 108-column matrix → the RCDome web application.**
 
 ## 🖼️ Overview infographic
 
