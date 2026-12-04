@@ -59,7 +59,6 @@ The pipeline runs in one top-to-bottom workflow: **20 source databases and resou
 
 | Folder | Purpose |
 |---|---|
-| `docs/manuscript` | The manuscript (governance V028) + the OD **M&M** and **Results** subsections |
 | `docs/supplementary` | Supplementary information, tables, and variable dictionary |
 | `docs/figures` | Figures 1–5 and Supplementary Figures S1–S3 (600-DPI TIFF + PNG) |
 | `docs/` | The traceability & governance contract (`docs/RCDome_Traceability_Contract.md`) |
@@ -94,7 +93,6 @@ score **S = 0.25·RS1 + 0.25·RS2 + 0.20·RS3 + 0.15·RS4 + 0.10·RS5 + 0.05·RS
 | Entity records | `data/RCDome_Decoder_53.csv` / `.xlsx` (+ `_FINAL`) |
 | Two-call review | (intermediate worksheets — available in the GitHub Release) |
 | Governance | `docs/governance/RCDome_Definition_Governance.md` (invariance · provenance P0–P3 · two-call) |
-| Methods / Results | `docs/manuscript/MandM_operational_definitions.md` + `docs/manuscript/Results_OD_census.md` |
 | Validation | DeepSeek full-text RAG · Consensus API · Europe PMC recovery · PubMed Knock Test (52/52) |
 | Verbatim source | `data/galluzzi2018_nccd_definitions.json` (NCCD 2018 Box 1, byte-identical) |
 
