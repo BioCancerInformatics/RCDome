@@ -61,7 +61,7 @@ The pipeline runs in one top-to-bottom workflow: **20 source databases and resou
 |---|---|
 | `docs/manuscript` | The manuscript (governance V028) + the OD **M&M** and **Results** subsections |
 | `docs/supplementary` | Supplementary information, tables, and variable dictionary |
-| `docs/figures` | Figures 1–4 and Supplementary Figures S1–S3 (600-DPI TIFF + PNG) |
+| `docs/figures` | Figures 1–5 and Supplementary Figures S1–S3 (600-DPI TIFF + PNG) |
 | `docs/` | The traceability & governance contract (`docs/RCDome_Traceability_Contract.md`) |
 | `docs/governance` | Medina's AI Governance Rules + the **RCDome Definition Governance** (invariance, provenance P0–P3, two-call) |
 | `docs/decoder` | OD inventory, draft definitions, review guide, sync tracking |
