@@ -21,36 +21,36 @@ The **dome** is RCDome's visual signature. Its cupola rim carries the 53 canonic
 
 > 📦 **Large assets** (entity figures, the matrix CSV, multi-omics tables) are distributed via the **GitHub Release** — see the release assets to reproduce the full app.
 
-## 📊 Key numbers (truth matrix V027)
+## 📊 Key numbers (truth matrix V028)
 
 | | |
 |---|---|
-| Matrix | **22,473 rows × 100 columns** |
+| Matrix | **22,473 rows × 108 columns** |
 | Unique gene–RCD pairs | **21,568** (+ 905 multi-database corroboration rows) |
 | HGNC-validated genes | **9,265** |
 | Canonicalized RCD-related entities | **53** (from 62 original name strings) |
 | Source databases and resources | **20** |
 | Independent analyses | **4** — DeepSeek · Elicit · Consensus · **Evidence-first adjudication** |
-| Executors / regulators / markers / unresolved | 225 / 4,455 / 95 / 16,793 |
-| Direction (promotes / protects) | 2,102 / 2,083 |
+| Executors / regulators / markers / unresolved | 139 / 3,352 / 76 / 17,939 |
+| Direction (promotes / protects) | 1,884 / 1,497 |
 | PMID titles verified against PubMed | **10,141 / 10,141 (100%)** |
 
-**Evidence-first adjudication (4th analysis).** Beyond the three independent classifiers, every gene–RCD pair carries a **final verbatim-grounded resolution** (`final_mechanistic` / `final_role` / `final_direction`), arbitrated by **GPT-4o + two human curators (Curator 1, Curator 2)** and tracked in the **Disagreement Radar** (7,905 label-disagreement rows on 7,831 unique pairs, all adjudicated). This is the evidence-first layer that resolved every classifier disagreement from the verbatim — the authoritative default across the app.
+**Evidence-first adjudication (4th analysis).** Beyond the three independent classifiers, every gene–RCD pair carries a **final verbatim-grounded resolution** (`final_mechanistic_v22` / `final_role_v22` / `final_direction_v22`), resolved by the **22-rule verbatim evidence-first adjudication** and tracked in the **Disagreement Radar** (7,905 label-disagreement rows on 7,831 unique pairs). This is the evidence-first layer that resolved every classifier disagreement from the verbatim — the authoritative default across the app.
 
 ## 🧭 Conceptual framework
 
 <p align="center">
-  <img src="docs/figures/Figure_1_pipeline.png" width="1100">
+  <img src="docs/figures/Figure_1_A4.png" width="1100">
 </p>
 
-The pipeline runs in one top-to-bottom workflow: **20 source databases and resources → five compilation channels (A recall · B precision · C AI screening · D manual curation · E Elicit Phase 3) → consolidation → three independent validations (DeepSeek, Elicit, Consensus) → the 100-column matrix → the RCDome web application.**
+The pipeline runs in one top-to-bottom workflow: **20 source databases and resources → five compilation channels (A recall · B precision · C AI screening · D manual curation · E Elicit Phase 3) → consolidation into 53 entities → three independent validations (DeepSeek six phases, Elicit, Consensus) → evidence-first adjudication → the 108-column matrix → the RCDome web application.**
 
 ## 🖼️ Overview infographic
 
 <p align="center">
   <img src="app/www/infographics/003_Infograph_Regulated_Cell_Death_Atlas_Overview.png" width="1100">
   <br>
-  <sub>Regulated Cell Death Atlas — one-page overview: the 53 canonicalized RCD-related entities colored by ontological level (L1–L5), the 9,265-gene atlas, the five compilation channels, and the evidence-first adjudication that produces the traceable 100-column matrix.</sub>
+  <sub>Regulated Cell Death Atlas — one-page overview: the 53 canonicalized RCD-related entities colored by ontological level (L1–L5), the 9,265-gene atlas, the five compilation channels, and the evidence-first adjudication that produces the traceable 108-column matrix.</sub>
 </p>
 
 ---
@@ -59,13 +59,13 @@ The pipeline runs in one top-to-bottom workflow: **20 source databases and resou
 
 | Folder | Purpose |
 |---|---|
-| `docs/manuscript` | The manuscript (governance V027) + the OD **M&M** and **Results** subsections |
+| `docs/manuscript` | The manuscript (governance V028) + the OD **M&M** and **Results** subsections |
 | `docs/supplementary` | Supplementary information, tables, and variable dictionary |
 | `docs/figures` | Figures 1–4 and Supplementary Figures S1–S3 (600-DPI TIFF + PNG) |
 | `docs/` | The traceability & governance contract (`docs/RCDome_Traceability_Contract.md`) |
 | `docs/governance` | Medina's AI Governance Rules + the **RCDome Definition Governance** (invariance, provenance P0–P3, two-call) |
 | `docs/decoder` | OD inventory, draft definitions, review guide, sync tracking |
-| `data/` | The truth matrix (`unified_gene_rcd_matrix_V027.rds` in-repo; the CSV is in the Release) + 10,141 verified PMID titles + the **53-entity decoder** (`RCDome_Decoder_53*`), NCCD-verbatim JSON |
+| `data/` | The truth matrix (`unified_gene_rcd_matrix_V028.rds` in-repo; the CSV is in the Release) + 10,141 verified PMID titles + the **53-entity decoder** (`RCDome_Decoder_53*`), NCCD-verbatim JSON |
 | `code/extraction` | Source-database extraction (channels A, B, E) |
 | `code/validation` | Phase 2A/D, DeepSeek CoT, and Consensus validation |
 | `code/decoder` | OD definition pipeline (build, S scoring, audits, merge, full-text RAG validation) |
@@ -118,7 +118,7 @@ setwd("/path/to/RCDome/app")
 shiny::runApp(appDir = ".", port = 8890, launch.browser = TRUE)
 ```
 
-The app loads `data/unified_gene_rcd_matrix_V027.rds` (place a copy in `app/data/`, or point `global.R` to it). The CSV (`unified_gene_rcd_matrix_V027.csv`) is the human-readable truth export (in the GitHub Release).
+The app loads `data/unified_gene_rcd_matrix_V028.rds` (place a copy in `app/data/`, or point `global.R` to it). The CSV (`unified_gene_rcd_matrix_V028.csv`) is the human-readable truth export (in the GitHub Release).
 
 ---
 
@@ -133,11 +133,12 @@ The app loads `data/unified_gene_rcd_matrix_V027.rds` (place a copy in `app/data
 
 | Analysis | Result |
 |---|---|
+| **Evidence-first 22-rule (392-pair NCCD golden set)** | recall 80.1% · specificity 95.8% · precision 95.3% · F1 87.0% · agreement 87.8% · Cohen's kappa 0.756 (95% CI 0.69–0.82) |
 | DeepSeek chain-of-thought (26-pair) | **100% accuracy · 0% false positives** |
 | Consensus neutral query (26-pair) | **100% accuracy · 0% false positives** |
 | Elicit post-export governance | 5/5 gates passed (allow-list 75.4→100% · unsupported EXECUTOR rate 53→0% · traceability 24→98%) |
 | PMID title validation | **10,141/10,141 (100%; 95% CI 99.96–100%)** |
-| Digital Molecular RCD Board & Q&A — 5 regression checks (n = 100 each): reference discipline, context fidelity, English-only, minimal source, insufficient-data | **100% each (95% CI 96.4–100%)** |
+| Digital Molecular RCD Board — 9-test benchmark | golden 26/26 (100%) · census 51/53 (96.2%) · fact-stability n = 73 · governance 0.054% (55,682 checks) · articulation 78/78 (100%) |
 
 ---
 
@@ -149,8 +150,8 @@ This project follows **Medina's AI Governance Rules in Writing Scientific Manusc
 
 | Item | Status |
 |---|---|
-| Matrix V027 | ✅ complete |
-| Manuscript, figures, supplementaries | ✅ complete (V027) |
+| Matrix V028 | ✅ complete |
+| Manuscript, figures, supplementaries | ✅ complete (V028) |
 | DeepSeek CoT (full matrix) | ✅ complete (21,568 pairs) |
 | Elicit (Phase 3) | ✅ complete |
 | **Consensus full run** | ✅ complete (21,568 / 21,568 pairs) |
