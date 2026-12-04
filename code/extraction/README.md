@@ -1,4 +1,4 @@
-# RCDome — Extraction & Classification Code Catalog (V027)
+# RCDome — Extraction and Classification Code Catalog (V027, archived)
 
 Python scripts that build the RCDome compendium: gene–RCD associations from **20
 databases and resources**, normalized into **53 canonicalized RCD-related

@@ -1,4 +1,6 @@
-# RCDome — Project-wide code catalog (V027)
+# RCDome — Project-wide code catalog (V028)
+
+Note: the superseded V027 pipeline is archived under `legacy_v027`.
 
 Every analysis family and its scripts, grouped by folder under `code/`.
 Generated from the actual files in the repository.
