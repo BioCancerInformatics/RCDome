@@ -64,14 +64,14 @@ The pipeline runs in one top-to-bottom workflow: **20 source databases and resou
 | `docs/` | The traceability & governance contract (`docs/RCDome_Traceability_Contract.md`) |
 | `docs/governance` | Medina's AI Governance Rules + the **RCDome Definition Governance** (invariance, provenance P0–P3, two-call) |
 | `docs/decoder` | OD inventory, draft definitions, review guide, sync tracking |
-| `data/` | The truth matrix (`unified_gene_rcd_matrix_V028.rds` in-repo; the CSV is in the Release) + 10,141 verified PMID titles + the **53-entity decoder** (`RCDome_Decoder_53*`), NCCD-verbatim JSON |
+| `data/` | The **53-entity decoder** (`RCDome_Decoder_53*`), the 10,141 verified PMID titles, the NCCD-verbatim JSON, and the MSigDB manual curation |
 | `code/extraction` | Source-database extraction (channels A, B, E) |
 | `code/validation` | Phase 2A/D, DeepSeek CoT, and Consensus validation |
 | `code/decoder` | OD definition pipeline (build, S scoring, audits, merge, full-text RAG validation) |
 | `code/benchmarks` | Agnostic benchmark scripts (v1–v11 + Consensus v1–v7) |
 | `code/merge` | Matrix merge/consolidation scripts |
 | `code/figures` | Figure generators (reproduce every figure) |
-| `app/` | The RCDome Shiny application |
+| `app/` | The RCDome Shiny application, including `app/data/unified_gene_rcd_matrix_V028.rds` (the truth matrix) and the discrepancy frames |
 | `results/changelogs` | Version changelog |
 
 Every copied file is listed in [`mirror_manifest.txt`](mirror_manifest.txt) with its **SHA-256 hash** — the full copy is integrity-checkable.
