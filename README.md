@@ -51,7 +51,7 @@ The pipeline runs in one top-to-bottom workflow: **20 source databases and resou
 <p align="center">
   <img src="app/www/infographics/003_Infograph_Regulated_Cell_Death_Evidence_Landscape.png" width="1100">
   <br>
-  <sub>Regulated Cell Death Evidence Landscape — one-page overview: the 22,473-row atlas across 9,265 HGNC-validated genes and 21,568 unique pairs, the 53 canonicalized RCD-related entities across the five ontological levels, the AI exploration through DeepSeek, Consensus, and Elicit with expert human adjudication, and the evidence-first findings of 3,500 mechanistically involved pairs with 139 executors and 3,352 regulators.</sub>
+  <sub>Regulated Cell Death Evidence Landscape — one-page overview: the 22,473-row atlas across 9,265 HGNC-validated genes and 21,568 unique pairs, the 53 canonicalized RCD-related entities colored by ontological level (L1–L5), the AI exploration through DeepSeek, Consensus, and Elicit with expert human adjudication, and the 22-rule evidence-first findings of 3,500 mechanistically involved pairs with 139 executors and 3,352 regulators.</sub>
 </p>
 
 ---
