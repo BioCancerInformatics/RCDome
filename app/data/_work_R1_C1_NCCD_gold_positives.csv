@@ -1,0 +1,45 @@
+form,token,gene
+Anoikis,FAK,PTK2
+Apoptosis (extrinsic),CD95/Fas,FAS
+Apoptosis (extrinsic),FADD,FADD
+Apoptosis (extrinsic),caspase-8,CASP8
+Apoptosis (intrinsic),Bcl-2,BCL2
+Apoptosis (intrinsic),Bcl-xL,BCL2L1
+Apoptosis (intrinsic),Bax,BAX
+Autosis,Na/K-ATPase,ATP1A1
+Autosis,Beclin-1,BECN1
+Autosis,ATG5/7,ATG5
+Autosis,ATG5/7,ATG7
+Cellular senescence,p53,TP53
+Cellular senescence,p16,CDKN2A
+Cellular senescence,p21,CDKN1A
+Efferocytosis,MERTK,MERTK
+Efferocytosis,AXL,AXL
+Efferocytosis,TYRO3,TYRO3
+Entotic cell death,Rho/ROCK,RHOA
+Entotic cell death,Rho/ROCK,ROCK1
+Entotic cell death,E-cadherin,CDH1
+Ferroptosis,GPX4,GPX4
+Ferroptosis,SLC7A11,SLC7A11
+Ferroptosis,ACSL4,ACSL4
+Immunogenic cell death,CALR,CALR
+Immunogenic cell death,HMGB1,HMGB1
+Immunogenic cell death,HSP70/90,HSPA1A
+Immunogenic cell death,HSP70/90,HSP90AA1
+Lysosomal cell death,cathepsin B,CTSB
+Lysosome-dependent cell death,LAMP1/2,LAMP1
+Lysosome-dependent cell death,LAMP1/2,LAMP2
+Mitotic catastrophe,CDK1,CDK1
+Mitotic catastrophe,Cyclin B,CCNB1
+Mitotic catastrophe,PLK1,PLK1
+Mitotic catastrophe,Aurora kinases,AURKA
+Mitotic catastrophe,Aurora kinases,AURKB
+NETotic cell death,MPO,MPO
+NETotic cell death,NE,ELANE
+NETotic cell death,PAD4,PADI4
+Parthanatos,PARP-1,PARP1
+Parthanatos,AIF,AIFM1
+Parthanatos,MIF,MIF
+Pyroptosis,Caspase-1,CASP1
+Pyroptosis,GSDMD,GSDMD
+Pyroptosis,NLRP3 inflammasome,NLRP3

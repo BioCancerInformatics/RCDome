@@ -1,0 +1,53 @@
+rcd_form,pmid,title,authors,journal,pubdate,doi
+Alkaliptosis,29248440,JTC801 Induces pH-dependent Death Specifically in Cancer Cells and Slows Growth of Tumors in Mice.,Song X; Zhu S; Xie Y; Liu J; Sun L; Zeng D,Gastroenterology,2018 Apr,10.1053/j.gastro.2017.12.004
+Ammonia-induced cell death,12388179,Role of glutamine and arginase in protection against ammonia-induced cell death in gastric epithelial cells.,Nakamura E; Hagen SJ,Am J Physiol Gastrointest Liver Physiol,2002 Dec,10.1152/ajpgi.00235.2002
+Anoikis,8106557,Disruption of epithelial cell-matrix interactions induces apoptosis.,Frisch SM; Francis H,J Cell Biol,1994 Feb,10.1083/jcb.124.4.619
+Aponecrosis,10567915,Aponecrosis: morphological and biochemical exploration of a syncretic process of cell death sharing apoptosis and necrosis.,Formigli L; Papucci L; Tani A; Schiavone N; Tempestini A; Orlandini GE,J Cell Physiol,2000 Jan,10.1002/(SICI)1097-4652(200001)182:1<41::AID-JCP5>3.0.CO;2-7
+Apoptosis,4561027,Apoptosis: a basic biological phenomenon with wide-ranging implications in tissue kinetics,Kerr JF; Wyllie AH; Currie AR,Br J Cancer,1972 Aug,10.1038/bjc.1972.33
+Apoptosis (extrinsic),7533326,The Fas death factor,Nagata S; Golstein P,Science,1995 Mar 10,10.1126/science.7533326
+Apoptosis (intrinsic),8689682,Induction of apoptotic program in cell-free extracts: requirement for dATP and cytochrome c,Liu X; Kim CN; Yang J; Jemmerson R; Wang X,Cell,1996 Jul 12,10.1016/s0092-8674(00)80085-9
+Autophagy,,The lysosome concept,de Duve C,Ciba Foundation Symposium on Lysosomes,1963,10.1002/9780470715314.ch1
+Autophagy-dependent cell death,4807128,The morphology of various types of cell death in prenatal tissues,Schweichel JU; Merker HJ,Teratology,1973 Jun,10.1002/tera.1420070306
+Autosis,24277826,"Autosis is a Na+,K+-ATPase-regulated form of cell death triggered by autophagy-inducing peptides, starvation, and hypoxia-ischemia.",Liu Y; Shoji-Kawata S; Sumpter RM Jr; Wei Y; Ginet V; Zhang L,Proc Natl Acad Sci U S A,2013 Dec 17,10.1073/pnas.1319661110
+Cellular senescence,13905658,The serial cultivation of human diploid cell strains,HAYFLICK L; MOORHEAD PS,Exp Cell Res,1961 Dec,10.1016/0014-4827(61)90192-6
+Cornification,11121154,Terminal differentiation of human keratinocytes and stratum corneum formation is associated with caspase-14 activation.,Eckhart L; Declercq W; Ban J; Rendl M; Lengauer B; Mayer C; Lippens S; Vandenabeele P; Tschachler E,The Journal of investigative dermatology,2000 Dec,10.1046/j.1523-1747.2000.00205.x
+Cuproptosis,35298263,Copper induces cell death by targeting lipoylated TCA cycle proteins.,Tsvetkov P; Coy S; Petrova B; Dreishpoon M; Verma A; Abdusamad M,Science,2022 Mar 18,10.1126/science.abf0529
+Disulfidptosis,36747082,Actin cytoskeleton vulnerability to disulfide stress mediates disulfidptosis.,Liu X; Nie L; Zhang Y; Yan Y; Wang C; Colic M,Nat Cell Biol,2023 Mar,10.1038/s41556-023-01091-2
+Efferocytosis,14585077,The final step in programmed cell death: phagocytes carry apoptotic cells to the grave,deCathelineau AM; Henson PM,Essays Biochem,2003,10.1042/bse0390105
+Entotic cell death,18045538,"A nonapoptotic cell death process, entosis, that occurs by cell-in-cell invasion.",Overholtzer M; Mailleux AA; Mouneimne G; Normand G; Schnitt SJ; King RW,Cell,2007 Nov 30,10.1016/j.cell.2007.10.040
+Erebosis,35468130,"Erebosis, a new cell death mechanism during homeostatic turnover of gut enterocytes.",Ciesielski HM; Nishida H; Takano T; Fukuhara A; Otani T; Ikegawa Y,PLoS Biol,2022 Apr,10.1371/journal.pbio.3001586
+Eryptosis,16910766,Mechanisms and significance of eryptosis.,Lang F; Lang KS; Lang PA; Huber SM; Wieder T,Antioxid Redox Signal,2006 Jul-Aug,10.1089/ars.2006.8.1183
+Ferroptosis,22632970,Ferroptosis: an iron-dependent form of nonapoptotic cell death.,Dixon SJ; Lemberg KM; Lamprecht MR; Skouta R; Zaitsev EM; Gleason CE,Cell,2012 May 25,10.1016/j.cell.2012.03.042
+Floatptosis,41115953,Bergeyella cardium variant induces a unique cytoplasmic vacuolization cell death floatptosis in macrophage.,Mao R; Pan H; Yang L; Fan Z; Li Y; Yu X,Cell Discov,2025 Oct 21,10.1038/s41421-025-00840-x
+Hypersensitive response,16465279,The hypersensitive response and the induction of cell death in plants,Morel JB; Dangl JL,Cell Death Differ,1997 Dec,10.1038/sj.cdd.4400309
+Immunogenic cell death,16365148,Caspase-dependent immunogenicity of doxorubicin-induced tumor cell death,Casares N; Pequignot MO; Tesniere A; Ghiringhelli F; Roux S; Chaput N; Schmitt E; Hamai A; Hervas-Stubbs S; Obeid M; Coutant F; Métivier D; Pichard E; Aucouturier P; Pierron G; Garrido C; Zitvogel L; Kroemer G,J Exp Med,2005 Dec 19,10.1084/jem.20050915
+Linker cell-type death,17199042,A morphologically conserved nonapoptotic program promotes linker cell death in Caenorhabditis elegans.,Abraham MC; Lu Y; Shaham S,Dev Cell,2007 Jan,10.1016/j.devcel.2006.11.012
+Lysoptosis,35022507,Lysoptosis is an evolutionarily conserved cell death pathway moderated by intracellular serpins.,Luke CJ; Markovina S; Good M; Wight IE; Thomas BJ; Linneman JM,Commun Biol,2022 Jan 12,10.1038/s42003-021-02953-x
+Lysosomal cell death,18955971,Lysosomal membrane permeabilization in cell death,Boya P; Kroemer G,Oncogene,2008 Oct 27,10.1038/onc.2008.310
+Lysosome-dependent cell death,23166840,Sensitivity to lysosome-dependent cell death is directly regulated by lysosomal cholesterol content,Appelqvist H; Sandin L; Björnström K; Saftig P; Garner B; Ollinger K; Kågedal K,PLoS One,2012,10.1371/journal.pone.0050262
+Lysozincrosis,34686351,"Lysosomal Zn(2+) release triggers rapid, mitochondria-mediated, non-apoptotic cell death in metastatic melanoma.",Du W; Gu M; Hu M; Pinchi P; Chen W; Ryan M,Cell Rep,2021 Oct 19,10.1016/j.celrep.2021.109848
+Metalloptosis,41094656,Targeting metalloptosis in tumor therapy: from molecular mechanisms to application of metal nanoparticles.,Wang J; Tian Q; Liu Y; Cai CY; Fu S; Li J,Mol Cancer,2025 Oct 16,10.1186/s12943-025-02414-7
+Methuosis,18567800,Active ras triggers death in glioblastoma cells through hyperstimulation of macropinocytosis,Overmeyer JH; Kaul A; Johnson EE; Maltese WA,Mol Cancer Res,2008 Jun,10.1158/1541-7786.MCR-07-2036
+Mitochondrial permeability transition,383019,The Ca2+-induced membrane transition in mitochondria. I. The protective mechanisms,Hunter DR; Haworth RA,Arch Biochem Biophys,1979 Jul,10.1016/0003-9861(79)90371-0
+Mitoptosis,10626278,"Mitochondrial physiology and pathology; concepts of programmed death of organelles, cells and organisms",Skulachev VP,Mol Aspects Med,1999 Jun,10.1016/s0098-2997(99)00008-4
+Mitotic catastrophe,1316996,Cold-sensitive mutants of p34cdc2 that suppress a mitotic catastrophe phenotype in fission yeast,Ayscough K; Hayles J; MacNeill SA; Nurse P,Mol Gen Genet,1992 Apr,10.1007/BF00266236
+Mitotic death,6027879,Macromolecular synthesis and delayed mitotic death due to radiation and drugs in Chlamydomonas and Chlorella.,Jacobson BS; Lee TC,Radiat Res,1967 Jul,
+Mitoxyperilysis,41317732,Innate immune and metabolic signals induce mitochondria-dependent membrane lysis via mitoxyperiosis.,Wang Y; Lu J; Carisey AF; Chadchan SB; Lee HW; Malireddi RKS,Cell,2025 Dec 11,10.1016/j.cell.2025.11.002
+MPT-driven necrosis,27161573,Mitochondrial Permeability Transition: New Findings and Persisting Uncertainties.,Izzo V; Bravo-San Pedro JM; Sica V; Kroemer G; Galluzzi L,Trends Cell Biol,2016 Sep,10.1016/j.tcb.2016.04.006
+Necroptosis,16408008,Chemical inhibitor of nonapoptotic cell death with therapeutic potential for ischemic brain injury,Degterev A; Huang Z; Boyce M; Li Y; Jagtap P; Mizushima N; Cuny GD; Mitchison TJ; Moskowitz MA; Yuan J,Nat Chem Biol,2005 Jul,10.1038/nchembio711
+Necrosis,,Die Cellularpathologie und die physiologische Heilkunde,Virchow R,Virchows Archiv,1859,10.1007/bf01945141
+NECSO,39915626,Persistent activation of TRPM4 triggers necrotic cell death characterized by sodium overload.,Fu W; Wang J; Li T; Qiao Y; Zhang Z; Zhang X,Nat Chem Biol,2025 Aug,10.1038/s41589-025-01841-3
+NETotic cell death,15001782,Neutrophil extracellular traps kill bacteria.,Brinkmann V; Reichard U; Goosmann C; Fauler B; Uhlemann Y; Weiss DS,Science,2004 Mar 5,10.1126/science.1092385
+Oncosis,7856735,"Apoptosis, oncosis, and necrosis. An overview of cell death.",Majno G; Joris I,Am J Pathol,1995 Jan,
+Oxeiptosis,29255269,"Oxeiptosis, a ROS-induced caspase-independent apoptosis-like cell-death pathway.",Holze C; Michaudel C; Mackowiak C; Haas DA; Benda C; Hubel P,Nat Immunol,2018 Feb,10.1038/s41590-017-0013-y
+PANoptosis,31850239,"ZBP1 and TAK1: Master Regulators of NLRP3 Inflammasome/Pyroptosis, Apoptosis, and Necroptosis (PAN-optosis).",Malireddi RKS; Kesavardhana S; Kanneganti TD,Front Cell Infect Microbiol,2019,10.3389/fcimb.2019.00406
+Paraptosis,11121041,"An alternative, nonapoptotic form of programmed cell death.",Sperandio S; de Belle I; Bredesen DE,Proc Natl Acad Sci U S A,2000 Dec 19,10.1073/pnas.97.26.14376
+Parthanatos,19076445,Mitochondrial and nuclear cross talk in cell death: parthanatos,Andrabi SA; Dawson TM; Dawson VL,Ann N Y Acad Sci,2008 Dec,10.1196/annals.1427.014
+Phagoptosis,22682109,Eaten alive! Cell death by primary phagocytosis: 'phagoptosis'.,Brown GC; Neher JJ,Trends Biochem Sci,2012 Aug,10.1016/j.tibs.2012.05.002
+Programmed cell death,14287218,PROGRAMMED CELL DEATH--I. CYTOLOGY OF DEGENERATION IN THE INTERSEGMENTAL MUSCLES OF THE PERNYI SILKMOTH.,LOCKSHIN RA; WILLIAMS CM,J Insect Physiol,1965 Feb,10.1016/0022-1910(65)90099-5
+Pyronecrosis,18005730,Microbial pathogen-induced necrotic cell death mediated by the inflammasome components CIAS1/cryopyrin/NLRP3 and ASC.,Willingham SB; Bergstralh DT; O'Connor W; Morrison AC; Taxman DJ; Duncan JA,Cell Host Microbe,2007 Sep 13,10.1016/j.chom.2007.07.009
+Pyroptosis,11303500,Pro-inflammatory programmed cell death,Cookson BT; Brennan MA,Trends Microbiol,2001 Mar,10.1016/s0966-842x(00)01936-3
+Regulated Necrosis,24452471,Regulated necrosis: the expanding network of non-apoptotic cell death pathways,Vanden Berghe T; Linkermann A; Jouan-Lanhouet S; Walczak H; Vandenabeele P,Nat Rev Mol Cell Biol,2014 Feb,10.1038/nrm3737
+Spectosis,40252640,Red blood cells undergo lytic programmed cell death involving NLRP3.,Chen Y; Chen S; Liu Z; Wang Y; An N; Chen Y,Cell,2025 May 29,10.1016/j.cell.2025.03.039
+Triaptosis,39446948,Dietary pro-oxidant therapy by a vitamin K precursor targets PI 3-kinase VPS34 function.,Swamynathan MM; Kuang S; Watrud KE; Doherty MR; Gineste C; Mathew G,Science,2024 Oct 25,10.1126/science.adk9167
+Vacuolar cell death,15358773,Autophagy gene disruption reveals a non-vacuolar cell death pathway in Dictyostelium.,Kosta A; Roisin-Bouffay C; Luciani MF; Otto GP; Kessin RH; Golstein P,J Biol Chem,2004 Nov 12,10.1074/jbc.M408924200

@@ -1,4 +1,4 @@
-# RCDome GitHub mirror manifest — V028 (clean functional tree)
+# RCDome GitHub mirror manifest — V028 (complete functional tree)
 # sha256  |  size  |  path
 
 b52971117d1f52e17fc67733c54b6f6bf2e24d3bfeab85bde07f62c8a4b169b0         276  .env.example
@@ -93,56 +93,219 @@ fae1d68c2a87333bb0e2ff42f0c29f32429a82830e5e5b3e39ea63cf45a746ee       29845  ap
 cf6454731b363e09c5447feccfb97e0001b832e12033b9e1f337cd3e70741203       24887  app/data/RCD modulo/descricao RCDs/Spectosis.txt
 e598081551ec2a99fac4547d161716e1d8c58cc713f7017657db1d88cbac238b       21805  app/data/RCD modulo/descricao RCDs/Triaptosis.txt
 2fb9886e599b59b80fd6013723240b7e6833e1bfe7e556bdbebcc44d4853f87c       22259  app/data/RCD modulo/descricao RCDs/Vacuolar cell death.txt
-c312a2690d5579ff27ef5239be5c3727c57722361a183a5b7a09b6962173bc17      481230  app/data/RCD modulo/logo RCDs/Alkaliptosis.JPG
-54d31aa0281e753fa9ec0771c2b79220446f7008c29a1cc766e9e290f49651c6      444194  app/data/RCD modulo/logo RCDs/Anoikis.JPG
-d7712089978c501836a4c9f06fc6259489b222fcc66affad1166f41aad7a216e      549496  app/data/RCD modulo/logo RCDs/Apoptosis.JPG
-449711345ec9b46ec4014db4f7254c71e7c054c94c427aeade18cb4ddcdd009f      604330  app/data/RCD modulo/logo RCDs/Autophagy.JPG
-bc82fd96f5a70c690549a68a0ecf2de16efbcca002a919d4f8be5ab849824c1b      611448  app/data/RCD modulo/logo RCDs/Autosis.JPG
-6dfc30fd80b49d674b82ba9f5ffdd5a745f4597242a70af5a46a1ad87d6d161e      478549  app/data/RCD modulo/logo RCDs/Cellular senescence.JPG
-7160d21546d4e7680c4acf8099060dc9daa0e9a0ce0c15f81f90d317482fa318      456697  app/data/RCD modulo/logo RCDs/Cuproptosis.JPG
-81c06927e118190435ca46aa12380313475a4d13afe2a1fff1a2ebb5ed357207      455264  app/data/RCD modulo/logo RCDs/Disulfidptosis.JPG
-5b8100790b07e1b11889f010ec8d8ff47ab94463fb339bed2982f8abbb1704ef      456519  app/data/RCD modulo/logo RCDs/Efferocytosis.JPG
-5b39334e68cd9367b057ff0ff226cb4ebfd43f5a8b5fad015becc697339ef368      451019  app/data/RCD modulo/logo RCDs/Entosis.JPG
-e9e857861ba8819db5d00e67b2680681b4afbed98ae0907d97a1977b4b0402d2      461695  app/data/RCD modulo/logo RCDs/Erebosis.JPG
-433eac217fd763d27a04e3b3e6f93051a15f679527370af25887490ddbb4022a      462830  app/data/RCD modulo/logo RCDs/Ferroptosis.JPG
-eec65dd8d7cd289a2f2e375e97d83903319ec8028816db3f1b9d3c937db3f2bb      450043  app/data/RCD modulo/logo RCDs/Immunogenic cell death.JPG
-64df18aac5fe1752d1a8ff9619b8ca682b07bdd7d3b1cff80068f2a472a1b119      524939  app/data/RCD modulo/logo RCDs/Lysosome-dependent cell death.JPG
-3bcfe213c98c5d62a09a406d3cbbf6a7417ed4f868dc91b81774f9d1c6c1ef0e      455707  app/data/RCD modulo/logo RCDs/Methuosis.JPG
-4dc2d9b78d4891b528d0c011274594fa0eeea0d7d53fabe2b3b652544e4e5a8c      487090  app/data/RCD modulo/logo RCDs/Mitochondrial permeability transition.JPG
-7f01658c470cddd2a16e0fb831e163c7af0f1fd5c0c409b42b7cb9dd8af80d01      461578  app/data/RCD modulo/logo RCDs/Mitoptosis.JPG
-564587a6289f631c66e6cf74020f10e44de54701593e5db9bb8b527442247b22      443973  app/data/RCD modulo/logo RCDs/Mitotic catastrophe.JPG
-647dcd90340649422a792f40521eab0ae879728d01223df9087ace9ed1eaaca4      564063  app/data/RCD modulo/logo RCDs/NETosis.JPG
-68ca2136398cc03b97fa07164a6aa6ad56876f180957f1793e209e99141c9694      495768  app/data/RCD modulo/logo RCDs/Necroptosis.JPG
-f1859a77b7078785db7d0590eae424e1e0cc0b60afce485500a8e4812c2ccab9      488350  app/data/RCD modulo/logo RCDs/Necrosis.JPG
-c3c27ac1be7367fdec5ec03999256f9f62036a64bcd2866176328cb9470a5b4e      484780  app/data/RCD modulo/logo RCDs/Oxeiptosis.JPG
-655e930d05217141a7a45984dd9d7c8bd9668f5717bea64de8aa0d1ca435c22b      431263  app/data/RCD modulo/logo RCDs/Paraptosis.JPG
-e25881bf7ce519d16fc59074aa427e6f8d2c01f3f6c30f17ff06d847c634ef51      463709  app/data/RCD modulo/logo RCDs/Parthanatos.JPG
-7cb23df8a7995f8055d6246c32ff665d9af3060173310311c24f51ef9e1610c4      522354  app/data/RCD modulo/logo RCDs/Pyroptosis.JPG
-b81169cbaaa2b15c25a7440a2d1f9a05784aa0faf2713292d9a546beead4bb96        3155  app/data/RCD modulo/logo RCDs/thumbs/Alkaliptosis.JPG
-9cd6096bab5a509c3f69595cdfbd1b6152b8cd90e78d9af93d9761622c008a50        2557  app/data/RCD modulo/logo RCDs/thumbs/Anoikis.JPG
-2b1db7b4b0f19c13319a99be049491f878e23e0ac7d481fc19aa7c25a79f1038        3868  app/data/RCD modulo/logo RCDs/thumbs/Apoptosis.JPG
-72a154ed634e5b6fa9d734f3b2504cc06d67cbfa61169bebed44586f612415e1        3432  app/data/RCD modulo/logo RCDs/thumbs/Autophagy.JPG
-5ea5b17b079cb16949d9543822775418a9845abce7ac07c96049b0da1566f2e9        4343  app/data/RCD modulo/logo RCDs/thumbs/Autosis.JPG
-323c22265dd11b7f61db9e01643eb72dd277cb57cfa7aacd5204964f09f20d6f        2845  app/data/RCD modulo/logo RCDs/thumbs/Cellular senescence.JPG
-2cabf5d928be09419b5e2b9b155a25e1522318f709533f022ad5372c0f45cefe        3005  app/data/RCD modulo/logo RCDs/thumbs/Cuproptosis.JPG
-86e7fa9b781fd5aedb0816ad9a3e568e2a344e43a204805fb04a24bf975f514c        2776  app/data/RCD modulo/logo RCDs/thumbs/Disulfidptosis.JPG
-0edd0eb47565068cc9f2810ba8d675cf9f0c0c323b0087adfebcfaa46b6a6fc3        2983  app/data/RCD modulo/logo RCDs/thumbs/Efferocytosis.JPG
-e7996062704dfec62848c1c21bf4bc737dce97d7fc6782b4b45df5f99a914940        2477  app/data/RCD modulo/logo RCDs/thumbs/Entosis.JPG
-ce2e733188bd8b0589330b3ae32e9a7c37d71fc88358657efba8ec820281fb78        2999  app/data/RCD modulo/logo RCDs/thumbs/Erebosis.JPG
-767f6d59e2579f2f596baa3d09384c2f021a0de3ac77da76621d34f9e5059f41        2876  app/data/RCD modulo/logo RCDs/thumbs/Ferroptosis.JPG
-aa4e86372cb5d51c7ff926c59ac8b20e6222bf218b6eee47be3295327cb626dc        2967  app/data/RCD modulo/logo RCDs/thumbs/Immunogenic cell death.JPG
-57d7f8df0c811397c595a6d33ede7123244e37c5bcac415f1149e29d0d7e49e3        3902  app/data/RCD modulo/logo RCDs/thumbs/Lysosome-dependent cell death.JPG
-04919fb4ec334dcb33ec059f65a65443ab28b685bb555338f72c9c15a8af23b3        3094  app/data/RCD modulo/logo RCDs/thumbs/Methuosis.JPG
-a7fa68f296de5d0d30035d1193c8d4ad7204d258393364ab1e8dab7766a7e84b        2935  app/data/RCD modulo/logo RCDs/thumbs/Mitochondrial permeability transition.JPG
-c485fd7dccb18cccd9fe7fb7288d55c8732c39317bb8e945fb6fbee76b07eb52        2863  app/data/RCD modulo/logo RCDs/thumbs/Mitoptosis.JPG
-10430185bb631b6bed56f45eb0fe205646afd6ca095159e3a671ce193ed3db10        2988  app/data/RCD modulo/logo RCDs/thumbs/Mitotic catastrophe.JPG
-39625eade5ed3aa6ded78f56cbef4ed19aa03cdd54d5d2f470a488a4ea076d52        3046  app/data/RCD modulo/logo RCDs/thumbs/NETosis.JPG
-3b74a6ab1af42e8c9f5deb75b6e59ec1ede798242edacc1e103115fb94473d8b        3375  app/data/RCD modulo/logo RCDs/thumbs/Necroptosis.JPG
-2e44ff2fa8d776a22789833f622cb97185a1c5f6d855d2d6dd9e48f4d3220e01        3408  app/data/RCD modulo/logo RCDs/thumbs/Necrosis.JPG
-e3392877e5b4b1bcff36b436507da1d23f5939b9bab5ca4989011aa1a09db359        3048  app/data/RCD modulo/logo RCDs/thumbs/Oxeiptosis.JPG
-2ce96156358d5da1b797ef097544a327fc85187c13b03d4e5c898d2097ca1880        2452  app/data/RCD modulo/logo RCDs/thumbs/Paraptosis.JPG
-2bcaae037be0afccd9ca57205a9af975594cbd01c2fe3a2e1a0f2e75bfdc730e        3410  app/data/RCD modulo/logo RCDs/thumbs/Parthanatos.JPG
-3e8860fb3a7ffb693095a66090bbbbdc3aa01dfb8c6d364be4213a2dc2c9b248        3836  app/data/RCD modulo/logo RCDs/thumbs/Pyroptosis.JPG
+a1fd6814c5cdeaa7562e190b9a853fadd2bfa86362778a9d17e61d95caf6311c     2140643  app/data/RCD modulo/figuras RCDs/Alkaliptosis.png
+08db94d0bc9a471c28cf3e12356e74f3d82d4bc56fed275aff24adde6c5ebb68     2322394  app/data/RCD modulo/figuras RCDs/Ammonia-Induced Cell Death.png
+d86d5d6fc66ee61ec951a1c1056391a3f8af67c76f42962b5402271c47cff24b     2255675  app/data/RCD modulo/figuras RCDs/Anoikis.png
+a85621e2cfe609405df935d08984101dbf3cae5029ba1b4b784470a5204243e7     2342371  app/data/RCD modulo/figuras RCDs/Aponecrosis.png
+74f78d6c9fbc2c83c6a4fe6dbd7eb6d09efcbba7b20e38dc48fd5bbc4389b918     2406956  app/data/RCD modulo/figuras RCDs/Apoptosis (Extrinsic).png
+f957b8e593fba6e86391bfb3a5467fbc8e0b6fee9bebf2f0db0f4708430d1db4     1730511  app/data/RCD modulo/figuras RCDs/Apoptosis (Intrinsic).png
+218c31c9b675daa80c4b359850385e372364fe7a99d96bb9ae065ac7e229b9c6     1678636  app/data/RCD modulo/figuras RCDs/Apoptosis.png
+28473b6f0e60ea95bf502f8b34a75cadb5066af7f382e27ad90249e2bbcb2ce6     2057755  app/data/RCD modulo/figuras RCDs/Autophagy-Dependent Cell Death.png
+2506d947be2462236c209837fa8cc7030ab917988bb90a3188d186576664ad3c     1974413  app/data/RCD modulo/figuras RCDs/Autophagy.png
+3686c2c8ac503563197adf11de421f96ff758d6b9bfab2582d9301338601f9f6     2071324  app/data/RCD modulo/figuras RCDs/Autosis.png
+41af815e3e2588aba5dede4b7d50dd3354c203c9c16eec0b832b02cec2249ed5     2130062  app/data/RCD modulo/figuras RCDs/Cellular senescence.png
+fd3ca276c7a7db5c80e66fb96a8729baaec45cb8eda4a5ffdbf976325f3e03ea     1887173  app/data/RCD modulo/figuras RCDs/Cornification.png
+495f7f76b0e7cc8377b7175b214390a3e1eda93099967d2deb3e94d781e1920f     2006107  app/data/RCD modulo/figuras RCDs/Cuproptosis.png
+3dc6423b321b0aa2615d11203adba251fde8ab74eada12c4c6e904765b42b819     2113601  app/data/RCD modulo/figuras RCDs/Disulfidptosis.png
+13eafdcade20ebf5a30a51b2ba02b14e24235d44a64d10f2f92ab132c634eca6     2238964  app/data/RCD modulo/figuras RCDs/Efferocytosis.png
+fcae8b52c3989d60dd5c2d995d74debc3c2ae4b2e85353fd54694f08d068d798     1868742  app/data/RCD modulo/figuras RCDs/Entotic cell death.png
+31c3406079b034d94aa80a7d96a0a313461cc64ddc60aca79110d936fbb504cd     2166154  app/data/RCD modulo/figuras RCDs/Erebosis.png
+72711e0287ce5b34856e86396ac6aa042c04fda420eebfc91d9b2b614f5366e9     2038852  app/data/RCD modulo/figuras RCDs/Eryptosis.png
+089670ab1e544d8bd2b63aa710bed222d610c76efbb5f1169c68fffee3803be5     2110164  app/data/RCD modulo/figuras RCDs/Ferroptosis.png
+7df8c97a08e3c5ce7ec114410eb122dfd2e6b360d32ffc343c9d84d1dca46505     2166194  app/data/RCD modulo/figuras RCDs/Floatptosis.png
+df2bbd80e4aaf2054f7961104772aaf1d347a50d374cad0111ce18e004f52484     2054522  app/data/RCD modulo/figuras RCDs/Hypersensitive response.png
+0474221f732794da57d33e3fc3f6144d59bbfa3af10719690367334e670fbf78     2068846  app/data/RCD modulo/figuras RCDs/Immunogenic cell death.png
+502bf445ee607ff94d1a8ff190b3d772a3ac90ccba7fbb0a63392338c15720f7     1903643  app/data/RCD modulo/figuras RCDs/Linker Cell-Type Death.png
+c4836b4096528909bb4600e4cdfc5057eac5a98c1b097c3074355de09117fe3e     2284513  app/data/RCD modulo/figuras RCDs/Lysoptosis.png
+1cc55bcdd763ce9032bc0543fe3eaad1a580dcf8d59e86ce12c055748fccee05     2145431  app/data/RCD modulo/figuras RCDs/Lysosomal Cell Death.png
+cb451c77c0153585fdcf72083b9803796fb43a38b20ca468fb1769851c469a34     2138938  app/data/RCD modulo/figuras RCDs/Lysosome-Dependent Cell Death.png
+06064a99d5e44e3c908bb8c384faabff12549873dfe038446cfbc69c251c5976     2206614  app/data/RCD modulo/figuras RCDs/Lysozincrosis.png
+0da3366ede4047dd70e35b393e66fdb6e5e52f24cca7d34d30f4b1812e0c8e94     2107682  app/data/RCD modulo/figuras RCDs/MPT-driven necrosis.png
+c8219a9a550c7ce37f2e2ad10983bca55e04a5057c63fa0f8367a70941fd63a8     2182003  app/data/RCD modulo/figuras RCDs/Metalloptosis.png
+3a2a61f2f3ec90247c8b7e0dad741c4f761b94343e25e61ab6ae98545aed6bcb     1869929  app/data/RCD modulo/figuras RCDs/Methuosis.png
+d071246543f5739952c8daecc861c2022578181e180c3b5ea8415d2d968d9aac     2009620  app/data/RCD modulo/figuras RCDs/Mitochondrial Permeability Transition.png
+3b628a1edd1e4089b20bfce727b2d41302cada3f133796241548bf58a08d33e9     2012191  app/data/RCD modulo/figuras RCDs/Mitoptosis.png
+b2b677a2e0ffc4e5729c4f6cd2243eb52cec51ac39efa20b48d4f320f8979b82     2118681  app/data/RCD modulo/figuras RCDs/Mitotic Catastrophe.png
+958e3dd320e836b5060dff5a2d474a31b8c19b77d8d67b974bdc450b0ce60321     2245995  app/data/RCD modulo/figuras RCDs/Mitotic death.png
+b201ece6c59708454eeb076e1c23915dd8d0ca0316c12919f4e5074d9d142eb5     1853539  app/data/RCD modulo/figuras RCDs/Mitoxyperilysis.png
+d233e4862a797d8ee507aec5d069af6858e1004d0563ebc7e00ca671a81b76e0     1914714  app/data/RCD modulo/figuras RCDs/NECSO.png
+648157144f4442afb986c05a9dbd97852af70fadf2908bc39a61c03e43500880     2105607  app/data/RCD modulo/figuras RCDs/NETotic cell death.png
+1e2f959cf4baae5fb6725ed26209311bc2fa2b365d0cca58fa19dc1e6a98aaf7     1863206  app/data/RCD modulo/figuras RCDs/Necroptosis.png
+81e8bd71a026e46532b91f6aa48dac39a04f14ca2c3e14d65a615cade1e900a4     2035034  app/data/RCD modulo/figuras RCDs/Necrosis.png
+82b19db75a87bc022a6f70dce8be286d35178af339ae12984b8d902c47064885     2109886  app/data/RCD modulo/figuras RCDs/Oncosis.png
+8409ea562340d27c7bb9349585bbd60c53f9ffcb8ae844ed5a44119f319d3eda     2088412  app/data/RCD modulo/figuras RCDs/Oxeiptosis.png
+166c81cfa5f9f33f8aed7c9275d12678587467cd0f98efb20acab545967dedf6     2200465  app/data/RCD modulo/figuras RCDs/PANoptosis.png
+08483b089a5ae33c8b9ada0ee68abcb5b758d16e73a18a18354901e18636769b     2256877  app/data/RCD modulo/figuras RCDs/Paraptosis.png
+70173bc5f3bc1eb2831c93b757e6097e9df0c08e0df42f4e0dd13fac67d1b5d6     2159698  app/data/RCD modulo/figuras RCDs/Parthanatos.png
+08bcbf56d8e5969df7afeed6cb993381aea35fafd0779c96c8a2d37a11a86e27     2364750  app/data/RCD modulo/figuras RCDs/Phagoptosis.png
+e44236242163a4f5131b39f1a0356a14f00cd2d8021d327ecf15e90a17de2597     2085476  app/data/RCD modulo/figuras RCDs/Programmed cell death.png
+1df763e20723147f9d42ba74b1177a7cc12f9536640ad156015caa8231a6228d       24725  app/data/RCD modulo/figuras RCDs/Prompts.docx
+57c64d41ad87dfe28a569720d04c73b1b577ced61eb4e70deab63dcbfd4b771e     2091863  app/data/RCD modulo/figuras RCDs/Pyronecrosis.png
+9dd2af050899b5992c8e2b4ab713a073908e3f2704a5676bc79b45e478a08b26     2109816  app/data/RCD modulo/figuras RCDs/Pyroptosis.png
+bf699a2b51ce7b0799b669cdbc4909a1956e8f91e3ed882c1b304a0ce8bf94b6     1919528  app/data/RCD modulo/figuras RCDs/Regulated Necrosis.png
+a2cd92014a7e46b65c755395dc7a32147aa41011a575224660728b6b7db9b7a6     2025648  app/data/RCD modulo/figuras RCDs/Senescence and Autophagy in Cancer.png
+25993f12f3e877b0a5409c6ebda791a33ec7e33e52f022b5253c724a976fe623     1954866  app/data/RCD modulo/figuras RCDs/Spectosis.png
+e81fc7b8cab1555b401e9a941d92ab5bc99440eea48348b4f716c604fd49b647     1953996  app/data/RCD modulo/figuras RCDs/Triaptosis.png
+722a4d3b3e8548a6b3fe58a489bb55597ae00838de10392e70a82ae79d5f763c     2061115  app/data/RCD modulo/figuras RCDs/Vacuolar cell death.png
+78781c4de1e556e8612e1ced2c1291b1b76f41c806b6ca41159b09679a1f3b03        2982  app/data/RCD modulo/legendas/Alkaliptosis.txt
+1f0f27b6a71d2633bb982031cc94e05f61c30e2fbd0fa494350a68f78a82755b        2470  app/data/RCD modulo/legendas/Ammonia-induced cell death.txt
+aab8c9426ab8eeea3eaf8d4d7ab74bbf5b217f74a36d0e163926c61aef39de7b        2211  app/data/RCD modulo/legendas/Anoikis.txt
+f44b023e7900eb456d400ffb9f520bea5d865f5237936b479784c0afd1ae5951        2493  app/data/RCD modulo/legendas/Aponecrosis.txt
+316d2f6b413dff5e3cf202884d7954942ccbb9a0f57fc090a04160e8341b76e4        2207  app/data/RCD modulo/legendas/Apoptosis (extrinsic).txt
+e4b79e94af1879ac3db77eced5241733c0f3383e453bfd3318b248fe5dafb30c        2354  app/data/RCD modulo/legendas/Apoptosis (intrinsic).txt
+3cd04c85ceb79c601898da4840779264e226cb0e1d30569f7d64c3b431b5060c        2442  app/data/RCD modulo/legendas/Apoptosis.txt
+14ad114998fec04d62e755c3c9bc428d194c3a1be25a0399ccbda87383d759ce        2418  app/data/RCD modulo/legendas/Autophagy-dependent cell death.txt
+8d0edd4f619d656a0b72675838c38e3a757de0199e68d2578ce843d122773a39        2227  app/data/RCD modulo/legendas/Autophagy.txt
+e9a917cb913a0863b0f8c1f1ec91e1ab10f264e3f11ec4f45da0dab7a311b93e        2349  app/data/RCD modulo/legendas/Autosis.txt
+4a1807a711b59cb4b39db38b5db52429837fe2e0d951c87b1a9711911e8d7327        2477  app/data/RCD modulo/legendas/Cellular senescence.txt
+cb7597e2cfb37a4c7e850b133a81b672e43ab91be284f2f05a377a0ad25bff90        2557  app/data/RCD modulo/legendas/Cornification.txt
+2b23e1819df93c17e009a1348fab7cf29d2c1218b6f624f2af0beff7ed43c3f8        2420  app/data/RCD modulo/legendas/Cuproptosis.txt
+51fe9d2570978b69b901130cd3b0569edde36ac2c20ea653a35813feccb9d3d8        2407  app/data/RCD modulo/legendas/Disulfidptosis.txt
+2bc16ae46b6d0e80b667f46a4481511eb1bdd5de252b6397f2b4ea57bb2e0a1e        2204  app/data/RCD modulo/legendas/Efferocytosis.txt
+f0316d45903cbaaa571098bcafce9d8f9d43672e5408fcb688c53c564e6aec5e        2433  app/data/RCD modulo/legendas/Entotic cell death.txt
+29fe92ffb69f64a13d1cb74f9355f1ffd33cd6d238c3c31517d8e456df41baf3        2474  app/data/RCD modulo/legendas/Erebosis.txt
+7991892cd379d3d88181bac4b57e6d0e91e15b6e313a558aa4e9e652b13c08ec        2571  app/data/RCD modulo/legendas/Eryptosis.txt
+ca2395b0f28c73c6ba1ef0d3cae3f042e606908b61a3115046411a4a937eee6f        2606  app/data/RCD modulo/legendas/Ferroptosis.txt
+ffff284b3931c771dd5915343ab0e7f03b58fed65cecb25ec5baec4fb47bb186        2446  app/data/RCD modulo/legendas/Floatptosis.txt
+c62690da4e350143957d71659aae58e12ea334a89c425bdce4ffd865678aaf4b        2443  app/data/RCD modulo/legendas/Hypersensitive response.txt
+249b5d8002433f3b5540bbde8f21edea1fb0b8466ac5858886bce7873d7e9a6a        2417  app/data/RCD modulo/legendas/Immunogenic cell death.txt
+0ff7144095c29521ed64d66e36c62676ccbf3b586d99abeac6e58a661e04ea12        2286  app/data/RCD modulo/legendas/Linker cell-type death.txt
+f3fa3bd0e6a4caf9c4dce4651fac5d8156c599660745f09167ea3965bd82d1bd        2483  app/data/RCD modulo/legendas/Lysoptosis.txt
+4614635e060ecf70cff07bddbb92e5986a9191ac54ed8285cf2efb8f606b46d4        2339  app/data/RCD modulo/legendas/Lysosomal cell death.txt
+9131c1f213818e5e1a9f7738c64e488d9e6060995f1f0cdeeccc4f335a9e1801        2223  app/data/RCD modulo/legendas/Lysosome-dependent cell death.txt
+a41c9415243f7565d2bbc391abc7dcc70803f6d8760c4bcbf65bbd5fdb108ea0        2203  app/data/RCD modulo/legendas/Lysozincrosis.txt
+2bb25bbe36e9cea73c282ed808fe66e7e25ab5121e4cefa078aeca3ba32b01f2        2134  app/data/RCD modulo/legendas/MPT-driven necrosis.txt
+d1903d586908353d27b0c740fa483f8b7eafb7f9d6f101bfac187db7323bfce0        2341  app/data/RCD modulo/legendas/Metalloptosis.txt
+164c2c962ac125da8a9611b44a4cb511e42ecad12de5257c00f12ffda0d91921        1974  app/data/RCD modulo/legendas/Methuosis.txt
+3e9325619818aaa2c57a3a69882fa09ac428c4ab4d6a9f0cb4be0ac9a6a6f15e        2309  app/data/RCD modulo/legendas/Mitochondrial permeability transition.txt
+c1ac10cd6846a64122f8269be4aedb98faf064568992a30df59a8252445c2f71        2490  app/data/RCD modulo/legendas/Mitoptosis.txt
+3d229e924a9e362c8ebd1c78a9705c33a598eb2267e5957c7e245b765b71ff09        2790  app/data/RCD modulo/legendas/Mitotic catastrophe.txt
+05e31da859562e2203a2f1a61cf360a4879a1cb4a09b2fbb9956c07af1e53773        2107  app/data/RCD modulo/legendas/Mitotic death.txt
+a2f0b1dbb0198f953feeb065154783576eef8bca17831febbb8a86b31a5edae0        2134  app/data/RCD modulo/legendas/Mitoxyperilysis.txt
+96746b6cc0c2126abe9a592db3ab4a02c301b43e289617e42e57d3d26b278a71        1975  app/data/RCD modulo/legendas/NECSO.txt
+6b14573e36335cf0084cdc90b3c151641f55ef52bcd2d15b0e0d8c446471c74f        2087  app/data/RCD modulo/legendas/NETotic cell death.txt
+30ec8c23fdfea630add7e4f58c5aa71eaa24724a5ef1e1e3fac030cebe6f402a        2045  app/data/RCD modulo/legendas/Necroptosis.txt
+7966ce4471671aa72839d89cdba2b57df355eb917c4c2c15a61511b664717852        2002  app/data/RCD modulo/legendas/Necrosis.txt
+f9d2cf28d6401cbbf8fdedd8ae19f885d543deeb1faaf0347fc0217f57622fcc        2108  app/data/RCD modulo/legendas/Oncosis.txt
+d2ff823013d6eb82e1a7b3ffa4f2eeceeba3295a42d4b5ffd66f0009d567b845        1804  app/data/RCD modulo/legendas/Oxeiptosis.txt
+76ba14ae22d8faa3746da435fecf5f6c9054730638e1654a53ba08cbe5d8eaed        2450  app/data/RCD modulo/legendas/PANoptosis.txt
+9af111b75277e4077af9a30de58163710f9c931ab1c04ab8f9512b71a8a6314d        2315  app/data/RCD modulo/legendas/Paraptosis.txt
+36b495a066009b043ce38f290281a2bb897b35cf05980bade48af71e5f6d14f4        2231  app/data/RCD modulo/legendas/Parthanatos.txt
+282baa8087596f05a5fff615e75d23c465a44e5b55209c2ae7b3bbe29d38f4b2        2694  app/data/RCD modulo/legendas/Phagoptosis.txt
+6e6e3af60fd8170ee76427f59f5cc6774e732e2e2750c542b59b8fb5766ff0bd        2295  app/data/RCD modulo/legendas/Programmed cell death.txt
+a0bfacb12b3afeb3a9e376b9fd082c886b9bdb46c21e4e318551590341950a4d        2281  app/data/RCD modulo/legendas/Pyronecrosis.txt
+dd5518974f59c718f658a9da6df3b5fcd3fb48478748691bfd0c7487ed26eed9        2432  app/data/RCD modulo/legendas/Pyroptosis.txt
+5b156406d4e33b34895dcc453fe9ccdffddaaaee8bc3c68b06eb23eff03a207c        2352  app/data/RCD modulo/legendas/Regulated Necrosis.txt
+34d1da4d39d18430b657a8222f769658d1b389d318fdfa7d6a533225a7c77280        2230  app/data/RCD modulo/legendas/Senescence and Autophagy in Cancer.txt
+79f9d1478e1452b0dc1c256c201aadb12049c10c62c64f15fa4afb66145afe69        2041  app/data/RCD modulo/legendas/Spectosis.txt
+3c79b1ad4f4cc1218e2e6c737dbef80fd91b82794a82edd3acbe88d430c6841f        2170  app/data/RCD modulo/legendas/Triaptosis.txt
+f33416f08536111a13993d96cf17d3287266f4c282f1b9ec41b27c05aa5de025        2389  app/data/RCD modulo/legendas/Vacuolar cell death.txt
+ed0e6adaddf1cf16b7cda46d8be63d52a3abcb79f5e7df38ad170d76c8108533     1317841  app/data/RCD modulo/logo RCDs/Alkaliptosis.png
+cf6eb8d359984e6ef544d54d3e0e6eb72f52c18a43118c205b6ecceca693bd50     1234548  app/data/RCD modulo/logo RCDs/Ammonia-induced cell death.png
+75bde57cb25e9d163e605e91c51341f157ca4c124453b91277e4577254e57b6a      953366  app/data/RCD modulo/logo RCDs/Anoikis.png
+efc4a1f1022c00d65f1052d019207ee8932fe6416c9001dea1b643099392fd4a     1123630  app/data/RCD modulo/logo RCDs/Aponecrosis.png
+7bb678ff1705d1809cb41d557393ff79d2f95b02d04100a7fb1bc250754fe981      982942  app/data/RCD modulo/logo RCDs/Apoptosis (extrinsic).png
+b6c40bfa29dd59dac7c21f7cd4fa09631a801ccc592bcc180ceb710aac9c79bf     1098954  app/data/RCD modulo/logo RCDs/Apoptosis (intrinsic).png
+0c703160f9430d0209042bbfe1edaf76e7dfd7f88fa371ca151e4fd0a96e200c      664015  app/data/RCD modulo/logo RCDs/Apoptosis.png
+0bc3358cc9552f1ef48a96c2cc57f9c40ddd3368a2dbe553087a7e1ea853ca12     1252374  app/data/RCD modulo/logo RCDs/Autophagy-dependent cell death.png
+6e23ed3685dfac7b084ba5e95ea40e5e7a07fe1dd53acbc8886487a6287ff09c     1216096  app/data/RCD modulo/logo RCDs/Autophagy.png
+632e5455d5df3293d9031c9a6f81049fd943c54eff000800ee6fc14a1169b464     1444190  app/data/RCD modulo/logo RCDs/Autosis.png
+ee1b42acd2f61af72f7bd633369a2b08bc21307cae6c2dccfa4d2498c57309eb     1136144  app/data/RCD modulo/logo RCDs/Cellular senescence.png
+a31ec1f2738134e99102ebf2401a907101a40fce4482c768f4848861a5e37049     1457731  app/data/RCD modulo/logo RCDs/Cornification.png
+4c288202045482dd91f758469bf2a01c1856e410c553d702392abf758c14816b     1426453  app/data/RCD modulo/logo RCDs/Cuproptosis.png
+fa548b8eb34b3503884a191d96d7dc7ae4864b6f40790ad3a5762d2b7150b830     1168720  app/data/RCD modulo/logo RCDs/Disulfidptosis.png
+b08a4f77c16c99662d217050699e8e7c6969d12509772fe5d10ca2a2ba9a3c53     1030084  app/data/RCD modulo/logo RCDs/Efferocytosis.png
+6109277c3a380b1fa3120354325c54af8ffe34ff63b07f248dcc3ea596cb2a72     1194018  app/data/RCD modulo/logo RCDs/Entotic cell death.png
+b732f8d070d50c4b2f3df4af1e1fbfd642bcd9f20607d3a6c2fd0788f9066f8e     1034735  app/data/RCD modulo/logo RCDs/Erebosis.png
+40b144c6a78eb9cf75cd6314ce0e58eece8dcaf18ac3998a7dc55d839146ac9f      641372  app/data/RCD modulo/logo RCDs/Eryptosis.png
+f4d2a3382530e8b06de6911f53bae519c779a7bbcb9fd661f8627d11d30c3724     1212098  app/data/RCD modulo/logo RCDs/Ferroptosis.png
+ffde6f8aaba512c0cbb3e714d17b0bf15196a3f113cee028e3304049b49ea2d3     1134787  app/data/RCD modulo/logo RCDs/Floatptosis.png
+62b59c4dcef94571a58c04f314aba320be974bafa8195528629595eadfe230ba     1085972  app/data/RCD modulo/logo RCDs/Hypersensitive response.png
+49135cfe9aa048a755c21e57041bed31bda279e62036fb816a2b8932a2b109cd     1044145  app/data/RCD modulo/logo RCDs/Immunogenic cell death.png
+27a07c0c229b78a663b950268b4624c25c504468c7fb8a7e1d121b542d54dff3      713168  app/data/RCD modulo/logo RCDs/Linker cell-type death.png
+ee303633d4647084dcdfd6b40bd1aa1f5ad32292a22380f9de8262e3c1867584     1202992  app/data/RCD modulo/logo RCDs/Lysoptosis.png
+19b19c8e16729960124613443ba1a572a39221381c5b291f0c87e50ef64585b4     1203325  app/data/RCD modulo/logo RCDs/Lysosomal cell death.png
+ef9fcab1367d7dd22cfcf01c7da02466aa66e8a6e323478483eb03c9fe6eb1f9     1254708  app/data/RCD modulo/logo RCDs/Lysosome-dependent cell death.png
+29ccdbc9c65be45e521ab6ecf9e663271a8224db2ae846c7ce02cef2926b738d     1210226  app/data/RCD modulo/logo RCDs/Lysozincrosis.png
+40f4877053eab5c5d0ad6256d41362cf4a1200cce2c26c4852fa3590bd16b8a4     1286690  app/data/RCD modulo/logo RCDs/MPT-driven necrosis.png
+b9de7818620a00877515bba0c54c33c2b38bebd9c12e2217d669a3a63d0f25c9     1224111  app/data/RCD modulo/logo RCDs/Metalloptosis.png
+9e81074def387a0fceeab54e9a123c7fe1e5bb31f0e7f9933e9125f99a737bd9     1271572  app/data/RCD modulo/logo RCDs/Methuosis.png
+f9fe62356d671df0ee46c0c6a0b7511a77bb88a7b85d3316ab275bb79c065fdb     1206649  app/data/RCD modulo/logo RCDs/Mitochondrial permeability transition.png
+80c8d7586f4f60b1d77e3694eabbfe86ed29bcf8dbc5ecb6d8898ae6ffffb5df     1385953  app/data/RCD modulo/logo RCDs/Mitoptosis.png
+74784d36addb9414c4c984b701b680efb2273bec2db3aee27c82b96e780e27c0     1347805  app/data/RCD modulo/logo RCDs/Mitotic catastrophe.png
+05c5cccc6d0438958e6be37842ffcffa1a5a1ac820a81c0ce5c6ca456d98b928     1234180  app/data/RCD modulo/logo RCDs/Mitotic death.png
+5b6cf2ba8a72f7ac7581f496d82760328d58d48b2c02064e52cd4c8ad312e3a7     1215788  app/data/RCD modulo/logo RCDs/Mitoxyperilysis.png
+79035d7d4a9e521a76807d92c6b2c188531a08b7ecc084cfbf83325b02f40d50     1376511  app/data/RCD modulo/logo RCDs/NECSO.png
+6b8739b43ffa091440e9d952772b96871a4fd45784442c978e73f4d8401f7bd3     1041083  app/data/RCD modulo/logo RCDs/NETotic cell death.png
+a6cb7a7bf8f34238cb1269ed6bae8f0ea0f2ad89252ddaba19c9a0ca5f9ab02e     1102950  app/data/RCD modulo/logo RCDs/Necroptosis.png
+17e573616789925061297adc406289dcb2a6eab3899f0b15885f68c5295c467d     1234707  app/data/RCD modulo/logo RCDs/Necrosis.png
+f8ccf881e6170d79e1144a06b62934f904899f03706d5898092a03770e127711     1180192  app/data/RCD modulo/logo RCDs/Oncosis.png
+38aaca068ed04abbd314c435e08a43058c84f5234971de89a2eee9b7dbeb305b     1186479  app/data/RCD modulo/logo RCDs/Oxeiptosis.png
+ef612e2b698f36a08ed1f3ad80775e64516d164d0c814e8d999a2db3a5ded356     1398453  app/data/RCD modulo/logo RCDs/PANoptosis.png
+fed42f694f741b30581af5f3d3e80c8a4b3de94f7b38bf1e40f9ce85b49350a8     1450292  app/data/RCD modulo/logo RCDs/Paraptosis.png
+3ff6105dc7ec829c066f6651ddae4b0f1feb42726ee851da778b3d21044fd2f4     1088857  app/data/RCD modulo/logo RCDs/Parthanatos.png
+dfe19f2b65bb1875679044efff9ecd6c5a6317222caa673525f304d6a0852cb5     1079383  app/data/RCD modulo/logo RCDs/Phagoptosis.png
+e47a30e1631507bf4b9478031c38268fdfb3c5c4eb1f7a4a1e6716936b2925ba      852385  app/data/RCD modulo/logo RCDs/Programmed cell death.png
+d85cfc192b06876e35d3ca84795b896dfa5810014e2b3f6c88d9f73923784614     1167191  app/data/RCD modulo/logo RCDs/Pyronecrosis.png
+fb72c3ca91380eb0f8967236fda174efe2cff03b229fdf466a3d522543f5939e     1146195  app/data/RCD modulo/logo RCDs/Pyroptosis.png
+e60d9854ba6a8f48c6641e6528d4df6fb47c069f6b73c30267cbeb056814024b     1108075  app/data/RCD modulo/logo RCDs/Regulated Necrosis.png
+b30d834d69dc4d10da2ce23a344f78059c15a65a4ef9e8d952ae936c6f9f3be9     1282945  app/data/RCD modulo/logo RCDs/Senescence and Autophagy in Cancer.png
+53e92ad46c0a4702e3f26f492ebc30c9fac7f7613783c347428c60e5ac6f1910      710842  app/data/RCD modulo/logo RCDs/Spectosis.png
+c6f8afb71a0a42ab62723d00986a5fd4ef7581a1ad5fc42a6c19330e81c364ed     1044788  app/data/RCD modulo/logo RCDs/Triaptosis.png
+cb6e63f542a6d80ca0a6bf09d797de1b8227c9b19e863dc0e2e45ff6877bc0a4     1285320  app/data/RCD modulo/logo RCDs/Vacuolar cell death.png
+ed0e6adaddf1cf16b7cda46d8be63d52a3abcb79f5e7df38ad170d76c8108533     1317841  app/data/RCD modulo/logo RCDs/thumbs/Alkaliptosis.png
+cf6eb8d359984e6ef544d54d3e0e6eb72f52c18a43118c205b6ecceca693bd50     1234548  app/data/RCD modulo/logo RCDs/thumbs/Ammonia-induced cell death.png
+75bde57cb25e9d163e605e91c51341f157ca4c124453b91277e4577254e57b6a      953366  app/data/RCD modulo/logo RCDs/thumbs/Anoikis.png
+efc4a1f1022c00d65f1052d019207ee8932fe6416c9001dea1b643099392fd4a     1123630  app/data/RCD modulo/logo RCDs/thumbs/Aponecrosis.png
+7bb678ff1705d1809cb41d557393ff79d2f95b02d04100a7fb1bc250754fe981      982942  app/data/RCD modulo/logo RCDs/thumbs/Apoptosis (extrinsic).png
+b6c40bfa29dd59dac7c21f7cd4fa09631a801ccc592bcc180ceb710aac9c79bf     1098954  app/data/RCD modulo/logo RCDs/thumbs/Apoptosis (intrinsic).png
+0c703160f9430d0209042bbfe1edaf76e7dfd7f88fa371ca151e4fd0a96e200c      664015  app/data/RCD modulo/logo RCDs/thumbs/Apoptosis.png
+0bc3358cc9552f1ef48a96c2cc57f9c40ddd3368a2dbe553087a7e1ea853ca12     1252374  app/data/RCD modulo/logo RCDs/thumbs/Autophagy-dependent cell death.png
+6e23ed3685dfac7b084ba5e95ea40e5e7a07fe1dd53acbc8886487a6287ff09c     1216096  app/data/RCD modulo/logo RCDs/thumbs/Autophagy.png
+632e5455d5df3293d9031c9a6f81049fd943c54eff000800ee6fc14a1169b464     1444190  app/data/RCD modulo/logo RCDs/thumbs/Autosis.png
+ee1b42acd2f61af72f7bd633369a2b08bc21307cae6c2dccfa4d2498c57309eb     1136144  app/data/RCD modulo/logo RCDs/thumbs/Cellular senescence.png
+a31ec1f2738134e99102ebf2401a907101a40fce4482c768f4848861a5e37049     1457731  app/data/RCD modulo/logo RCDs/thumbs/Cornification.png
+4c288202045482dd91f758469bf2a01c1856e410c553d702392abf758c14816b     1426453  app/data/RCD modulo/logo RCDs/thumbs/Cuproptosis.png
+fa548b8eb34b3503884a191d96d7dc7ae4864b6f40790ad3a5762d2b7150b830     1168720  app/data/RCD modulo/logo RCDs/thumbs/Disulfidptosis.png
+b08a4f77c16c99662d217050699e8e7c6969d12509772fe5d10ca2a2ba9a3c53     1030084  app/data/RCD modulo/logo RCDs/thumbs/Efferocytosis.png
+6109277c3a380b1fa3120354325c54af8ffe34ff63b07f248dcc3ea596cb2a72     1194018  app/data/RCD modulo/logo RCDs/thumbs/Entotic cell death.png
+b732f8d070d50c4b2f3df4af1e1fbfd642bcd9f20607d3a6c2fd0788f9066f8e     1034735  app/data/RCD modulo/logo RCDs/thumbs/Erebosis.png
+40b144c6a78eb9cf75cd6314ce0e58eece8dcaf18ac3998a7dc55d839146ac9f      641372  app/data/RCD modulo/logo RCDs/thumbs/Eryptosis.png
+f4d2a3382530e8b06de6911f53bae519c779a7bbcb9fd661f8627d11d30c3724     1212098  app/data/RCD modulo/logo RCDs/thumbs/Ferroptosis.png
+ffde6f8aaba512c0cbb3e714d17b0bf15196a3f113cee028e3304049b49ea2d3     1134787  app/data/RCD modulo/logo RCDs/thumbs/Floatptosis.png
+62b59c4dcef94571a58c04f314aba320be974bafa8195528629595eadfe230ba     1085972  app/data/RCD modulo/logo RCDs/thumbs/Hypersensitive response.png
+49135cfe9aa048a755c21e57041bed31bda279e62036fb816a2b8932a2b109cd     1044145  app/data/RCD modulo/logo RCDs/thumbs/Immunogenic cell death.png
+27a07c0c229b78a663b950268b4624c25c504468c7fb8a7e1d121b542d54dff3      713168  app/data/RCD modulo/logo RCDs/thumbs/Linker cell-type death.png
+ee303633d4647084dcdfd6b40bd1aa1f5ad32292a22380f9de8262e3c1867584     1202992  app/data/RCD modulo/logo RCDs/thumbs/Lysoptosis.png
+19b19c8e16729960124613443ba1a572a39221381c5b291f0c87e50ef64585b4     1203325  app/data/RCD modulo/logo RCDs/thumbs/Lysosomal cell death.png
+ef9fcab1367d7dd22cfcf01c7da02466aa66e8a6e323478483eb03c9fe6eb1f9     1254708  app/data/RCD modulo/logo RCDs/thumbs/Lysosome-dependent cell death.png
+29ccdbc9c65be45e521ab6ecf9e663271a8224db2ae846c7ce02cef2926b738d     1210226  app/data/RCD modulo/logo RCDs/thumbs/Lysozincrosis.png
+40f4877053eab5c5d0ad6256d41362cf4a1200cce2c26c4852fa3590bd16b8a4     1286690  app/data/RCD modulo/logo RCDs/thumbs/MPT-driven necrosis.png
+b9de7818620a00877515bba0c54c33c2b38bebd9c12e2217d669a3a63d0f25c9     1224111  app/data/RCD modulo/logo RCDs/thumbs/Metalloptosis.png
+9e81074def387a0fceeab54e9a123c7fe1e5bb31f0e7f9933e9125f99a737bd9     1271572  app/data/RCD modulo/logo RCDs/thumbs/Methuosis.png
+f9fe62356d671df0ee46c0c6a0b7511a77bb88a7b85d3316ab275bb79c065fdb     1206649  app/data/RCD modulo/logo RCDs/thumbs/Mitochondrial permeability transition.png
+80c8d7586f4f60b1d77e3694eabbfe86ed29bcf8dbc5ecb6d8898ae6ffffb5df     1385953  app/data/RCD modulo/logo RCDs/thumbs/Mitoptosis.png
+74784d36addb9414c4c984b701b680efb2273bec2db3aee27c82b96e780e27c0     1347805  app/data/RCD modulo/logo RCDs/thumbs/Mitotic catastrophe.png
+05c5cccc6d0438958e6be37842ffcffa1a5a1ac820a81c0ce5c6ca456d98b928     1234180  app/data/RCD modulo/logo RCDs/thumbs/Mitotic death.png
+5b6cf2ba8a72f7ac7581f496d82760328d58d48b2c02064e52cd4c8ad312e3a7     1215788  app/data/RCD modulo/logo RCDs/thumbs/Mitoxyperilysis.png
+79035d7d4a9e521a76807d92c6b2c188531a08b7ecc084cfbf83325b02f40d50     1376511  app/data/RCD modulo/logo RCDs/thumbs/NECSO.png
+6b8739b43ffa091440e9d952772b96871a4fd45784442c978e73f4d8401f7bd3     1041083  app/data/RCD modulo/logo RCDs/thumbs/NETotic cell death.png
+a6cb7a7bf8f34238cb1269ed6bae8f0ea0f2ad89252ddaba19c9a0ca5f9ab02e     1102950  app/data/RCD modulo/logo RCDs/thumbs/Necroptosis.png
+17e573616789925061297adc406289dcb2a6eab3899f0b15885f68c5295c467d     1234707  app/data/RCD modulo/logo RCDs/thumbs/Necrosis.png
+f8ccf881e6170d79e1144a06b62934f904899f03706d5898092a03770e127711     1180192  app/data/RCD modulo/logo RCDs/thumbs/Oncosis.png
+38aaca068ed04abbd314c435e08a43058c84f5234971de89a2eee9b7dbeb305b     1186479  app/data/RCD modulo/logo RCDs/thumbs/Oxeiptosis.png
+ef612e2b698f36a08ed1f3ad80775e64516d164d0c814e8d999a2db3a5ded356     1398453  app/data/RCD modulo/logo RCDs/thumbs/PANoptosis.png
+fed42f694f741b30581af5f3d3e80c8a4b3de94f7b38bf1e40f9ce85b49350a8     1450292  app/data/RCD modulo/logo RCDs/thumbs/Paraptosis.png
+3ff6105dc7ec829c066f6651ddae4b0f1feb42726ee851da778b3d21044fd2f4     1088857  app/data/RCD modulo/logo RCDs/thumbs/Parthanatos.png
+dfe19f2b65bb1875679044efff9ecd6c5a6317222caa673525f304d6a0852cb5     1079383  app/data/RCD modulo/logo RCDs/thumbs/Phagoptosis.png
+e47a30e1631507bf4b9478031c38268fdfb3c5c4eb1f7a4a1e6716936b2925ba      852385  app/data/RCD modulo/logo RCDs/thumbs/Programmed cell death.png
+d85cfc192b06876e35d3ca84795b896dfa5810014e2b3f6c88d9f73923784614     1167191  app/data/RCD modulo/logo RCDs/thumbs/Pyronecrosis.png
+fb72c3ca91380eb0f8967236fda174efe2cff03b229fdf466a3d522543f5939e     1146195  app/data/RCD modulo/logo RCDs/thumbs/Pyroptosis.png
+e60d9854ba6a8f48c6641e6528d4df6fb47c069f6b73c30267cbeb056814024b     1108075  app/data/RCD modulo/logo RCDs/thumbs/Regulated Necrosis.png
+b30d834d69dc4d10da2ce23a344f78059c15a65a4ef9e8d952ae936c6f9f3be9     1282945  app/data/RCD modulo/logo RCDs/thumbs/Senescence and Autophagy in Cancer.png
+53e92ad46c0a4702e3f26f492ebc30c9fac7f7613783c347428c60e5ac6f1910      710842  app/data/RCD modulo/logo RCDs/thumbs/Spectosis.png
+c6f8afb71a0a42ab62723d00986a5fd4ef7581a1ad5fc42a6c19330e81c364ed     1044788  app/data/RCD modulo/logo RCDs/thumbs/Triaptosis.png
+cb6e63f542a6d80ca0a6bf09d797de1b8227c9b19e863dc0e2e45ff6877bc0a4     1285320  app/data/RCD modulo/logo RCDs/thumbs/Vacuolar cell death.png
 3057590c2c4dbc232b106174f117cf7540455306f067f9c186604059b23ed8d6        9102  app/data/RCD modulo/prompts/descriçao.txt
 ff15720f84d19cfe4a18eb24a320ab71b33c3eb2e5fee3392aa1df14e58e120e        5479  app/data/RCD modulo/referencias/Alkaliptosis.txt
 b392b2db8e35ed10e0c02ed6b89fdd9e008192ffe5cd0c9898ae849f5c447a72        9121  app/data/RCD modulo/referencias/Ammonia-induced cell death.txt
@@ -222,19 +385,62 @@ ed44eb8ab2c3302681f362245d311975ec471e8054d71d07727f5a95985bd863         485  ap
 fde05181fdedb98b84df63a90cda2c4169f2e1ece2cd2294da2ff9f482b38dd7         322  app/data/RCD modulo/resumo/Paraptosis.txt
 d5dfeb9a080dcc5cb5c2207f05f94b79a3166f1304992981e0b5074c16cacb2b         400  app/data/RCD modulo/resumo/Parthanatos.txt
 319e0d27fab1bdda480d95b7cb3f21dc5a4f0df588dd1789ed26c646a037df31         445  app/data/RCD modulo/resumo/Pyroptosis.txt
+3cfa0cda21a2b7637a9edd98f6b75a15165bf03713fcaa9ec77549219426d528    30557236  app/data/RCD modulo/videos/ferroptosis.mp4
+326218cb3d365253cd42d4d69c8815160bc3be0229ac9af6f0c7d27ab9e24db9       24052  app/data/RCD modulo/videos/prompt para criaçao dos videos.docx
 6a2f1509e3404632ba1ca225c1ee0bf67d58ec1944c6c6160ac28ae6f252aa65       55043  app/data/RCDome_Decoder_53.csv
 9c9e7db8b514ddd4ec455c50ce1eba2c1dd4362b705e43b07334af8b6392b5c0       26042  app/data/RCDome_Decoder_53.xlsx
+b56ebedfdf45faf1d9a64b9144a633879d30eca1ded9b145f757880006e75994       63448  app/data/RCDome_MSigDB_Manual_Curation.xlsx
+330da85d3dd5d5589ccd784f4f72dba70bd2e09e447683f7dc00c922c545ce85        1402  app/data/_work_R1_C1_NCCD_gold_positives.csv
+3eed7f6f30a3993c30980cfc301b9589b4dad1d8dd3932135b5ce61e772fbe50        7799  app/data/about/Data sources/data_sources.xlsx
+582bfa509a65bcf74c4b76c8c19e04908f08b4939534ce9b55abf4cce53b2c00          21  app/data/about/Desenvolvedores/Emanuell Rodrigues de Souza/Email.txt
+06101dac7ec62f08e79a4af7c2fbff9628f0aa6c7ac218a31f1280c57c301138          33  app/data/about/Desenvolvedores/Emanuell Rodrigues de Souza/Github.txt
+bc10b32c3283e54f7be7f69a2cdefbfdff4cc0ba24a973274a2bca55ef439817          39  app/data/about/Desenvolvedores/Emanuell Rodrigues de Souza/Lattes.txt
+f9d1378a458b9eede19a6fe47c9fc4586b17e2399d7c91c67f83a836aab3ea9f          66  app/data/about/Desenvolvedores/Emanuell Rodrigues de Souza/Linkedin.txt
+3ab9a4b0e24c878375629cb609eefe1afa6d15e9327915e93d95eb521280a703          76  app/data/about/Desenvolvedores/Emanuell Rodrigues de Souza/ResearchGate.txt
+a8a1bfe57115e791152edbcddc809e9bb68c269c12e012ec839ed19dec206dd0       36234  app/data/about/Desenvolvedores/Emanuell Rodrigues de Souza/foto.jpg
+c1f09261ce3584553b3ecafc7a32b992bc666339cfdcba7ca0cfc2856ded9c5d          14  app/data/about/Desenvolvedores/Enrique Medina-Acosta/Email.txt
+b8a2733b73be744cf6161db857ed8a55bcd5a764e1a46fcd36c2f2484901e430          31  app/data/about/Desenvolvedores/Enrique Medina-Acosta/Github.txt
+cc7b18a4199926f54666687ba4b6d9509196d1befb4ebdce2f2d5642f00b6811          38  app/data/about/Desenvolvedores/Enrique Medina-Acosta/Lattes.txt
+f277e7444d466d215b126410b56e5e1ef51fb8f250125521f527595958464595          58  app/data/about/Desenvolvedores/Enrique Medina-Acosta/ResearchGate.txt
+8707ec7b4d32a4a4fd52c8ad47b7dd129263a570e586da87e5dc2d7893820a89     1373544  app/data/about/Desenvolvedores/Enrique Medina-Acosta/foto.jpeg
+59c9e194276256f933d13ec0bbd2fe405158fcbc5e0fa85bf19adf3c66f73120          26  app/data/about/Desenvolvedores/Higor Almeida Cordeiro Nogueira/Email.txt
+3ad0cde91ed9c031bcecf44b346fec9b1c10e1ce4fe1730f979efa04123094c3          34  app/data/about/Desenvolvedores/Higor Almeida Cordeiro Nogueira/Github.txt
+1ed1f225916e7cc53693e6444731a3936f9d12d1f76082e806f84bdad2976293          38  app/data/about/Desenvolvedores/Higor Almeida Cordeiro Nogueira/Lattes.txt
+e781d5d25cbace003b597ea9ae25cba6f37774e0667332271834b09a9d99897b          52  app/data/about/Desenvolvedores/Higor Almeida Cordeiro Nogueira/Linkedin.txt
+a155e3c444c5bd0d048c5c80d10f9998cfd547175f05dd1f076e12d23db19b53          60  app/data/about/Desenvolvedores/Higor Almeida Cordeiro Nogueira/ResearchGate.txt
+a311c963d3a948abd05c35cefdf7bed928e3206c7317e5a3ab410851366ac944     2136502  app/data/about/Desenvolvedores/Higor Almeida Cordeiro Nogueira/foto.jpg
+257f0296b85b79ddd17c9b8eec428a6a900d01e6981506f0f123389ba8411ef1          30  app/data/about/Desenvolvedores/Victor dos Santos Lopes/Email.txt
+e0e3459a4c396574d19d50b734fe33d20745e9c980e8d1a0eb7c25a3a0363784          32  app/data/about/Desenvolvedores/Victor dos Santos Lopes/Github.txt
+8455aa2d3ac16ddd1f4c76fd101ee7042bd4ff09c1d252276be737baf58fe8e6          41  app/data/about/Desenvolvedores/Victor dos Santos Lopes/Lattes.txt
+172aab69b8e136cdca01aa0ae635c25aa55148c413e9d2c28537fad3c5cdb9de          51  app/data/about/Desenvolvedores/Victor dos Santos Lopes/Linkedin.txt
+475cc9cf3b783af9db22c4c9bdb75bce491c52b68c6fcc83845c6a0ef9da09ca          64  app/data/about/Desenvolvedores/Victor dos Santos Lopes/ResearchGate.txt
+c790bccc8cfad68bab1194d45f38de778d12f4957483d5a1f96ad999d92aed11    11474773  app/data/about/Desenvolvedores/Victor dos Santos Lopes/foto.PNG
+eca94aa1755b04dfeee36190d4850d25547b92a3c193c5930e34db3b7861f943      639503  app/data/about/see also/CancerRCDPredictor.png
+fe1b4a6462ca347376d6c21f7aee25ab68145614aa2412414bc892c9feb1af02      495701  app/data/about/see also/CancerRCDShiny.png
+a0025c44a98c7cb7d14815f69ffcfd8b9e7ac4ea3900e7a3e9137dbab847d3c2     1283407  app/data/about/see also/Cancer_metabolism_GPS.png
+f6618f2f6c155d2a8d61b8f2acbb9a1fc985e9a7a86989ea41e98a356ed31904         617  app/data/about/see also/sigpolytope.svg
 8161638957fc43d0f18830736c33648c4ab2b344d596e7658dff41a003567735      745932  app/data/adjudication/disc_df.rds
 9d948c8cac26c7a3ee82feadb55f24582aeb3e014b6d2439090d0d87018a8947      991108  app/data/adjudication/disc_html.rds
 31e1fd28aa9de1868f67e5bb265ac9e639c457f29ffbff540a5e830e09fc2432      164727  app/data/adjudication/human_resolution_worksheet_delta_trackA_Higor_Victor.xlsx
 fa52c5d62da3ea1f720dc97aedd0a44390a826f55a115e5ab7bf802f84f4c68e      125862  app/data/adjudication/human_resolution_worksheet_delta_trackB_Higor_Victor.xlsx
 a482ddaabaf29a19ed21afd3e0554b3aa8d778ce30157b89cfdd1fddbbbd431c     1409166  app/data/adjudication/human_resolution_worksheet_trackA_Higor_Victor.xlsx
 905c03a39427842d4ccf1ccec6b33b6920434fffa06033c7ba1b95b50b104fb6     7426964  app/data/adjudication/human_resolution_worksheet_trackB_Higor_Victor.xlsx
+fcd667c2524732ffe690af52021c1a425ca121c07632816d8aa129f8899fab38       10772  app/data/discovery/discovery_papers.csv
 7256b0662c80379102ef6e3edf5141209d21376ff3186a24ee026ce746a5ce1c       10590  app/data/discovery/founding_papers.csv
+35f5b313e863dc5bb57fa94abf8e4ad759f3161b383dcfecb38c4468b9f6ba96       56693  app/data/discrepancy/delta_gpt4o_votes_trackA.csv
+160173b826fd8ba1d8eeb5b3f8936800acfdbf668861f77edf60288fd6a5edc8      152214  app/data/discrepancy/delta_gpt4o_votes_trackB.csv
+e91125af255b28691c67a383f15c214bb50b2c9bcf85a385fae88b38c055075c     1131598  app/data/discrepancy/gpt4o_votes_trackB_v2.csv
+4add8fa9aa85eda780171447253fd0d4a05f7b556ecd46397ae4e7173023fbbe      418112  app/data/discrepancy/gpt4o_votes_v2.csv
 1b7a87f28ef2f5422146ab4aae57daea383f0d49ba550c1b148efc7fe309360d          49  app/data/email_creds.txt.example
+22f7cf715fcc3446c5e68bfaed8bde1abba6494ad60bf0a58a3087270c652127        1120  app/data/fingerprint_cache.rds
 982715b48906acf4da1bf2f2cff2bbafd38e525a61601f3d83252306f6dac280     6723184  app/data/gene_info_lookup.json
 d63733c257ffeca6116f6fd401960da8ed113d213463bc0d1a6be26dc87e7f13    16947570  app/data/hgnc_complete_set.txt
+014be89818e8d1171205dd390111f1a7f30d05c4abe952f44542779fb6445903    14807240  app/data/omic/ensembl_transcripts.xlsx
+22f7cf715fcc3446c5e68bfaed8bde1abba6494ad60bf0a58a3087270c652127        1120  app/data/omic/fingerprint_cache.rds
+99bd9dda4b0bd4e0c85d6fbc3bfa8e10b3cf764519476fe7dbad2bca7473ff92    19908948  app/data/omic/gene_with_mature_miRNA.xlsx
+b79ec1a14c7ccb841e4db89c22cbcc75a89afcf6c7897beefdc68f7f890df516    23252688  app/data/omic/protein_coding_complete_annotation.xlsx
 6c4e32c8b14e35e65698a40c128d11c7727b1c2dea82c1ce0b294ff71265e6af     1286287  app/data/pmid_title_lookup.json
+7a0e0ac8759ac0e57f901945b0fea63493d7c27b27ffcf9cd87ed9f3e45675a6    71161377  app/data/unified_gene_rcd_matrix_V028.csv
 7eb51ad4f681610b369f65b853c0226d7d5eb593d9324687dd70936e873f2316    12418695  app/data/unified_gene_rcd_matrix_V028.rds
 8dc820439561dfef8392d7474951ecb9b77b64f2ca24ac52e7a5eb75687845ad       92776  app/dome_prototype.html
 f81b292fa6e217a9a5a7e58b8610e4525ee9314ab7b4e06b750978205bce7f72       21495  app/explore.html
@@ -427,7 +633,7 @@ d5387283689558dfe06633375fe59de76969c9a7b4f613d35ab4e9f1ae9f2916      418112  do
 7f0d59a7cf6604e85d9cdb25ae0ed50bc9fdc72e09db9093c8b5f7cafb04f186       23313  media/NotebookLM_prompts/RCDome_NotebookLM_Video_Generation_Prompt_V028.md
 f36cd031eeebe157eab4dccf03186487ec517967d811831178e7aca481f55109        9129  media/NotebookLM_prompts/RCDome_Producer_Notes_V028.md
 51db3b8434acec13a0713bdffb6dbc35d3901c82c617993da1fe5601e2500afd        2043  media/NotebookLM_prompts/V028_Exact_Values_Guide.md
-4fcc8ca2b4f592e80bd803545fef1db9f13563fb4c50825a058c8859875b5704       53981  mirror_manifest.txt
+bd97e66168ac21c00bc44f711f0d73482622d4fd6eaf3d9d02abedd97ba71b16       53981  mirror_manifest.txt
 9ed82ef0bb6a3d7fa8d6d4f3fd8ff6619fadabcc9eddf73254159d092aa63675       17939  results/changelogs/CHANGELOG.md
 fd094841038fd2ffd3ade9bf86ec9fc04c708e2b252ceeb4b7f212c9d747d11a        6459  results/revision_R1/_work_R1_B1_architecture_figure.md
 2b4185d122d6210205e209106893a6a74dca1463a99f9332820014aa8369a6ea      270005  results/revision_R1/_work_R1_C10_supp_benchmark_results.csv
