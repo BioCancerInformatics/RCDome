@@ -32,7 +32,6 @@ dacc1bf9e473be3268d4d88cfb5687d336c98c9178c9e80bd7b22a03ef72b55a        9005  ap
 d5a964ca5a72832fa3a8e00fae7bfc0009f99aaae8088e1a6a74b7b7057690f2       12773  app/board/Supplementary_Note_S4_Board_Benchmark.md
 2cfc2ca0e1e91321a4cb3f645fa96af8c756230c31a7a1fae074cd822d6259c9       12555  app/board/Supplementary_Note_S6_Board_Benchmark.md
 640a31a95ffe76607bc43899d925e143e2e0b908ce4413d894ccfba8288d546c       36341  app/board/audit_canonical.py
-84d305f7501b5bd4d0138bce6a117fcea35e508cd16268da09e18bd7a5762207        8910  app/board/benchmark_full.log
 b9860e21df8371f0ee20199d428320124efe659d9cd9aaab57c612b1b87d7f32       25632  app/board/benchmark_report.json
 d67f2cf7a154f661eb0482958730884f0ab456fb69d77cbb7475e5a3e5130136      308004  app/board/qa_benchmark_report.json
 22818e5b149bd6a1e0c6215953c7f039d72fa1dac378611130901ab95a1993d3       29335  app/board/run_board_benchmark.py
@@ -451,7 +450,6 @@ f81b292fa6e217a9a5a7e58b8610e4525ee9314ab7b4e06b750978205bce7f72       21495  ap
 8d6d91124a1122c9b368629dfc0329e748ef00eed9617d4548d2327e3455e1c3       14015  app/global.R
 808f96d59f8740db533ede1853080670b419f67ed0bc6b17cbd56b7f6e472e2b       98698  app/landing_page.html
 eb6d90de49435841908cf20c25ed74fcee1e331e873ff95498ce1343544138fe        6134  app/landing_page_wireframe.html
-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855           0  app/modules/.Rhistory
 188a7913d8557c6ee37070d813c0c08c117e2d803d9aa657e1fa4cbfab07ae87       43855  app/modules/mod_board.R
 ff5062ea75abe1d62432c20cab96fd711651907cdfcf156133cc69e425556ccf       24242  app/modules/mod_board_qa.R
 7cd0047e05beb6dd5900c68cc80db1f4c3999145e47bec71559906ce1cd7df1f       12203  app/modules/mod_chat.R
@@ -543,9 +541,6 @@ fb97e0ca0557e994617deb8d6c9bcf33108661ae4918179410f16683f2222b8a        4816  co
 983e1d3c0433a002b0f12bc5f04267d87de9ac12c3cb385b553ffabfadc5dbf5        4918  code/extraction/download_phase2b_ris.py
 2c5b2c9e4cd934af55ebcbb08de5a8f7aa626afd0d8839da40fb87679f7bc9ef        5236  code/extraction/governance_collapse.py
 8e7863c2caa36d6be3fe74471aa6ad7df0104c3e873e4ae09f24cebb6c6e8ce0       29278  code/extraction/governance_extraction/governance_core_set.json
-14ae59cc1f8beaf9f9de94cf1ec295e7301752dbdf485e1dea1607c642cab658       57953  code/extraction/governance_extraction/governance_extraction_2/governance_progress.json
-3510e2ad0deaa1df7779626077073a6a3365890c241b1dfa57fffa20804149a3         896  code/extraction/governance_extraction/governance_extraction_2/pilot_governance_progress.json
-257acf539d768013e7237b161d585f5e9f580523fe80abb30b4a6baf20709dd8      108514  code/extraction/governance_extraction/governance_extractions/governance_progress.json
 fcd6542af455072502ca90c80cbc7556d01eb4bd5b5d29e0304b0b4d94055b0b        6467  code/extraction/governance_final_collapse.py
 05663704585acdee204495b40a6393ff2d4b9cd2b91ff0ec519319a074d75167        6469  code/extraction/governance_finalize.py
 83d42e359e99998831ea7c3953de4f281a99c126031e3d7d66b6878ee0328f74        5476  code/extraction/governance_merge_v2.py
@@ -633,7 +628,7 @@ d5387283689558dfe06633375fe59de76969c9a7b4f613d35ab4e9f1ae9f2916      418112  do
 7f0d59a7cf6604e85d9cdb25ae0ed50bc9fdc72e09db9093c8b5f7cafb04f186       23313  media/NotebookLM_prompts/RCDome_NotebookLM_Video_Generation_Prompt_V028.md
 f36cd031eeebe157eab4dccf03186487ec517967d811831178e7aca481f55109        9129  media/NotebookLM_prompts/RCDome_Producer_Notes_V028.md
 51db3b8434acec13a0713bdffb6dbc35d3901c82c617993da1fe5601e2500afd        2043  media/NotebookLM_prompts/V028_Exact_Values_Guide.md
-bd97e66168ac21c00bc44f711f0d73482622d4fd6eaf3d9d02abedd97ba71b16       53981  mirror_manifest.txt
+a28c9581c14b7c31bc94d81cf364f58878e2ae0c1052636486938e785a6c1de2       81280  mirror_manifest.txt
 9ed82ef0bb6a3d7fa8d6d4f3fd8ff6619fadabcc9eddf73254159d092aa63675       17939  results/changelogs/CHANGELOG.md
 fd094841038fd2ffd3ade9bf86ec9fc04c708e2b252ceeb4b7f212c9d747d11a        6459  results/revision_R1/_work_R1_B1_architecture_figure.md
 2b4185d122d6210205e209106893a6a74dca1463a99f9332820014aa8369a6ea      270005  results/revision_R1/_work_R1_C10_supp_benchmark_results.csv
