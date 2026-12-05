@@ -5,6 +5,7 @@
 
 mod_gene_catalog_ui <- function(id) {
   ns <- NS(id)
+  gene_create_js <- I(sprintf("function(input) { if (window.Shiny) Shiny.setInputValue('%s', input, {priority:'event'}); return false; }", ns("gene_not_found")))
   tagList(
     tags$div(style = "background:#0b1020; color:#e7e5e4; border-radius:12px; padding:28px 26px; margin-bottom:16px;",
       tags$h1("Gene Catalog", style = "font-size:35px; margin:0;"),
@@ -92,7 +93,7 @@ mod_gene_catalog_ui <- function(id) {
       )
     ),
     tags$div(style = "display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:12px;",
-      selectizeInput(ns("f_gene"), "Gene", choices = NULL, multiple = TRUE, width = "200px", options = list(placeholder = "All genes", create = rcdome_create_js)),
+      selectizeInput(ns("f_gene"), "Gene", choices = NULL, multiple = TRUE, width = "200px", options = list(placeholder = "All genes", create = gene_create_js)),
       selectizeInput(ns("f_rcd"), "RCD entity", choices = NULL, multiple = TRUE, width = "200px", options = list(create = rcdome_create_js)),
       selectizeInput(ns("f_biotype"), "Biotype", choices = NULL, multiple = TRUE, width = "160px", options = list(create = rcdome_create_js)),
       selectizeInput(ns("f_cancer"), "Cancer Gene", choices = NULL, multiple = TRUE, width = "160px", options = list(create = rcdome_create_js)),
@@ -449,7 +450,13 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
     observe({
       df <- get_genes()
       if (nrow(df) == 0) return()
-      updateSelectizeInput(session, "f_gene", choices = sort(unique(df$gene_symbol)))
+      sel_ent <- input$f_rcd
+      if (!is.null(sel_ent) && length(sel_ent) == 1 && nzchar(sel_ent)) {
+        ent_genes <- sort(unique(df$gene_symbol[df$rcd_form_canonical == sel_ent]))
+        updateSelectizeInput(session, "f_gene", choices = if (length(ent_genes) > 0) ent_genes else sort(unique(df$gene_symbol)))
+      } else {
+        updateSelectizeInput(session, "f_gene", choices = sort(unique(df$gene_symbol)))
+      }
       updateSelectizeInput(session, "f_biotype", choices = sort(unique(df$gene_biotype)))
       updateSelectizeInput(session, "f_rcd", choices = sort(unique(df$rcd_form_canonical)))
       updateSelectizeInput(session, "f_cancer", choices = sort(unique(df$cancer_gene_type[df$cancer_gene_type != ""])))
@@ -462,6 +469,31 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
       updateSelectizeInput(session, "f_role", choices = sort(unique(df[[sc$role]][df[[sc$role]] != ""])))
       updateSelectizeInput(session, "f_dir", choices = sort(unique(df[[sc$dir]][df[[sc$dir]] != ""])))
     })
+
+    # ── Contextual gene-search validation (hybrid): a symbol typed into the Gene
+    #    field that matches no option in the current entity's list triggers an
+    #    explicit message distinguishing "no recorded association" from "not in
+    #    the compendium". ──
+    observeEvent(input$gene_not_found, {
+      v <- input$gene_not_found
+      if (is.null(v) || !nzchar(v)) return()
+      df <- get_genes()
+      resolved <- resolve_gene_alias(v, df)
+      if (is.null(resolved)) {
+        showNotification(sprintf("Gene %s is not in the RCDome compendium.", toupper(trimws(v))),
+                         type = "warning", duration = 6, closeButton = TRUE)
+        return()
+      }
+      gene <- resolved$name
+      ent <- input$f_rcd
+      if (!is.null(ent) && length(ent) == 1 && nzchar(ent)) {
+        has <- any(df$gene_symbol == gene & df$rcd_form_canonical == ent, na.rm = TRUE)
+        if (!has) {
+          showNotification(sprintf("No association between %s and %s is recorded in the current RCDome dataset.", gene, ent),
+                           type = "warning", duration = 8, closeButton = TRUE)
+        }
+      }
+    }, ignoreNULL = TRUE, ignoreInit = TRUE)
 
     # ── Not-found guard: a typed value absent from the options triggers a pop-up.
     #    The selectize create callback returns false, so the value is NEVER added
