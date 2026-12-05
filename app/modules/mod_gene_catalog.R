@@ -116,7 +116,7 @@ mod_gene_catalog_ui <- function(id) {
                   selected = "tsv", width = "120px"),
       downloadButton(ns("download_btn"), "Download", class = "search-evidence-btn"),
       downloadButton(ns("download_full"), "Download RCDome matrix (CSV)",
-        `data-tip` = "Export the complete truth matrix — all 22,473 rows x 100 columns (all analyses: Elicit, DeepSeek, and every provenance column).",
+        `data-tip` = "Export the complete truth matrix — all 22,473 rows x 108 columns (all analyses: Elicit, DeepSeek, and every provenance column).",
         class = "search-evidence-btn")
     ),
     tags$p("Total corpus: 22,473 rows = 21,568 unique gene-RCD pairs + 905 rows of multi-database corroboration (same gene+entity reported by 2+ databases). ",
