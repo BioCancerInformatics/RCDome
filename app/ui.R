@@ -197,7 +197,15 @@ ui <- tagList(
         tags$div(style = "margin-bottom:24px;",
           tags$h1("Multimedia", style = "font-size:35px; margin:0; color:#ffffff;"),
           tags$p("Video and audio presentations covering the core concepts and findings of RCDome.",
-                 style = "color:#a8a29e; margin:6px 0 0; font-size:15px;")
+                 style = "color:#a8a29e; margin:6px 0 0; font-size:15px;"),
+          tags$div(style = "background:#fff7ed; border:1px solid #fdba74; border-radius:8px; padding:10px 14px; margin-top:10px;",
+            tags$p(HTML("<strong style='color:#c2410c;'>AI-generated.</strong> The podcast, video, and infographic in this module were generated with Google NotebookLM from the V028 prompts documented in the GitHub repository."),
+              style = "color:#7c2d12; font-size:13px; margin:0; line-height:1.55;"),
+            tags$div(style = "margin-top:6px;",
+              tags$a("Podcast prompt", href = "media/prompts/RCDome_NotebookLM_45_Minute_Podcast_Prompt_V028.txt", download = NA, style = "color:#60a5fa; font-size:12px; margin-right:12px;"),
+              tags$a("Video prompt", href = "media/prompts/RCDome_NotebookLM_Video_Generation_Prompt_V028.txt", download = NA, style = "color:#60a5fa; font-size:12px; margin-right:12px;"),
+              tags$a("Producer notes", href = "media/prompts/RCDome_Producer_Notes_V028.txt", download = NA, style = "color:#60a5fa; font-size:12px;")
+            ))
         ),
         fluidRow(
           column(6,
@@ -207,12 +215,15 @@ ui <- tagList(
                 actionButton("btn_audio_desc", "Description", icon = icon("info-circle"),
                              class = "btn btn-sm", style = "color:#60a5fa; border:1px solid #60a5fa; background:transparent;")
               ),
-              tags$h5("RCDome: How AI Audited Cell Death Databases", style = "color:#cbd5e1; margin:0 0 8px; font-weight:600;"),
+              tags$h5("RCDome: AI Exposes Unproven Cell Death Genes", style = "color:#cbd5e1; margin:0 0 8px; font-weight:600;"),
               tags$p(HTML("Emanuell Rodrigues de Souza &middot; Victor dos Santos Lopes &middot; Higor Almeida Cordeiro Nogueira &middot; Enrique Medina-Acosta"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px; line-height:1.5;"),
-              tags$p("October 2026 &middot; ResearchGate", style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px;"),
+              tags$p(HTML("October 2026 &middot; ResearchGate"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px;"),
               tags$p(HTML('DOI: <a href="https://doi.org/10.13140/RG.2.2.33863.25763" target="_blank" rel="noopener" style="color:#60a5fa;">https://doi.org/10.13140/RG.2.2.33863.25763</a>'),
                      style = "color:#a8a29e; margin:0 0 12px; font-size:12.5px;"),
-              tags$audio(controls = NA, style = "width:100%; outline:none;", tags$source(src = "media/002_Media_Potscat_How_AI_Audited_Cell_Death_Databases.m4a", type = "audio/mp4")),
+              tags$audio(controls = NA, style = "width:100%; outline:none;", tags$source(src = "media/002_Media_Potscat_AI_Exposes_Unproven_Cell_Death_Genes.m4a", type = "audio/mp4")),
+              tags$div(style = "margin-top:8px;",
+                tags$a("Download podcast (m4a)", href = "media/002_Media_Potscat_AI_Exposes_Unproven_Cell_Death_Genes.m4a", download = NA, style = "color:#60a5fa; font-size:12px;")
+              ),
               tags$div(style = "margin-top:14px; border-top:1px solid #1e293b; padding-top:12px;",
                 tags$strong("How to Cite", style = "color:#e7e5e4; font-size:12.5px;"),
                 tags$p(id = "podcast_cite", HTML('Rodrigues de Souza E, dos Santos Lopes V, Almeida Cordeiro Nogueira H, Medina-Acosta E. (2026). RCDome: How AI Audited Cell Death Databases [Audio podcast]. ResearchGate. <a href="https://doi.org/10.13140/RG.2.2.33863.25763" target="_blank" rel="noopener" style="color:#60a5fa;">https://doi.org/10.13140/RG.2.2.33863.25763</a>'), style = "color:#cbd5e1; font-size:12px; line-height:1.5; margin:6px 0 8px;"),
@@ -228,12 +239,15 @@ ui <- tagList(
                 actionButton("btn_video_desc", "Description", icon = icon("info-circle"),
                              class = "btn btn-sm", style = "color:#f87171; border:1px solid #f87171; background:transparent;")
               ),
-              tags$h5("RCDome: A Multi-Database Human Gene Atlas of Regulated Cell Death", style = "color:#cbd5e1; margin:0 0 8px; font-weight:600;"),
+              tags$h5("RCDome: Beyond the Gene List — Decoding the Evidence Behind Regulated Cell Death", style = "color:#cbd5e1; margin:0 0 8px; font-weight:600;"),
               tags$p(HTML("Emanuell Rodrigues de Souza &middot; Victor dos Santos Lopes &middot; Higor Almeida Cordeiro Nogueira &middot; Enrique Medina-Acosta"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px; line-height:1.5;"),
-              tags$p("October 2026 &middot; ResearchGate", style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px;"),
+              tags$p(HTML("October 2026 &middot; ResearchGate"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px;"),
               tags$p(HTML('DOI: <a href="https://doi.org/10.13140/RG.2.2.10375.15527" target="_blank" rel="noopener" style="color:#f87171;">https://doi.org/10.13140/RG.2.2.10375.15527</a>'),
                      style = "color:#a8a29e; margin:0 0 12px; font-size:12.5px;"),
-              tags$video(controls = NA, style = "width:100%; border-radius:8px;", tags$source(src = "media/001_Media_Video_RCDome.mp4", type = "video/mp4")),
+              tags$video(controls = NA, style = "width:100%; border-radius:8px;", tags$source(src = "media/001_Media_Video_RCDome_Beyond_Gene_Lists.mp4", type = "video/mp4")),
+              tags$div(style = "margin-top:8px;",
+                tags$a("Download video (mp4)", href = "media/001_Media_Video_RCDome_Beyond_Gene_Lists.mp4", download = NA, style = "color:#60a5fa; font-size:12px;")
+              ),
               tags$div(style = "margin-top:14px; border-top:1px solid #1e293b; padding-top:12px;",
                 tags$strong("How to Cite", style = "color:#e7e5e4; font-size:12.5px;"),
                 tags$p(id = "video_cite", HTML('Rodrigues de Souza E, dos Santos Lopes V, Almeida Cordeiro Nogueira H, Medina-Acosta E. (2026). RCDome: A Multi-Database Human Gene Atlas of Regulated Cell Death [Scientific video]. ResearchGate. <a href="https://doi.org/10.13140/RG.2.2.10375.15527" target="_blank" rel="noopener" style="color:#f87171;">https://doi.org/10.13140/RG.2.2.10375.15527</a>'), style = "color:#cbd5e1; font-size:12px; line-height:1.5; margin:6px 0 8px;"),
@@ -257,17 +271,27 @@ ui <- tagList(
         tags$div(style = "display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;",
           tags$div(
             tags$h1("Infographics", style = "font-size:35px; margin:0; color:#ffffff;"),
-            tags$p("Regulated Cell Death Atlas — overview of the information sources behind the RCDome scientific podcast.",
-                   style = "color:#a8a29e; margin:6px 0 0; font-size:15px;")
+            tags$p("Regulated Cell Death Evidence Landscape — the 22-rule evidence-first atlas behind the RCDome scientific podcast.",
+                   style = "color:#a8a29e; margin:6px 0 0; font-size:15px;"),
+            tags$div(style = "background:#fff7ed; border:1px solid #fdba74; border-radius:8px; padding:10px 14px; margin-top:10px;",
+              tags$p(HTML("<strong style='color:#c2410c;'>AI-generated.</strong> This infographic was generated with Google NotebookLM from the V028 video-generation prompt documented in the GitHub repository."),
+                style = "color:#7c2d12; font-size:13px; margin:0; line-height:1.55;"),
+              tags$div(style = "margin-top:6px;",
+                tags$a("Video generation prompt", href = "media/prompts/RCDome_NotebookLM_Video_Generation_Prompt_V028.txt", download = NA, style = "color:#60a5fa; font-size:12px;")
+              ))
           ),
           tags$button("⛶ Full screen",
             onclick = "var el = document.getElementById('infograph_img'); if (el.requestFullscreen) { el.requestFullscreen(); } else if (el.webkitRequestFullscreen) { el.webkitRequestFullscreen(); } else if (el.msRequestFullscreen) { el.msRequestFullscreen(); }",
             style = "background:#FF9800; color:#0b1020; border:none; border-radius:8px; padding:8px 18px; font-size:14px; font-weight:700; cursor:pointer;")
         ),
         tags$div(style = "background:#131a2e; border:1px solid #1e293b; border-radius:12px; padding:20px;",
-          tags$img(id = "infograph_img", src = "infographics/003_Infograph_Regulated_Cell_Death_Atlas_Overview.png",
-                   alt = "Regulated Cell Death Atlas Overview infographic",
-                   style = "width:100%; height:auto; display:block; border-radius:8px;")
+          tags$img(id = "infograph_img", src = "infographics/003_Infograph_Regulated_Cell_Death_Evidence_Landscape.png",
+                   alt = "Regulated Cell Death Evidence Landscape infographic",
+                   style = "width:100%; height:auto; display:block; border-radius:8px;"),
+          tags$div(style = "margin-top:12px;",
+            tags$a("Download infographic (PNG)", href = "infographics/003_Infograph_Regulated_Cell_Death_Evidence_Landscape.png", download = NA,
+                   style = "display:inline-block; background:#0b1020; color:#fff; border:none; border-radius:8px; padding:8px 18px; font-size:14px; font-weight:700; text-decoration:none; cursor:pointer;")
+          )
         )
       )
     )

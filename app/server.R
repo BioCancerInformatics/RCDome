@@ -932,7 +932,12 @@ server <- function(input, output, session) {
   observeEvent(input$btn_audio_desc, {
     showModal(modalDialog(
       title = "Podcast Description",
-      p("This audio explores how fragmented, heterogeneous, and sometimes contradictory scientific evidence can be transformed into a reliable, traceable atlas of human genes associated with regulated cell death. In a 55-minute two-host conversation, it moves from the expanding landscape of apoptosis, ferroptosis, pyroptosis, necroptosis, and cuproptosis through multi-database harmonization, the complementary AI-assisted research of DeepSeek, Consensus, and Elicit, and the human expert verification and adjudication that distinguish direct mechanistic roles from indirect associations. The discussion emphasizes that provenance matters as much as association counts — AI agreement is not mechanistic proof, and expert adjudication is not experimental validation — and closes with the interactive RCDome Shiny application as an evidence-governed framework for studying regulated cell death."),
+      tags$h4("RCDome: Beyond the Gene List — Can AI and Human Judgment Make Cell Death Evidence Trustworthy?"),
+      p("In this 47-minute, two-host scientific conversation, the podcast explores how RCDome addresses the fragmentation, heterogeneity, and conflicting annotations that characterize regulated cell death (RCD) research."),
+      p("The discussion examines multi-database integration, terminology harmonization, complementary AI-assisted evidence assessment, ontology governance, evidence-first classification, and independent human expert curation and adjudication. It critically evaluates what distinguishes a mechanistically supported gene–RCD association from an indirect or insufficiently substantiated claim, while exploring how the Discrepancy Radar makes conflicting classifications and unresolved evidence transparent."),
+      p("The central message is that provenance matters as much as association counts: AI agreement is not mechanistic proof, expert adjudication is not experimental validation, and insufficient evidence does not establish biological absence."),
+      p("The podcast presents RCDome as an interactive, evidence-governed research resource that moves beyond conventional gene lists toward transparent, traceable, and scientifically interpretable knowledge."),
+      p(HTML('Explore RCDome at <a href="https://rcdome.org/" target="_blank" rel="noopener">https://rcdome.org/</a>.')),
       easyClose = TRUE,
       footer = modalButton("Close")
     ))
@@ -941,7 +946,13 @@ server <- function(input, output, session) {
   observeEvent(input$btn_video_desc, {
     showModal(modalDialog(
       title = "Video Description",
-      p("This 8-minute research explainer presents the scientific architecture of RCDome, a multi-database human gene atlas of regulated cell death. Opening with the biological landscape of apoptosis, necroptosis, pyroptosis, ferroptosis, and cuproptosis, it explains why fragmented, heterogeneous evidence across 20 databases and resources required a harmonized, evidence-governed framework. It shows how complementary AI-assisted research through DeepSeek, Consensus, and Elicit scaled evidence analysis, why human expert verification and adjudication remained essential, and how the result — 22,473 gene–RCD associations across 53 RCD-related entities, every claim traceable to its source — became an interactive Shiny application. The explainer closes with the message that RCDome is not merely a gene atlas but a framework linking computational discovery, scientific verification, expert judgment, and interactive exploration."),
+      tags$h4("RCDome: Beyond the Gene List — Decoding the Evidence Behind Regulated Cell Death"),
+      p("This scientific explainer presents the biological rationale, methodological architecture, principal findings, and technological innovations of RCDome, a multi-database human gene atlas of regulated cell death (RCD)."),
+      p("Integrating 20 public databases and resources, RCDome harmonizes 22,473 association records representing 21,568 unique gene–RCD pairs, 9,265 HGNC-validated human genes, and 53 canonicalized RCD-related entities."),
+      p("The video explores complementary AI-assisted evidence assessment through DeepSeek, Consensus, and Elicit, independent human expert curation and adjudication, the five-level RCD ontology, and the Evidence-first classification framework. It highlights the distinction between mechanistically supported associations and unresolved claims, emphasizing that AI agreement is not experimental validation and that uncertainty does not imply biological absence."),
+      p("Through the interactive Shiny application, including the Discrepancy Radar, RCDome facilitates evidence inspection, mechanistic interpretation, source comparison, and transparent scientific exploration."),
+      p("The central message is that RCDome moves beyond conventional gene lists toward an evidence-governed framework connecting computational discovery, scientific verification, accountable expert judgment, and interactive knowledge exploration."),
+      p(HTML('Explore RCDome at <a href="https://rcdome.org/" target="_blank" rel="noopener">https://rcdome.org/</a>.')),
       easyClose = TRUE,
       footer = modalButton("Close")
     ))

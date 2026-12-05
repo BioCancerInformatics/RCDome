@@ -49,9 +49,9 @@ The pipeline runs in one top-to-bottom workflow: **20 source databases and resou
 ## 🖼️ Overview infographic
 
 <p align="center">
-  <img src="app/www/infographics/003_Infograph_Regulated_Cell_Death_Atlas_Overview.png" width="1100">
+  <img src="app/www/infographics/003_Infograph_Regulated_Cell_Death_Evidence_Landscape.png" width="1100">
   <br>
-  <sub>Regulated Cell Death Atlas — one-page overview: the 53 canonicalized RCD-related entities colored by ontological level (L1–L5), the 9,265-gene atlas, the five compilation channels, and the evidence-first adjudication that produces the traceable 108-column matrix.</sub>
+  <sub>Regulated Cell Death Evidence Landscape — one-page overview: the 53 canonicalized RCD-related entities colored by ontological level (L1–L5), the 9,265-gene atlas, the five compilation channels, and the 22-rule evidence-first adjudication that produces the traceable 108-column matrix.</sub>
 </p>
 
 ---
