@@ -1,0 +1,20 @@
+﻿entity,founding_pmid,BG1_machinery,BG2_necessity,BG5_replication,BG5_independent_pmids,maturity
+Alkaliptosis,29248440,yes,yes,multiple,33,supported
+Apoptosis,17562483,yes,yes,multiple,112305,established
+Autophagy-dependent cell death,30568239,yes,yes,multiple,5,supported
+Cuproptosis,35298263,yes,yes,multiple,1043,established
+Disulfidptosis,36747082,yes,yes,multiple,194,established
+Entotic cell death,18045538,yes,yes,multiple,88,established
+Ferroptosis,22632970,yes,yes,multiple,12053,established
+Lysosome-dependent cell death,23166840,yes,yes,multiple,27,established
+MPT-driven necrosis,27161573,yes,yes,multiple,71,established
+Methuosis,24726643,yes,yes,none,0,supported
+Mitoxyperilysis,41317732,yes,yes,none,0,emerging
+NECSO,39915626,yes,yes,limited,2,emerging
+NETotic cell death,15001782,yes,yes,multiple,444,established
+Necroptosis,22265413,yes,yes,multiple,2295,established
+Oxeiptosis,29255269,yes,yes,multiple,33,established
+Paraptosis,11121041,yes,yes,multiple,32,supported
+Parthanatos,24684389,yes,yes,multiple,309,established
+Pyroptosis,26375003,yes,yes,multiple,4065,established
+Triaptosis,39446948,yes,yes,none,0,emerging

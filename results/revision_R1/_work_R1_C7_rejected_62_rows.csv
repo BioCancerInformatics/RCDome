@@ -1,0 +1,63 @@
+﻿gene,form,source_verbatim,decision_status,reason
+BBC3,Anoikis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+CASP9,Apoptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+EIF1AX-AS1,Apoptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+HIP1R,Apoptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MBP,Apoptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MTFP1,Apoptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+NUP37,Apoptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+PSMA5,Apoptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+PTK2,Apoptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+RAPGEF2,Apoptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+ZBTB24,Apoptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+BIRC2,Apoptosis (extrinsic),,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+KRT8,Apoptosis (extrinsic),,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+TRADD,Apoptosis (extrinsic),,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+CARD8,Apoptosis (intrinsic),,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+CASP7,Apoptosis (intrinsic),,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+CTSH,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+EVA1A,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+FKBP8,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MECP2,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MIR375,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MIR506,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MRTFA,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MYOF,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+PLEKHA8,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+TEPSIN,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+THSD1,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+TMEM74,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+TNIP1,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+UBD,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+UBE2T,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+ZNF32,Autophagy,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+LAMTOR3,Autosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+TEX264,Autosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+ELN,Cellular senescence,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MIR17,Cellular senescence,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+UBQLN4,Cellular senescence,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+WT1,Cellular senescence,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+ALDH5A1,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+ANO1,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+ATG3,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+FSCN1,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+GINS4,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MAL2,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MBOAT7,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MCOLN1,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MIR339,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MXRA8,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+NKAP,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+NOS2,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+NUAK2,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+PPP2R2B,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+TRIM6,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+UTP11,Ferroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+GJA1,Necroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+GPR18,Necrosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+TRAF2,Necrosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+E2F1,Programmed cell death,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+BMPR2,Pyroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+CHMP3,Pyroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+CLEC5A,Pyroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
+MCOLN1,Pyroptosis,,REJECTED_NON_VERBATIM,rejected: deciding_evidence not an exact substring of source
