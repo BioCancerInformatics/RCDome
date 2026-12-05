@@ -68,8 +68,11 @@
     ]
   },
   "T7_version": {
-    "status": "pending",
-    "note": "requires two prompt versions",
+    "status": "run",
+    "note": "McNemar paired comparison of the current V028 prompt against the earlier V1 prompt (commit 061ff5d), 26 golden pairs",
+    "b_improved": 0,
+    "c_worsened": 0,
+    "mcnemar_p": 1.0,
     "sample_size_for_delta_90_95": 436
   },
   "terminology_normalization": {

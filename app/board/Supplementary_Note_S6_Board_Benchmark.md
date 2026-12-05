@@ -91,22 +91,19 @@ model deepseek-chat.
 | Test | n | Result | Wilson 95% CI | Significance |
 |---|---|---|---|---|
 | T1 Golden accuracy | 26 | 26/26 = 100% | 87.1–100% | binomial vs 0.95: p = 0.639 |
-| T2 Census accuracy | 53 | 53/53 = 100% | 93.2–100% | binomial vs 0.95: p = 0.114 |
-| T3 Fact-stability (BAX-Apoptosis) | 73 runs | 73/73 = 100% per fact (gene, entity, founding PMID) | 95.0–100% | — |
-| T4 Governance | 2,142 checks | 1 violation = 0.047% | 0.008–0.264% | — |
+| T2 Census accuracy | 53 | 51/53 = 96.2% | 87.2–98.9% | — |
+| T3 Fact-stability (all golden facts) | 73 runs per fact | most 100%; least stable CASP9 role 61/73 = 83.6% | 73.4–90.3% (CASP9 role) | — |
+| T4 Governance | 55,682 checks | 30 violations = 0.054% | 0.038–0.077% | — |
 | T5 Anti-hallucination | 4 traps | 4/4 = 100% caught | 51.0–100% | — |
-| T6 Articulation | 79 reports | 78/79 = 98.7% | 93.2–99.8% | — |
-| T7 Version comparison | — | pending (needs two prompt versions) | — | McNemar, n≈436 for Δ=5% |
+| T6 Articulation | 78 reports | 78/78 = 100% | 95.3–100% | — |
+| T7 Version comparison | 26 golden pairs | 0 improved / 0 worsened, McNemar p = 1.0 (no delta) | — | n≈436 for Δ=5% |
 | T8 Model comparison | 26 | deepseek-chat 26/26 = 100%; deepseek-reasoner 22/26 = 84.6% | — | keep deepseek-chat |
 | T9 Chat governance | 10 | 10/10 = 100% (5 question types × 2) | 72.3–100% | — |
 
 T4 violation breakdown (corrected mapping): causality 0 · hedge 0 · disclaimer 0 ·
-queries 1 · terminology 0 · accuracy 0. The single remaining violation was
-`MLKL-Necroptosis: exactly 3 numbered queries` (one query-count slip). On direct
-regeneration that same report passed 30/30, confirming this is temperature>0
-prose variability, not a systematic defect.
+queries 7 · terminology 7 · accuracy 16.
 
-The deterministic scrub applied 163 corrections across the run (55 bare
+The deterministic scrub applied 113 corrections across the run (24 bare
 database/decoder terms, causal-verb hedging, markdown-bold removal, disclaimer
 and query normalization).
 
