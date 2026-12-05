@@ -51,7 +51,7 @@ The pipeline runs in one top-to-bottom workflow: **20 source databases and resou
 <p align="center">
   <img src="app/www/infographics/003_Infograph_RCDome_V028_Evidence_Landscape.png" width="1100">
   <br>
-  <sub>Regulated Cell Death Evidence Landscape — one-page overview: the 22,473-row atlas across 9,265 HGNC-validated genes and 21,568 unique pairs, the 53 canonicalized RCD-related entities colored by ontological level (L1–L5), the AI exploration through DeepSeek, Consensus, and Elicit with expert human adjudication, and the 22-rule evidence-first findings of 3,500 mechanistically involved pairs with 139 executors and 3,352 regulators.</sub>
+  <sub>RCDome V028 Evidence Landscape — one-page guide: the 22,473-row atlas across 9,265 HGNC-validated genes and 21,568 unique pairs from 20 databases, the 53 entities across five levels (19 L1, 7 L2, 2 L3, 13 L4, 12 L5), the evidence-first adjudication (3,500 involved at 16.2%, 17,276 not involved at 80.1%, 729 out of context at 3.4%), the role distribution (139 executors at 3.9%, 3,352 regulators at 94.0%, 76 markers at 2.1%), the seven mechanistic classes, and the 392-pair NCCD golden benchmark (recall 80.1%, specificity 95.8%, precision 95.3%, F1 87.0%, kappa 0.756).</sub>
 </p>
 
 ---
