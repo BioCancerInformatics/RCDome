@@ -15,10 +15,6 @@ e489be425564740b5ca98f5e93bcf6bdbffda0e9149cfab374e7ec685cc907ef        9913  ap
 a971a6074b6a3686be3bb1dad2ca12ccc74041fddbf0501b5b630e061a00ee8c        2924  app/R/rcd_modal.R
 38d075e51a99a15be85d86d94075966f90d14d563dbcc4e1b0b6b828c0ebb084        1573  app/R/utils.R
 188589d2ef2dd1df39fa7924ce364c1f6ac9d070885b7fb011591e48e6991645        3718  app/R/validate_data_files.R
-052d7d0302a60d3982a3e839fd67e9385cd3380f40c0ad62c54509656d33f3e5    16499990  app/RCDome_V026_update.zip
-022ca299917798e5273a45df55ad313138e12ec83db1fea4de0b3bd2f0f6a822    16617935  app/RCDome_V026_update_2.zip
-dd165daf20a1db5dec77c2971893359e049860247820ad887fe13b2b0a5ce77b    16626644  app/RCDome_V026_update_3.zip
-bbd645cdbe5e524b1bb86ff113dd188ce6008fbf659c97197e23a0d42d6ce555    16804185  app/RCDome_V026_update_4.zip
 353ea43e453a74b604e312c658d1368091fc970a7807b0e8d602566ada7b7e1b        4465  app/README_DISTRIBUTION.md
 df029c46d9bedb80f873b1567c907a269ebe86a190c35c9eaec32d00fa963b3f       14720  app/board/Example_RCDome_Board_BAX_Apoptosis.html
 c7f9d6ce0bfb56a39cb8287cb0f9849b66ddda1fe5f5be6862fbcbdfa2604fc1        7653  app/board/Example_RCDome_Board_Ferroptosis_census.html
@@ -37,7 +33,6 @@ d67f2cf7a154f661eb0482958730884f0ab456fb69d77cbb7475e5a3e5130136      308004  ap
 22818e5b149bd6a1e0c6215953c7f039d72fa1dac378611130901ab95a1993d3       29335  app/board/run_board_benchmark.py
 033e4c389583f5275220f678d078f4ce7573600a144470746e3d6407c024d83c       24272  app/board/run_qa_benchmark.py
 3f7fb2df1e839908c09e1ed66ae91f5564a3e59cdb85a14b925ad35c09df1101        2210  app/board/smoke_test.py
-be88b1eab5c68826b9238019ad96a9b954a13c6346672594093b8ea720a3a960         660  app/build_signatures_cache.R
 893b48bf4bc85506ee2308092ecc0f50d381032ea5ae2f247352968a9d9e4575       22879  app/data/RCD modulo/cell.png
 4770ce832b8d7101a03a4164eddf32a0ca0764209617269987b82bf95424bf48       16943  app/data/RCD modulo/descricao RCDs/Alkaliptosis.txt
 25c074b1395d18e5473ce3795982438a4d0778fbce26c4080959f6490d6e1190       40846  app/data/RCD modulo/descricao RCDs/Ammonia-induced cell death.txt
@@ -384,12 +379,7 @@ ed44eb8ab2c3302681f362245d311975ec471e8054d71d07727f5a95985bd863         485  ap
 fde05181fdedb98b84df63a90cda2c4169f2e1ece2cd2294da2ff9f482b38dd7         322  app/data/RCD modulo/resumo/Paraptosis.txt
 d5dfeb9a080dcc5cb5c2207f05f94b79a3166f1304992981e0b5074c16cacb2b         400  app/data/RCD modulo/resumo/Parthanatos.txt
 319e0d27fab1bdda480d95b7cb3f21dc5a4f0df588dd1789ed26c646a037df31         445  app/data/RCD modulo/resumo/Pyroptosis.txt
-3cfa0cda21a2b7637a9edd98f6b75a15165bf03713fcaa9ec77549219426d528    30557236  app/data/RCD modulo/videos/ferroptosis.mp4
-326218cb3d365253cd42d4d69c8815160bc3be0229ac9af6f0c7d27ab9e24db9       24052  app/data/RCD modulo/videos/prompt para criaçao dos videos.docx
 6a2f1509e3404632ba1ca225c1ee0bf67d58ec1944c6c6160ac28ae6f252aa65       55043  app/data/RCDome_Decoder_53.csv
-9c9e7db8b514ddd4ec455c50ce1eba2c1dd4362b705e43b07334af8b6392b5c0       26042  app/data/RCDome_Decoder_53.xlsx
-b56ebedfdf45faf1d9a64b9144a633879d30eca1ded9b145f757880006e75994       63448  app/data/RCDome_MSigDB_Manual_Curation.xlsx
-330da85d3dd5d5589ccd784f4f72dba70bd2e09e447683f7dc00c922c545ce85        1402  app/data/_work_R1_C1_NCCD_gold_positives.csv
 3eed7f6f30a3993c30980cfc301b9589b4dad1d8dd3932135b5ce61e772fbe50        7799  app/data/about/Data sources/data_sources.xlsx
 582bfa509a65bcf74c4b76c8c19e04908f08b4939534ce9b55abf4cce53b2c00          21  app/data/about/Desenvolvedores/Emanuell Rodrigues de Souza/Email.txt
 06101dac7ec62f08e79a4af7c2fbff9628f0aa6c7ac218a31f1280c57c301138          33  app/data/about/Desenvolvedores/Emanuell Rodrigues de Souza/Github.txt
@@ -438,7 +428,6 @@ d63733c257ffeca6116f6fd401960da8ed113d213463bc0d1a6be26dc87e7f13    16947570  ap
 22f7cf715fcc3446c5e68bfaed8bde1abba6494ad60bf0a58a3087270c652127        1120  app/data/omic/fingerprint_cache.rds
 99bd9dda4b0bd4e0c85d6fbc3bfa8e10b3cf764519476fe7dbad2bca7473ff92    19908948  app/data/omic/gene_with_mature_miRNA.xlsx
 b79ec1a14c7ccb841e4db89c22cbcc75a89afcf6c7897beefdc68f7f890df516    23252688  app/data/omic/protein_coding_complete_annotation.xlsx
-6c4e32c8b14e35e65698a40c128d11c7727b1c2dea82c1ce0b294ff71265e6af     1286287  app/data/pmid_title_lookup.json
 7a0e0ac8759ac0e57f901945b0fea63493d7c27b27ffcf9cd87ed9f3e45675a6    71161377  app/data/unified_gene_rcd_matrix_V028.csv
 7eb51ad4f681610b369f65b853c0226d7d5eb593d9324687dd70936e873f2316    12418695  app/data/unified_gene_rcd_matrix_V028.rds
 8dc820439561dfef8392d7474951ecb9b77b64f2ca24ac52e7a5eb75687845ad       92776  app/dome_prototype.html
@@ -596,6 +585,7 @@ b24281b5359dc4981b634effdd616d386d334fef0448aa9b177e56d2638a597f        6190  do
 0758922358a54d58e4c59f2bcc05c8fda9a8f10aaf781aa03f4adc21bc12278e        1640  docs/RCDome_Code_Amendment_Contract.md
 b04a41dc3084cb99ca14fe1412bd14588294adf0328eb76d8233346c8e6e9bf5       32453  docs/RCDome_Traceability_Contract.md
 88c14e4fff7093b9f5bb1296d56c76827e6961265568dacd4e56122dc1f78174        4071  docs/README_DISTRIBUTION.md
+6c27f0d1e47db5063a07778a26827b22c01bddb32ebf8bc44ca4e04f0afed61a        4439  docs/REPOSITORY_SPECIFICATION.md
 bb7512d911ed8599e7c504bb111d39c248d9017e597f27443ad78777988900e1       17455  docs/figures/Figure_1_A4.pdf
 ec8db36a8b9ea4ef8dd9032971864b5dfc7a9e2347dd614d8519cda340eb1687     1087176  docs/figures/Figure_1_A4.png
 2ef7f3c6a457f4bcdcca2fa5ed2545cfdf8fce5bbf51b85629705db710d4af2c     1704548  docs/figures/Figure_1_A4.tiff
@@ -623,16 +613,17 @@ d2390c59c799f05d0e7846d2e14955e193863fe134a124db5382aaab439ca99a      588552  do
 40bc38d5b42c22189e7361e55f32e877445f5bdc30b0d67e0e18996a3f1809a3      296638  docs/figures/Figure_S3_A4.png
 d5387283689558dfe06633375fe59de76969c9a7b4f613d35ab4e9f1ae9f2916      418112  docs/figures/Figure_S3_A4.tiff
 50534196ab8ddd9d40bf915f747eb85f2143bcdd04921bba7b4aa1141b4d3271         497  docs/figures/Figure_S3_source_classification_data.csv
+0e88ef2f66ebd26720ca7cb3204f246cf5be8be392118294cb9ecb9d55e5b9bd     2110223  docs/hero_dome.png
 81646a8a561acf41f8f861b2b381d35b57b54d5f78efe972f06eb3fe4d8b7741        3174  docs/revision_R1_provenance.md
 93d6727f58a929f28631e739a2fd1b68aed8783563d81b404217f706ea2c0c8f       13248  media/NotebookLM_prompts/RCDome_NotebookLM_45_Minute_Podcast_Prompt_V028.md
 7f0d59a7cf6604e85d9cdb25ae0ed50bc9fdc72e09db9093c8b5f7cafb04f186       23313  media/NotebookLM_prompts/RCDome_NotebookLM_Video_Generation_Prompt_V028.md
 f36cd031eeebe157eab4dccf03186487ec517967d811831178e7aca481f55109        9129  media/NotebookLM_prompts/RCDome_Producer_Notes_V028.md
 51db3b8434acec13a0713bdffb6dbc35d3901c82c617993da1fe5601e2500afd        2043  media/NotebookLM_prompts/V028_Exact_Values_Guide.md
-a28c9581c14b7c31bc94d81cf364f58878e2ae0c1052636486938e785a6c1de2       81280  mirror_manifest.txt
 9ed82ef0bb6a3d7fa8d6d4f3fd8ff6619fadabcc9eddf73254159d092aa63675       17939  results/changelogs/CHANGELOG.md
 fd094841038fd2ffd3ade9bf86ec9fc04c708e2b252ceeb4b7f212c9d747d11a        6459  results/revision_R1/_work_R1_B1_architecture_figure.md
 2b4185d122d6210205e209106893a6a74dca1463a99f9332820014aa8369a6ea      270005  results/revision_R1/_work_R1_C10_supp_benchmark_results.csv
 b4bde79c0f40512cf8db870ef669cd6065ef220ea56d833a880459a920e0afb6      119650  results/revision_R1/_work_R1_C10_supp_go_experimental.csv
+330da85d3dd5d5589ccd784f4f72dba70bd2e09e447683f7dc00c922c545ce85        1402  results/revision_R1/_work_R1_C1_NCCD_gold_positives.csv
 0749b3d9f18ec5648e10ba5a1ebf71e6f6d204153aad74e348287798f75b0725        6464  results/revision_R1/_work_R1_C7_rejected_62_rows.csv
 c69a2a51c7b92804aa470119970e6a185120795abc4bc11cc634152b745946ce        2136  results/revision_R1/_work_R1_D1_kappa_provenance.md
 6d328e87bc1d016b193ed6bfcf1090ec102e5e4dbd905b42b5b8cdb1e100e194        1160  results/revision_R1/_work_R1_D3_L1_gate_table.csv
