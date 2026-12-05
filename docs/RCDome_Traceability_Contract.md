@@ -44,8 +44,8 @@
 
 | Attribute | Value |
 |-----------|-------|
-| Current version | V027 |
-| Authoritative file | `RCDome_distribution/data/unified_gene_rcd_matrix_V027.rds` (app) · `unified_gene_rcd_matrix_V027.csv` (truth export) |
+| Current version | V028 |
+| Authoritative file | `RCDome_distribution/data/unified_gene_rcd_matrix_V028.rds` (app) · `unified_gene_rcd_matrix_V028.csv` (truth export) |
 | Rows | 22,473 |
 | Columns | 100 (83 original + 11 evidence-first adjudication + 6 mapped-vote) |
 | Unique genes | 9,265 |

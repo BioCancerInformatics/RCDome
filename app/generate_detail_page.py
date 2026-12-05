@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Generate detail_page_wireframe.html with REAL V027 data.
+"""Generate detail_page_wireframe.html with REAL V028 data.
 Entity view: definition + real gene table (mechanistic class, DBs, PMIDs).
 Gene view: real metadata + associated entities.
 The data is embedded inline so the page works from file://.
@@ -8,7 +8,7 @@ The data is embedded inline so the page works from file://.
 import pandas as pd, json, csv
 
 BASE = r"D:/Pré-artigo 5-optosis model/Cellular_Spatial_RCD_manuscript/RCDome_manuscript"
-v23 = pd.read_csv(BASE + "/output databases/Phase 2C output/unified_gene_rcd_matrix_V027.csv",
+v23 = pd.read_csv(BASE + "/output databases/Phase 2C output/unified_gene_rcd_matrix_V028.csv",
                   dtype=str, keep_default_na=False)
 
 decoder_df = pd.read_csv(BASE + "/RCDome Decoder/RCDome_Decoder_53.csv", dtype=str, keep_default_na=False)

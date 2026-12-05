@@ -4,7 +4,7 @@ Version 1 · adopted 2026-10-27 · born from the ELICIT192 propagation failure.
 ## The principle
 
 **There can be only one** authoritative value for any scientific fact. That value lives in the
-truth matrix (`unified_gene_rcd_matrix_V027.csv`) and the decoder (`RCDome_Decoder_53.csv`).
+truth matrix (`unified_gene_rcd_matrix_V028.csv`) and the decoder (`RCDome_Decoder_53.csv`).
 Every manuscript sentence, table cell, figure label, figure legend, dataset export, app value,
 and email must derive from — and equal — that single value. No email, no prior report, and no
 implementation log is ever a source of truth.

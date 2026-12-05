@@ -1,10 +1,10 @@
-# RCDome — Extraction and Classification Code Catalog (V027, archived)
+# RCDome — Extraction and Classification Code Catalog (V028)
 
 Python scripts that build the RCDome compendium: gene–RCD associations from **20
 databases and resources**, normalized into **53 canonicalized RCD-related
 entities**, validated through independent LLM + literature channels, and merged
-into the final truth matrix **`unified_gene_rcd_matrix_V027.csv/.rds`**
-(**22,473 association rows × 100 columns**).
+into the final truth matrix **`unified_gene_rcd_matrix_V028.csv/.rds`**
+(**22,473 association rows × 108 columns**).
 
 Scripts live here (`code/extraction/`) plus two subdirectories:
 - `phase2b_rag/` — Phase 2B full-text RAG validation.
@@ -62,25 +62,18 @@ Scripts live here (`code/extraction/`) plus two subdirectories:
 | Script | What it does |
 |---|---|
 | `channel_c_recovery_europe_pmc.py` | Europe PMC full-text PMID recovery |
-| `channel_2e_zero_pmid_recovery.py` | Zero-PMID pair recovery |
 
 ## Phase 2F — Chain-of-thought classification (full matrix)
 
 | Script | What it does |
 |---|---|
-| `deepseek_cot_full.py` | Full-matrix CoT classification (role, direction, mechanistic, evidence) |
-| `deepseek_cot_v11_full.py` | CoT v11 full run |
-| `deepseek_cot_mini_2pairs.py` | CoT mini-run for late-added pairs |
-| `cot_pilot.py` / `cot_pilot_rescue.py` | CoT pilots |
+| `deepseek_cot_v11_full.py` | CoT v11 full run (final production classifier) |
 
 ## Phase 3 — Elicit full-text
 
 | Script | What it does |
 |---|---|
-| `elicit_fulltext_6.py` | Elicit full-text extraction |
-| `elicit_semantic_search_8genes.py` | Elicit semantic search |
-| `elicit_targeted_17.py` | Elicit targeted extraction |
-| `channel_e_elicit_extract_benchmark_50.py` | Elicit 50-form benchmark |
+| `channel_e_elicit_extract.py` | Elicit systematic-review extraction (final) |
 
 ## Phase 3B — Reintegration
 
@@ -107,14 +100,9 @@ Scripts live here (`code/extraction/`) plus two subdirectories:
 | `governance_theme_synthesis.py` | Synthesize governance themes (51 core themes) |
 | `governance_finalize.py` / `governance_collapse.py` / `governance_final_collapse.py` / `governance_merge_v2.py` | Theme finalization/collapse/merge |
 
-## Benchmarks & audits
+## Benchmarks
 
-| Script | What it does |
-|---|---|
-| `cot_benchmark.py` (+ `_v2` … `_v11`) | CoT model-selection benchmarks |
-| `benchmark_phase2b.py` | Phase 2B benchmark |
-| `benchmark_phase3.py` | Phase 3 benchmark |
-| `audit_phase2b.py` / `audit_phase3.py` | Phase 2B/3 audits |
+The final benchmark scripts live in `code/benchmarks/` (CoT v11, Consensus v7, golden 392 NCCD, board, external consistency).
 
 ## Utilities
 
@@ -125,21 +113,18 @@ Scripts live here (`code/extraction/`) plus two subdirectories:
 | `utility_normalize_rcd_forms.py` | Normalize RCD form names → canonical |
 | `utility_apply_qc.py` | Apply quality-control filters |
 | `utility_convert_to_docx.py` | Convert manuscript markdown → .docx |
-| `notify_email.py` | Email notifications |
-
-## QA / debug / one-off (not part of the core pipeline)
-
-`test_*`, `check_*`, `recheck_*`, `recover_*`, `compare_*`, `count_*_uncapped`,
-`fill_*`, `fix_progress`, `debug_curl`, `download_extract`,
-`inspect_session_structure`, `verify_rows_vs_papers`, `_llm_verify_temp`.
 
 ---
 
+
+
 ## Output
 
-Final truth matrix: **`unified_gene_rcd_matrix_V027.csv/.rds`** — 22,473 rows ×
-100 columns (83 original + 11 evidence-first adjudication + 6 mapped-vote
-helpers), spanning 21,568 unique gene–RCD pairs, 9,265 HGNC genes, 53 entities.
+Final truth matrix: **`unified_gene_rcd_matrix_V028.csv/.rds`** — 22,473 rows ×
+108 columns (100 original + 8 v22 evidence-first columns), spanning 21,568 unique
+gene–RCD pairs, 9,265 HGNC genes, and 53 entities. The final 22-rule evidence-first
+adjudication (139 executors, 3,352 regulators, 76 markers, 3,500 mechanistically
+involved) is produced by `code/validation/`.
 
 ## Traceability
 

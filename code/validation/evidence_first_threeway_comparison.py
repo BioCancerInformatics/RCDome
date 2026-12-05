@@ -6,7 +6,7 @@ REV = os.path.join(BASE, "Submission FAI", "Round R1 reviews")
 
 # --- load the three arms ---
 # 10-rule: matrix final_* labels (no verbatim check, always treated as valid)
-m = pd.read_csv(os.path.join(BASE, "RCDome_distribution", "data", "unified_gene_rcd_matrix_V027.csv"),
+m = pd.read_csv(os.path.join(BASE, "RCDome_distribution", "data", "unified_gene_rcd_matrix_V028.csv"),
                 dtype=str, low_memory=False)
 u = m.drop_duplicates(["gene_symbol", "rcd_form_canonical"], keep="first")
 df = u[["gene_symbol", "rcd_form_canonical", "final_mechanistic", "final_role", "final_direction"]].copy()

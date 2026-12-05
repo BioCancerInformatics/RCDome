@@ -180,7 +180,7 @@ def main():
     status_csv = sys.argv[4] if len(sys.argv) > 4 else "UNIFORM_PIPELINE,DELTA_ADJUDICATED"
     out_suffix = sys.argv[5] if len(sys.argv) > 5 else ""
 
-    matrix_path = os.path.join(BASE, "RCDome_distribution", "data", "unified_gene_rcd_matrix_V027.csv")
+    matrix_path = os.path.join(BASE, "RCDome_distribution", "data", "unified_gene_rcd_matrix_V028.csv")
     out_path = os.path.join(REV, f"_work_R1_C1_22rule_matrix_v22_columns{out_suffix}.jsonl")
 
     m = pd.read_csv(matrix_path, dtype=str, low_memory=False)
