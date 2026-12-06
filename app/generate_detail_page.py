@@ -182,7 +182,7 @@ html = """<!DOCTYPE html>
   .modlinks { display:flex; gap:10px; flex-wrap:wrap; }
   .modlinks a { padding:8px 14px; background:#ffedd5; color:#c2410c; border-radius:8px;
                 text-decoration:none; font-size:0.85rem; font-weight:600; }
-  .note { font-size:0.75rem; color:#a8a29e; margin-top:8px; }
+  .note { font-size:0.78rem; color:#57534e; margin-top:8px; }
   .search { flex:1; min-width:180px; padding:8px 12px; border:1px solid #d6d3d1; border-radius:8px; font-size:0.9rem; }
   .filters { display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap; align-items:center; }
   .filters select { padding:7px 10px; border:1px solid #d6d3d1; border-radius:8px; font-size:0.85rem; }
