@@ -103,13 +103,13 @@
       <h2>Associated genes</h2>
       <div style="margin: 8px 0 12px; font-size: 14px; color: #1c1917;">
         <span style="font-weight:600;">Direction/Role source:</span>
-        <label style="margin-left:14px;"><input type="radio" name="dirSrc" value="evidence" checked> Evidence-first</label>
-        <label style="margin-left:14px;"><input type="radio" name="dirSrc" value="deepseek"> DeepSeek</label>
-        <label style="margin-left:14px;"><input type="radio" name="dirSrc" value="elicit"> Compiled gene role</label>
-        <label style="margin-left:14px;"><input type="radio" name="dirSrc" value="consensus"> Consensus</label>
-        <label style="margin-left:14px;"><input type="radio" name="dirSrc" value="gpt"> GPT</label>
-        <label style="margin-left:14px;"><input type="radio" name="dirSrc" value="curator_1"> Curator 1</label>
-        <label style="margin-left:14px;"><input type="radio" name="dirSrc" value="curator_2"> Curator 2</label>
+        <label class="has-tip" data-tip="Evidence-first resolution — the final verbatim-grounded verdict. Role: EXECUTOR/REGULATOR/MARKER/UNCERTAIN · Direction: PROMOTES/PROTECTS/UNCLEAR." style="margin-left:14px;"><input type="radio" name="dirSrc" value="evidence" checked> Evidence-first</label>
+        <label class="has-tip" data-tip="DeepSeek chain-of-thought classification — complete (100%). Role: EXECUTOR/REGULATOR/MARKER/UNCERTAIN · Direction: PROMOTES/PROTECTS/UNCLEAR." style="margin-left:14px;"><input type="radio" name="dirSrc" value="deepseek"> DeepSeek</label>
+        <label class="has-tip" data-tip="Source-derived functional role compiled from the source databases and Elicit Phase 3 extraction (not an Elicit-only classification). Role: EXECUTOR/REGULATOR/MARKER/UNCERTAIN · Direction: PROMOTES/PROTECTS/UNCLEAR." style="margin-left:14px;"><input type="radio" name="dirSrc" value="elicit"> Compiled gene role</label>
+        <label class="has-tip" data-tip="Consensus API classification — complete (100% of 21,568 pairs). Role: EXECUTOR/REGULATOR/MARKER/UNCERTAIN · Direction: PROMOTES/PROTECTS/UNCLEAR · Mechanistic: YES/NO." style="margin-left:14px;"><input type="radio" name="dirSrc" value="consensus"> Consensus</label>
+        <label class="has-tip" data-tip="GPT-4o arbitration vote, mapped to the source it sided with (DEEPSEEK → DeepSeek value, CONSENSUS → Consensus value)." style="margin-left:14px;"><input type="radio" name="dirSrc" value="gpt"> GPT</label>
+        <label class="has-tip" data-tip="Curator 1 vote, mapped to the source it sided with (DEEPSEEK → DeepSeek value, CONSENSUS → Consensus value)." style="margin-left:14px;"><input type="radio" name="dirSrc" value="curator_1"> Curator 1</label>
+        <label class="has-tip" data-tip="Curator 2 vote, mapped to the source it sided with (DEEPSEEK → DeepSeek value, CONSENSUS → Consensus value)." style="margin-left:14px;"><input type="radio" name="dirSrc" value="curator_2"> Curator 2</label>
       </div>
       <div class="filters">
         <input id="entitySearch" class="search" list="entityGeneList" placeholder="Search genes…">
