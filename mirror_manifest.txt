@@ -433,7 +433,7 @@ b79ec1a14c7ccb841e4db89c22cbcc75a89afcf6c7897beefdc68f7f890df516    23252688  ap
 8dc820439561dfef8392d7474951ecb9b77b64f2ca24ac52e7a5eb75687845ad       92776  app/dome_prototype.html
 f81b292fa6e217a9a5a7e58b8610e4525ee9314ab7b4e06b750978205bce7f72       21495  app/explore.html
 95442980495966bd2ed08a7314229fbe0fdd67068893f9dd5ffd882b81bc1596        3996  app/extract_pdfs_to_overall.py
-1d424dfc27cf1c4e905af15c817892dbdb110837698b52b7a4a6f120665b78bf       43044  app/generate_detail_page.py
+3fe0db7049e30bb89a5a497b00edcf1c1bc17ab42ede0cd6021c20611ca518d5       43232  app/generate_detail_page.py
 5c02d53a130a55d92cc9d9e506304847b002d9da5b82da5a6203e0bda0ac9e52       16622  app/generate_dome.py
 4db30752cc517854bdaa3e3db8b8f9e19ec38ec339768658e80826b5f412c2cc       16824  app/generate_dome_3d.py
 8d6d91124a1122c9b368629dfc0329e748ef00eed9617d4548d2327e3455e1c3       14015  app/global.R
@@ -460,7 +460,7 @@ cc8bbe63b68df16501ef52965828dc17d1c6aba6b0971255dcda8e2f16772247         338  ap
 427b285d1ac88f5786b5b1927130c2e225f5276e8e2bc9df7d35def48573f26d         411  app/www/cite/rcdome.bib
 ab8214a97f5a22aae49fdb46616e1b356a3dd4da4528069691409c968e4bcb26        3314  app/www/cite/rcdome.enw
 812e421784ed2e11822d2a4fde794ef499dbd0a5c32376e80803db585f818bad         313  app/www/contact_intercept.js
-bc8d0d6d6c3e650176b0a280b55a175ce1441a8bff56328c784718a8638f80d5    31556217  app/www/detail_page_wireframe.html
+ee5f602380cfa8c32b7c7bc308a6a40de8f29239da388b79b64b93abedaeeafe    31556405  app/www/detail_page_wireframe.html
 d12cd31ef330e26192dbee87c5b9de825086d4c17396034f4312fcdb52a657dc      722016  app/www/dome_3d.html
 ed73abb27f24fec452eaba98e2e68a6b975ac52a5db1b542708bef78da1d85fb       93478  app/www/dome_prototype.html
 f81b292fa6e217a9a5a7e58b8610e4525ee9314ab7b4e06b750978205bce7f72       21495  app/www/explore.html
