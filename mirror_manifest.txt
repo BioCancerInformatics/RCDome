@@ -433,7 +433,7 @@ b79ec1a14c7ccb841e4db89c22cbcc75a89afcf6c7897beefdc68f7f890df516    23252688  ap
 8dc820439561dfef8392d7474951ecb9b77b64f2ca24ac52e7a5eb75687845ad       92776  app/dome_prototype.html
 f81b292fa6e217a9a5a7e58b8610e4525ee9314ab7b4e06b750978205bce7f72       21495  app/explore.html
 95442980495966bd2ed08a7314229fbe0fdd67068893f9dd5ffd882b81bc1596        3996  app/extract_pdfs_to_overall.py
-3fe0db7049e30bb89a5a497b00edcf1c1bc17ab42ede0cd6021c20611ca518d5       43232  app/generate_detail_page.py
+69f27ed6b15bc8663f54b5896a02c1262b536c0e482bfba6685fc7ee653be561       44452  app/generate_detail_page.py
 5c02d53a130a55d92cc9d9e506304847b002d9da5b82da5a6203e0bda0ac9e52       16622  app/generate_dome.py
 4db30752cc517854bdaa3e3db8b8f9e19ec38ec339768658e80826b5f412c2cc       16824  app/generate_dome_3d.py
 8d6d91124a1122c9b368629dfc0329e748ef00eed9617d4548d2327e3455e1c3       14015  app/global.R
@@ -460,7 +460,7 @@ cc8bbe63b68df16501ef52965828dc17d1c6aba6b0971255dcda8e2f16772247         338  ap
 427b285d1ac88f5786b5b1927130c2e225f5276e8e2bc9df7d35def48573f26d         411  app/www/cite/rcdome.bib
 ab8214a97f5a22aae49fdb46616e1b356a3dd4da4528069691409c968e4bcb26        3314  app/www/cite/rcdome.enw
 812e421784ed2e11822d2a4fde794ef499dbd0a5c32376e80803db585f818bad         313  app/www/contact_intercept.js
-ee5f602380cfa8c32b7c7bc308a6a40de8f29239da388b79b64b93abedaeeafe    31556405  app/www/detail_page_wireframe.html
+6f71756a1e6eddc0f4df0700b76e395ef80fb8600daa8a57e556b365c93dd1f0    31557625  app/www/detail_page_wireframe.html
 d12cd31ef330e26192dbee87c5b9de825086d4c17396034f4312fcdb52a657dc      722016  app/www/dome_3d.html
 ed73abb27f24fec452eaba98e2e68a6b975ac52a5db1b542708bef78da1d85fb       93478  app/www/dome_prototype.html
 f81b292fa6e217a9a5a7e58b8610e4525ee9314ab7b4e06b750978205bce7f72       21495  app/www/explore.html
@@ -586,6 +586,7 @@ b24281b5359dc4981b634effdd616d386d334fef0448aa9b177e56d2638a597f        6190  do
 b04a41dc3084cb99ca14fe1412bd14588294adf0328eb76d8233346c8e6e9bf5       32453  docs/RCDome_Traceability_Contract.md
 88c14e4fff7093b9f5bb1296d56c76827e6961265568dacd4e56122dc1f78174        4071  docs/README_DISTRIBUTION.md
 6c27f0d1e47db5063a07778a26827b22c01bddb32ebf8bc44ca4e04f0afed61a        4439  docs/REPOSITORY_SPECIFICATION.md
+91a075ff4ad4772d96e57829855f23b6cd56a646eba9135a4045d3a6760a01f8        2733  docs/app_source_audit_report.md
 bb7512d911ed8599e7c504bb111d39c248d9017e597f27443ad78777988900e1       17455  docs/figures/Figure_1_A4.pdf
 ec8db36a8b9ea4ef8dd9032971864b5dfc7a9e2347dd614d8519cda340eb1687     1087176  docs/figures/Figure_1_A4.png
 2ef7f3c6a457f4bcdcca2fa5ed2545cfdf8fce5bbf51b85629705db710d4af2c     1704548  docs/figures/Figure_1_A4.tiff
@@ -632,3 +633,4 @@ c69a2a51c7b92804aa470119970e6a185120795abc4bc11cc634152b745946ce        2136  re
 59c0eba54f562f0ba89e4ccef3d89fcdcf878261bd4470af981629306d916142        2035  tests/test_benchmark_scoring.py
 b5dc90c3f21ae85d36a90791e94c01e849c701cb30e3ace364a945f2a3f41e48        1773  tests/test_governance_rules.py
 1d5ffd8f1676be6af368285ddfddd8f27c530394205eb9f7ecbdb95864eced35        1173  tests/test_mechanistic_class.py
+6bdfaab63092e4a9d02a06e9382cac2ccdeefbb36c055ce148327a831c8c8aa5        2865  tests/test_v027_v22_audit.py
