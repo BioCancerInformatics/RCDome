@@ -28,9 +28,6 @@ mod_od_compare_ui <- function(id) {
                       "Differing fields only" = "diff",
                       "Identical fields only" = "same"),
           selected = "all", inline = TRUE),
-        actionButton(ns("cmp_reset"), "Reset",
-          class = "search-evidence-btn",
-          style = "margin:18px 0 12px; height:32px; padding:0 16px; font-size:12.5px; font-weight:600; background:#FF9800 !important; color:#0b1020 !important; border:none; border-radius:8px; cursor:pointer; box-shadow:0 2px 8px rgba(255,152,0,0.35);"),
         uiOutput(ns("cmp_table")),
         uiOutput(ns("cmp_download_ui"))
       )
@@ -47,11 +44,6 @@ mod_od_compare_server <- function(id) {
       updateSelectizeInput(session, "cmp_entities",
                            choices = sort(unique(decoder_df$rcd_form)), server = FALSE)
     })
-
-    observeEvent(input$cmp_reset, {
-      updateSelectizeInput(session, "cmp_entities", selected = character(0))
-      updateRadioButtons(session, "cmp_mode", selected = "all")
-    }, ignoreNULL = TRUE)
 
     output$cmp_notfound <- renderUI({
       q <- tolower(trimws(input$cmp_search %||% ""))

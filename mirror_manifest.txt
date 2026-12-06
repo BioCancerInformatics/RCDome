@@ -433,7 +433,7 @@ b79ec1a14c7ccb841e4db89c22cbcc75a89afcf6c7897beefdc68f7f890df516    23252688  ap
 8dc820439561dfef8392d7474951ecb9b77b64f2ca24ac52e7a5eb75687845ad       92776  app/dome_prototype.html
 f81b292fa6e217a9a5a7e58b8610e4525ee9314ab7b4e06b750978205bce7f72       21495  app/explore.html
 95442980495966bd2ed08a7314229fbe0fdd67068893f9dd5ffd882b81bc1596        3996  app/extract_pdfs_to_overall.py
-0192e5180784e526f6294366acd77895ab5156884fc166d1aa93941bbadee680       41585  app/generate_detail_page.py
+1d424dfc27cf1c4e905af15c817892dbdb110837698b52b7a4a6f120665b78bf       43044  app/generate_detail_page.py
 5c02d53a130a55d92cc9d9e506304847b002d9da5b82da5a6203e0bda0ac9e52       16622  app/generate_dome.py
 4db30752cc517854bdaa3e3db8b8f9e19ec38ec339768658e80826b5f412c2cc       16824  app/generate_dome_3d.py
 8d6d91124a1122c9b368629dfc0329e748ef00eed9617d4548d2327e3455e1c3       14015  app/global.R
@@ -443,10 +443,10 @@ eb6d90de49435841908cf20c25ed74fcee1e331e873ff95498ce1343544138fe        6134  ap
 ff5062ea75abe1d62432c20cab96fd711651907cdfcf156133cc69e425556ccf       24242  app/modules/mod_board_qa.R
 7cd0047e05beb6dd5900c68cc80db1f4c3999145e47bec71559906ce1cd7df1f       12203  app/modules/mod_chat.R
 fefc6661c02ecbfefe1b627a90e0e25c6b24450a4e1d32a3c8f3b8574e9b60b7       20115  app/modules/mod_discrepancy.R
-4aa5a7099e2e64acf8f9e7affd5f04f25a97fd1ae7e91706468e422029df748d       42211  app/modules/mod_gene_catalog.R
+2861bccd57df1f8b7356a5c65795f95605d742962126a3d44eb5d6a92040e4e1       40522  app/modules/mod_gene_catalog.R
 dd237b45ada484c6fe3ef22168f55a597f9483cf0d41f52aaad907d073a0a715       59240  app/modules/mod_network.R
 06e7af0e2b177318e0fa7a79309bc78ca92b384c51499c92af00048af21f698f       11151  app/modules/mod_od.R
-5fe526e90f562ffcfb6deaff2181f6d4ebce0d4aa70c4c3603fc9491d8821380       12427  app/modules/mod_od_compare.R
+1fe9cf0db5c26b5e0e305be6d2a6c31a0b2b3d4bb1380e6cbab7412f2383f182       11873  app/modules/mod_od_compare.R
 5666a5ebdd3f17a235a1f77962e0e96223d69f60b79838ff56450f996ecea120       14954  app/modules/mod_rcd_entities.R
 2509c5dcedc3d8ec1e504fa0ecf2f7a39975464106de6cb4fc4252d894ab7810       28288  app/modules/mod_rcd_grid.R
 071890e2dd7e2001dfcda70c211bfb017757212c731a5ef94f5f254ba14098e2       15737  app/modules/mod_timeline.R
@@ -460,7 +460,7 @@ cc8bbe63b68df16501ef52965828dc17d1c6aba6b0971255dcda8e2f16772247         338  ap
 427b285d1ac88f5786b5b1927130c2e225f5276e8e2bc9df7d35def48573f26d         411  app/www/cite/rcdome.bib
 ab8214a97f5a22aae49fdb46616e1b356a3dd4da4528069691409c968e4bcb26        3314  app/www/cite/rcdome.enw
 812e421784ed2e11822d2a4fde794ef499dbd0a5c32376e80803db585f818bad         313  app/www/contact_intercept.js
-a8bbf74511db59bcad3c8923fc720ea912d74d1d8d4b753c6da9b78bd0e99841    31558260  app/www/detail_page_wireframe.html
+bc8d0d6d6c3e650176b0a280b55a175ce1441a8bff56328c784718a8638f80d5    31556217  app/www/detail_page_wireframe.html
 d12cd31ef330e26192dbee87c5b9de825086d4c17396034f4312fcdb52a657dc      722016  app/www/dome_3d.html
 ed73abb27f24fec452eaba98e2e68a6b975ac52a5db1b542708bef78da1d85fb       93478  app/www/dome_prototype.html
 f81b292fa6e217a9a5a7e58b8610e4525ee9314ab7b4e06b750978205bce7f72       21495  app/www/explore.html

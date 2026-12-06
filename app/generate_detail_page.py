@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Generate detail_page_wireframe.html with REAL V028 data.
+"""Generate detail_page_wireframe.html with REAL V028 data (22-rule evidence-first).
 Entity view: definition + real gene table (mechanistic class, DBs, PMIDs).
 Gene view: real metadata + associated entities.
 The data is embedded inline so the page works from file://.
@@ -8,10 +8,10 @@ The data is embedded inline so the page works from file://.
 import pandas as pd, json, csv
 
 BASE = r"D:/Pré-artigo 5-optosis model/Cellular_Spatial_RCD_manuscript/RCDome_manuscript"
-v23 = pd.read_csv(BASE + "/output databases/Phase 2C output/unified_gene_rcd_matrix_V028.csv",
+v23 = pd.read_csv(BASE + "/RCDome_distribution/data/unified_gene_rcd_matrix_V028.csv",
                   dtype=str, keep_default_na=False)
 
-decoder_df = pd.read_csv(BASE + "/RCDome Decoder/RCDome_Decoder_53.csv", dtype=str, keep_default_na=False)
+decoder_df = pd.read_csv(BASE + "/RCDome_distribution/data/RCDome_Decoder_53.csv", dtype=str, keep_default_na=False)
 decoder_map = {r["rcd_form"]: r for _, r in decoder_df.iterrows()}
 def _first(s):
     s = str(s).strip()
@@ -24,7 +24,7 @@ def short(l):
 # HGNC + Entrez lookup (for external gene links)
 hgnc_map = {}
 try:
-    with open(BASE + '/analysis/Victor_analysis/V022_fixes/hgnc_complete_set.txt', encoding='utf-8', errors='ignore') as _f:
+    with open(BASE + '/RCDome_distribution/data/hgnc_complete_set.txt', encoding='utf-8', errors='ignore') as _f:
         for _row in csv.DictReader(_f, delimiter='\t'):
             _sym = (_row.get('symbol') or '').strip()
             if _sym:
@@ -76,7 +76,7 @@ for form, grp in v23.groupby('rcd_form_canonical'):
                       'role': r['rcd_gene_type'], 'mech': r['mechanistic_class'],
                       'direction_ds': r['cot_direction'], 'role_ds': r['cot_role'],
                       'direction_cs': r['consensus_direction'], 'role_cs': r['consensus_role'],
-                      'direction_ef': r['final_direction'], 'role_ef': r['final_role'],
+                      'direction_ef': r['final_direction_v22'], 'role_ef': r['final_role_v22'],
                       'direction_gpt': r['gpt_mapped_dir'], 'role_gpt': r['gpt_mapped_role'],
                       'direction_c1': r['curator_1_mapped_dir'], 'role_c1': r['curator_1_mapped_role'],
                       'direction_c2': r['curator_2_mapped_dir'], 'role_c2': r['curator_2_mapped_role'],
@@ -107,7 +107,7 @@ for sym, grp in v23.groupby('gene_symbol'):
                      'direction': fg['role_direction'].iloc[0], 'direction_ds': fg['cot_direction'].iloc[0],
                      'role_ds': fg['cot_role'].iloc[0], 'direction_cs': fg['consensus_direction'].iloc[0],
                      'role_cs': fg['consensus_role'].iloc[0],
-                     'direction_ef': fg['final_direction'].iloc[0], 'role_ef': fg['final_role'].iloc[0],
+                     'direction_ef': fg['final_direction_v22'].iloc[0], 'role_ef': fg['final_role_v22'].iloc[0],
                      'direction_gpt': fg['gpt_mapped_dir'].iloc[0], 'role_gpt': fg['gpt_mapped_role'].iloc[0],
                      'direction_c1': fg['curator_1_mapped_dir'].iloc[0], 'role_c1': fg['curator_1_mapped_role'].iloc[0],
                      'direction_c2': fg['curator_2_mapped_dir'].iloc[0], 'role_c2': fg['curator_2_mapped_role'].iloc[0],
@@ -244,12 +244,14 @@ html = """<!DOCTYPE html>
         <label style="margin-left:14px;"><input type="radio" name="dirSrc" value="curator_2"> Curator 2</label>
       </div>
       <div class="filters">
-        <input id="entitySearch" class="search" placeholder="Search genes…">
+        <input id="entitySearch" class="search" list="entityGeneList" placeholder="Search genes…">
+        <datalist id="entityGeneList"></datalist>
         <select id="fDirection"><option value="">All directions</option></select>
         <select id="fRole"><option value="">All roles</option></select>
         <select id="fMech"><option value="">All mechanistic classes</option></select>
         <select id="fDb"><option value="">All evidence DBs</option></select>
         <select id="fPmid"><option value="">All PMIDs</option><option value="has">Has PMID</option><option value="none">No PMID</option></select>
+        <button id="entityReset">Reset</button>
         <button id="entityDownloadCsv">Download .csv</button>
       </div>
       <span id="entityCount" class="note"></span>
@@ -405,15 +407,31 @@ document.getElementById("entitySearch").addEventListener("keydown", ev => {
   const body = document.getElementById("pmidModalBody");
   const title = document.getElementById("pmidModalTitle");
   if (DATA.genes[key]) {
-    title.textContent = "Gene not associated";
+    title.textContent = "No recorded association";
     body.innerHTML =
-      `<p><b>${esc(raw)}</b> is in the RCDome database but is not associated with <b>${esc(crumb.textContent)}</b>.</p>` +
+      `<p>No association between <b>${esc(raw)}</b> and <b>${esc(crumb.textContent)}</b> is recorded in the current RCDome dataset.</p>` +
       `<p><a href="#" onclick="event.preventDefault(); document.getElementById('pmidModal').style.display='none'; showGene('${esc(key)}');">Open ${esc(raw)} gene page</a></p>`;
   } else {
-    title.textContent = "Gene not found";
-    body.innerHTML = `<p>Sorry, <b>${esc(raw)}</b> is not in the RCDome database (9,265 HGNC-validated genes).</p>`;
+    title.textContent = "Gene not in compendium";
+    body.innerHTML = `<p>Gene <b>${esc(raw)}</b> is not in the RCDome compendium.</p>`;
   }
   document.getElementById("pmidModal").style.display = "flex";
+});
+document.getElementById("entityReset").addEventListener("click", () => {
+  dirSrc = "evidence";
+  document.querySelectorAll('input[name="dirSrc"]').forEach(r => { r.checked = (r.value === "evidence"); });
+  updateHeaders();
+  const e = DATA.entities[crumb.textContent];
+  document.getElementById("entitySearch").value = "";
+  document.getElementById("fPmid").value = "";
+  if (e) {
+    document.getElementById("fDirection").innerHTML = '<option value="">All directions</option>' + uniq(e.genes.map(g => DIR(g))).map(d => `<option>${d}</option>`).join("");
+    document.getElementById("fRole").innerHTML = '<option value="">All roles</option>' + uniq(e.genes.map(g => ROLE(g))).map(r => `<option>${r}</option>`).join("");
+    document.getElementById("fMech").innerHTML = '<option value="">All mechanistic classes</option>' + uniq(e.genes.map(g => g.mech)).map(m => `<option>${m}</option>`).join("");
+    const dbs = [...new Set(e.genes.map(g => String(g.n_db)))].sort((a, b) => Number(a) - Number(b));
+    document.getElementById("fDb").innerHTML = '<option value="">All evidence DBs</option>' + dbs.map(d => `<option>${d}</option>`).join("");
+  }
+  applyFilters();
 });
 document.getElementById("fDirection").addEventListener("change", applyFilters);
 document.getElementById("fRole").addEventListener("change", applyFilters);
@@ -534,6 +552,7 @@ function showEntity(name) {
   curGenes = e.genes;
   curFiltered = e.genes;
   curPage = 0;
+  document.getElementById("entityGeneList").innerHTML = e.genes.map(g => `<option value="${esc(g.symbol)}">`).join("");
   document.getElementById("entitySearch").value = "";
   document.getElementById("fDirection").innerHTML = '<option value="">All directions</option>' + uniq(e.genes.map(g => DIR(g))).map(d => `<option>${d}</option>`).join("");
   document.getElementById("fRole").innerHTML = '<option value="">All roles</option>' + uniq(e.genes.map(g => ROLE(g))).map(r => `<option>${r}</option>`).join("");
