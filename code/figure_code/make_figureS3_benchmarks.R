@@ -61,8 +61,8 @@ draw_panel(arms_c, acc_c, fp_c,
            palegreen, lightsalmon, "Combined accuracy", "False positives", "Metric", "(B)")
 draw_panel(metrics_b, before_b, after_b,
            "Elicit post-export governance benchmark (784 records, 3 forms)",
-           "192 EXECUTOR downgrades (to REGULATOR or UNCERTAIN); all five governance gates passed (Table S11)",
-           lightsalmon, palegreen, "Before governance", "After governance", "Elicit", "(C)")
+           "Non-paired descriptive comparison: Cuproptosis pre-fix baseline (n=1,143) vs three-form governed benchmark (n=784); 192 EXECUTOR downgrades; all five governance gates passed (Table S11)",
+           lightsalmon, palegreen, "Pre-governance baseline (Cuproptosis pre-fix; n=1,143)", "Governed benchmark (3 forms; n=784)", "Elicit", "(C)")
 dev.off()
 
 # ---- 600-DPI TIFF ----
@@ -78,8 +78,8 @@ draw_panel(arms_c, acc_c, fp_c,
            palegreen, lightsalmon, "Combined accuracy", "False positives", "Metric", "(B)")
 draw_panel(metrics_b, before_b, after_b,
            "Elicit post-export governance benchmark (784 records, 3 forms)",
-           "192 EXECUTOR downgrades (to REGULATOR or UNCERTAIN); all five governance gates passed (Table S11)",
-           lightsalmon, palegreen, "Before governance", "After governance", "Elicit", "(C)")
+           "Non-paired descriptive comparison: Cuproptosis pre-fix baseline (n=1,143) vs three-form governed benchmark (n=784); 192 EXECUTOR downgrades; all five governance gates passed (Table S11)",
+           lightsalmon, palegreen, "Pre-governance baseline (Cuproptosis pre-fix; n=1,143)", "Governed benchmark (3 forms; n=784)", "Elicit", "(C)")
 dev.off()
 
 img <- image_read("benchmark_tmp.png", density = "600x600")
