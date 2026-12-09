@@ -453,7 +453,7 @@ dd237b45ada484c6fe3ef22168f55a597f9483cf0d41f52aaad907d073a0a715       59240  ap
 15eddc760f15f2c89a73688de4fb2c31dd788da9e2a33eeb3769151207936de3        5636  app/modules/mod_tour.R
 cc8bbe63b68df16501ef52965828dc17d1c6aba6b0971255dcda8e2f16772247         338  app/run.R
 1492e4f12f1a9a6914648a21cdcd6a078fbf67cdb27cc809a931e301dfec62a8       49934  app/server.R
-261c1f839bbee0db9fba3ad54a0b021779cfbfe664d15a9c1f6fc67bc0d59532       48012  app/ui.R
+58c101189a00f359c8cca4dbb99ff14ec60e9e1722ef5acf3501dc743a421e60       51620  app/ui.R
 02bb4ade710f3e607329e37a21f098bc3ac70eb6e33daf8a65e79f4db785e7b2       26375  app/www/OrbitControls.js
 496a1e051cee6976c5094a63b9bb989b992145f10055e649aaa61dc63463b6f2     3898292  app/www/SigPolytope.html
 060bbd85ef28ab8591bafb04309498ab185ca29bf62663c83b9d4928a6349cd6       14866  app/www/cite/qr_code.png
@@ -563,7 +563,7 @@ bb823a4b5fe0f988987fbc8ce7103ece8641956b456a8add25d420285d0cc3a5        2232  co
 064cb9f69077e8582d38dc6e58d7bf0248e3a8f467e7b1f2f69a6e9a178dae6b        1624  code/figure_code/README.md
 8e15db71c398119cba6d3c61ac6c603a6b488e3e5bbe5ffb2bdaeaa13a09921d        5211  code/figure_code/make_figure1_flowchart_revised.R
 977a443347805c10d2e4f0cf5db30729487af23df7074d2127317ea5bcf8c526        5203  code/figure_code/make_figure2_benchmarks.R
-6620d51066ed377a0ee9f88f80e60d2e40a0bace7df617a70b27d7f660e626f7        8391  code/figure_code/make_figure4_regenerate.py
+d5cb39a5f5e878520449d4529f5a7f5c5f96d17ff9d7396b6e8ac45540f9c120        8477  code/figure_code/make_figure4_regenerate.py
 290ec97c01da951f68a3702ba2d8ff0a0b5cbcb2fbfdbc54d94e565596672782        4691  code/figure_code/make_figureS2_regenerate.py
 26bbb7660c2532443bb7156186e0be60a0171d0a6d98f9088506fd16204656ae       13398  code/validation/channel_c_evidence_tier.py
 90c01cfcb33908da6a1bf2ac09d588ae5a1539defe5c145dd585cf28d82726da        9429  code/validation/channel_c_recovery_europe_pmc.py
@@ -596,9 +596,9 @@ ec8db36a8b9ea4ef8dd9032971864b5dfc7a9e2347dd614d8519cda340eb1687     1087176  do
 d2b0ee5c1c19fafffac53d303bdbc90446638731e361f0faf9d695c3921528bd       29974  docs/figures/Figure_3_A4.pdf
 724b88f838368985ba4641e1f07099424f07d69b0a0805325cd14a425e311131      650909  docs/figures/Figure_3_A4.png
 ef2d8715376634459687ccaaef0fd9b47c295b79680921f985c45b0c9aa7cd38     2269944  docs/figures/Figure_3_A4.tiff
-76a2342c0c2b36f67ffd977dab5d5928c8e5fc087167d76db55b5c7f5142d4fc      378007  docs/figures/Figure_4_A4.pdf
-575a01f45e33e2d47881518100b16f702bd96dac85d5b7457da06e9c6db822b8     1495433  docs/figures/Figure_4_A4.png
-33b840c0da36e1e78cc13361a0d6f4eba76cf4a83b0c598caefce84a12a11e7e     3654406  docs/figures/Figure_4_A4.tiff
+46ac08feca8101465667d195cb43c73f4a0118519b3873dddd3e0fac463bea8e      378450  docs/figures/Figure_4_A4.pdf
+1a1a990ed01abe5ed76e06b76d70112077b50dec8eb91bef7ee7f5393412df9c     1509347  docs/figures/Figure_4_A4.png
+f47ac8ba6d8c513b551f208604c5cf64e9bc12d65b0a97bb610863da4221dc34     3637300  docs/figures/Figure_4_A4.tiff
 86cd8b02506e391eb875ab96793e73b9b6b6ea4c2452d1aae41e5bd2a5d4dbc5        1485  docs/figures/Figure_4_entity_coverage_data.csv
 4f70ba1fc9550919ba43ae9b333d41fc11d0a0fbd285d83868cf6ab669f60768        6775  docs/figures/Figure_5_A4.pdf
 666726209a7bba7d09278bc1b441d866d50b73de62e0fcfaa3371ffda8ab4504      347042  docs/figures/Figure_5_A4.png

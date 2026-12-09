@@ -10,7 +10,7 @@ NAVY='#0b1020'; GOLD='#FFD700'; ORANGE='#FF9800'; BLUE='#00B0FF'; GREEN='#00E676
 
 # ── Read the truth matrix (unique pairs) so Figure 3 always matches the frozen data ──
 import csv as _csv
-_UNIQ = set(); _ROLE = {'MARKER':0,'EXECUTOR':0,'REGULATOR':0,'UNCERTAIN':0}; _DIR = {'PROMOTES':0,'PROTECTS':0,'UNCLEAR':0}
+_UNIQ = set(); _ROLE = {'MARKER':0,'EXECUTOR':0,'REGULATOR':0,'UNCERTAIN':0,'UNCLASSIFIED':0}; _DIR = {'PROMOTES':0,'PROTECTS':0,'UNCLEAR':0}
 _ENTS = {}  # entity -> ontological level (for the dome rim)
 _MAT = 'D:/Pré-artigo 5-optosis model/Cellular_Spatial_RCD_manuscript/RCDome_manuscript/RCDome_distribution/data/unified_gene_rcd_matrix_V028.csv'
 with open(_MAT, encoding='utf-8-sig', newline='') as _f:
@@ -22,8 +22,9 @@ with open(_MAT, encoding='utf-8-sig', newline='') as _f:
         _r_role = _r.get('final_role_v22','')
         _r_dir = _r.get('final_direction_v22','')
         if _r_role in _ROLE: _ROLE[_r_role] += 1
-        if _r_role in ('EXECUTOR','REGULATOR','MARKER') and _r_dir in _DIR: _DIR[_r_dir] += 1
-_ROLE_VALS = [_ROLE['MARKER'], _ROLE['EXECUTOR'], _ROLE['REGULATOR'], _ROLE['UNCERTAIN']]
+        else: _ROLE['UNCLASSIFIED'] += 1
+        if _r_dir in _DIR: _DIR[_r_dir] += 1
+_ROLE_VALS = [_ROLE['UNCLASSIFIED'], _ROLE['MARKER'], _ROLE['EXECUTOR'], _ROLE['REGULATOR'], _ROLE['UNCERTAIN']]
 _DIR_VALS = [_DIR['PROTECTS'], _DIR['PROMOTES']]
 _LVL = {'L1':'#FCBB18','L2':'#5DADE2','L3':'#58D68D','L4':'#AF7AC5','L5':'#F1948A'}
 _LVL_NAMES = {'L1':'L1 modalities','L2':'L2 subtypes','L3':'L3 triggers','L4':'L4 Functional/contextual','L5':'L5 Generic/umbrella/taxon'}
@@ -33,8 +34,8 @@ fig.patch.set_facecolor('white')
 
 # (a) Role distribution
 ax = axes[0,0]
-roles=['Marker','Executor','Regulator','Uncertain']; vals=_ROLE_VALS
-bars = ax.barh(roles, vals, color=['#e7e5e4', ORANGE, BLUE, GREY])
+roles=['Unclassified','Marker','Executor','Regulator','Uncertain']; vals=_ROLE_VALS
+bars = ax.barh(roles, vals, color=['#e7e5e4', GOLD, ORANGE, BLUE, GREY])
 for b,v in zip(bars, vals):
     ax.text(b.get_width()+250, b.get_y()+b.get_height()/2, f'{v:,}', va='center', fontsize=11, color=NAVY, fontweight='bold')
 ax.set_xlim(0,18000); ax.set_title('Role distribution (21,568 pairs)', fontsize=13, fontweight='bold', color=NAVY)
@@ -56,7 +57,7 @@ dirs=['Protects','Promotes']; dvals=_DIR_VALS
 bars = ax.barh(dirs, dvals, color=[TEAL, ORANGE])
 for b,v in zip(bars,dvals):
     ax.text(b.get_width()+110, b.get_y()+b.get_height()/2, f'{v:,}', va='center', fontsize=11, color=NAVY, fontweight='bold')
-ax.set_xlim(0,6800); ax.set_title('Direction across all role-resolved associations', fontsize=13, fontweight='bold', color=NAVY)
+ax.set_xlim(0,6800); ax.set_title('Direction among the 3,381 displayed pairs', fontsize=13, fontweight='bold', color=NAVY)
 ax.spines[['top','right']].set_visible(False); ax.tick_params(colors=NAVY, labelsize=11)
 
 # (d) The RCDome — role clouds inside a dome, 53 entities at the rim
@@ -112,8 +113,8 @@ plt.tight_layout()
 
 # Panel labels in FIGURE coordinates so (A)/(C) and (B)/(D) align vertically
 _posA = axes[0,0].get_position(); _posB = axes[0,1].get_position(); _posC = axes[1,0].get_position()
-_labels = [('A', _posA.x0, _posA.y1), ('B', _posB.x0 - 0.02, _posB.y1),
-           ('C', _posC.x0, _posC.y1), ('D', _posB.x0 - 0.02, _posC.y1)]
+_labels = [('A', _posA.x0 - 0.02, _posA.y1), ('B', _posB.x0 - 0.02, _posB.y1),
+           ('C', _posC.x0 - 0.02, _posC.y1), ('D', _posB.x0 - 0.02, _posC.y1)]
 for _l, _x, _y in _labels:
     fig.text(_x - 0.015, _y + 0.008, f'({_l})', fontsize=15, fontweight='bold',
              color=NAVY, va='bottom', ha='left', transform=fig.transFigure)
@@ -121,7 +122,7 @@ for _l, _x, _y in _labels:
 fig.text(_posB.x0 + _posB.width/2, _posC.y1 + 0.008,
          'RCDome: the core is small, the space is vast',
          fontsize=13, fontweight='bold', color=NAVY, ha='center', va='bottom', transform=fig.transFigure)
-out = 'D:/Pré-artigo 5-optosis model/Cellular_Spatial_RCD_manuscript/RCDome_manuscript/Submission FAI/Round R1 reviews/Figures_A4/Figure_4'
+out = 'D:/Pré-artigo 5-optosis model/Cellular_Spatial_RCD_manuscript/RCDome_manuscript/Submission FAI/Round R1 reviews/R1 submission folder/Figures_A4/Figure_4_A4'
 plt.savefig(out + '.pdf', facecolor='white')
 plt.savefig(out + '.png', dpi=600, facecolor='white')
 plt.savefig(out + '.tiff', dpi=600, facecolor='white', pil_kwargs={'compression': 'tiff_lzw'})
