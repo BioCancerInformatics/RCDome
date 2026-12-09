@@ -1,0 +1,14 @@
+﻿LLM step,Model identifier,Access date,Temperature,Decoding settings,Sample count,Prompt location,Re-run variability
+Phase 2A/D two-call validation,deepseek-chat,2026-08-02,0,two calls per pair,"21,568 pairs x 2",repository,deterministic (temperature 0)
+Phase 2B full-text RAG,deepseek-chat,2026-08-18,0,combined-pass RAG,"21,283 pairs",repository,deterministic (temperature 0)
+Phase 2C full-text recovery,deepseek-chat,2026-08-22,0,recovery pass,full matrix,repository,deterministic (temperature 0)
+Phase 2D NCBI + DeepSeek,deepseek-chat,2026-08-02,0,novel-pair validation,"1,341 pairs",repository,deterministic (temperature 0)
+Phase 2E Europe PMC + DeepSeek,deepseek-chat,2026-08-03 to 2026-08-14,0,full-text recovery,"1,724 pairs",repository,deterministic (temperature 0)
+Phase 2F chain-of-thought,deepseek-v4-pro,2026-08-30,not applicable (thinking mode),"thinking enabled, reasoning_effort max, max_tokens 32000","21,568 pairs x 3",repository,deterministic (reasoning mode)
+Phase 2G Consensus,"Consensus academic search API, Deep tier",2026-10-02,not applicable (API),neutral query,"21,568 pairs",repository,not re-run
+Phase 3 Elicit,Elicit Pro Academic,2026-08-10 to 2026-08-13,not applicable (API),systematic review,"784-record benchmark; 3,803 genuine",repository,not re-run
+Governance literature extraction,deepseek-chat,2026-08-21,0,deep RAG,"1,500 papers",repository,deterministic (temperature 0)
+Board benchmark,deepseek-chat,2026-09-09,0.7,seed 42,26 golden + 53 census,Supplementary Prompt S1,"1 of 79 reports changed on re-run (MLKL-Necroptosis governance, passed 30/30 on regeneration)"
+Q&A benchmark,deepseek-chat,2026-09-09,0.3,1500-token reply cap,200 pairs x 7 layers,repository,not re-run
+Figure generation,gpt-5.6-sol,manuscript,not recorded (manual interface),figure-generation framework,53 entities,Supplementary Prompt S3,iterative audit loop
+Figure audit,claude-sonnet-5.5; gemini-3.6-reasoning,manuscript,not recorded (manual interface),audit framework,53 entities,Supplementary Prompt S4,iterative audit loop
