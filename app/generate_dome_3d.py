@@ -241,6 +241,7 @@ function rebuildMain(indices, size) {
 
 let fullMode = false;
 function toggleFull() {
+  resetFocus();
   fullMode = !fullMode;
   rebuildMain(fullMode ? allIndices : DATA.sampled.slice(), fullMode ? 0.10 : 0.26);
   document.getElementById('full_btn').textContent = fullMode ? 'Sampled view' : 'Full constellation';
@@ -276,6 +277,7 @@ let focusPoints = null;
 let focusedEntity = null;
 
 function highlightLevel(lvl) {
+  resetFocus();
   if (activeLevel === lvl) { resetLevel(); return; }
   resetLevel();
   activeLevel = lvl;
