@@ -494,7 +494,7 @@ ui <- tagList(
       table.dataTable thead th.sorting_asc,
       table.dataTable thead th.sorting_desc {
         background-image: none !important;
-        padding-right: 28px !important;
+        padding-right: 24px !important;
         position: relative;
         white-space: normal;
       }
@@ -505,13 +505,13 @@ ui <- tagList(
         content: '';
         position: absolute;
         right: 8px;
-        border-left: 7px solid transparent;
-        border-right: 7px solid transparent;
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
       }
-      table.dataTable thead th.sorting::before { top: calc(50% - 10px); border-bottom: 8px solid #1c1917; }
-      table.dataTable thead th.sorting::after  { top: calc(50% + 2px); border-top: 8px solid #1c1917; }
-      table.dataTable thead th.sorting_asc::before { top: calc(50% - 9px); border-bottom: 12px solid #1c1917; }
-      table.dataTable thead th.sorting_desc::after { top: calc(50% - 3px); border-top: 12px solid #1c1917; }
+      table.dataTable thead th.sorting::before { top: calc(50% - 8px); border-bottom: 5px solid #1c1917; }
+      table.dataTable thead th.sorting::after  { top: calc(50% + 3px); border-top: 5px solid #1c1917; }
+      table.dataTable thead th.sorting_asc::before { top: calc(50% - 5px); border-bottom: 7px solid #1c1917; }
+      table.dataTable thead th.sorting_desc::after { top: calc(50% - 2px); border-top: 7px solid #1c1917; }
       table.dataTable thead th.sorting_asc::after { content: none; }
       table.dataTable thead th.sorting_desc::before { content: none; }
       .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
