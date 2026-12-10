@@ -51,9 +51,29 @@ for g in gene_symbols:
     genes.append({'symbol': g, 'n': len(counts), 'top': top})
 
 gene_index = {g: i for i, g in enumerate(gene_symbols)}
-# top-400 sample (default view), by coverage
-sampled = sorted(range(len(genes)), key=lambda i: (-genes[i]['n'], genes[i]['symbol']))[:400]
-sampled = sorted(sampled)
+
+def _gkey(sym):
+    gi = gene_index[sym]
+    return (-genes[gi]['n'], genes[gi]['symbol'])
+
+# Coverage-aware sample (400 dots): every entity gets >= 1, preferably >= 2 genes;
+# shared genes count once, and their entity connections are preserved.
+_sampled = set()
+_entity_names = [e['name'] for e in entity_list]
+for e in _entity_names:
+    if _sampled & entity_genes[e]:
+        continue
+    _sampled.add(min(entity_genes[e], key=_gkey))
+for e in _entity_names:
+    while len(_sampled & entity_genes[e]) < 2:
+        cand = entity_genes[e] - _sampled
+        if not cand:
+            break
+        _sampled.add(min(cand, key=_gkey))
+if len(_sampled) < 400:
+    rest = sorted(set(gene_symbols) - _sampled, key=_gkey)
+    _sampled.update(rest[:400 - len(_sampled)])
+sampled = sorted(gene_index[s] for s in _sampled)
 
 entity_gene_indices = {e: [gene_index[g] for g in gs] for e, gs in entity_genes.items()}
 level_genes = {lvl: set() for lvl in order}

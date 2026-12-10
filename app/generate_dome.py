@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Generate the RCDome dome (standalone) + integrated landing page with REAL V026 data.
+"""Generate the RCDome dome (standalone) + integrated landing page with REAL V028 data.
 Outputs:
   - Shiny app/dome_prototype.html   (standalone full-screen dome)
   - Shiny app/landing_page.html     (integrated: header + hero dome + legend + 7 modules + footer)
 """
-import pandas as pd, json
+import pandas as pd, json, os
 from collections import Counter
 
-BASE = r"D:/Pré-artigo 5-optosis model/Cellular_Spatial_RCD_manuscript/RCDome_manuscript"
-v23 = pd.read_csv(BASE + "/output databases/Phase 2C output/unified_gene_rcd_matrix_V026.csv",
+BASE = os.path.dirname(os.path.abspath(__file__))
+v23 = pd.read_csv(os.path.join(BASE, "data", "unified_gene_rcd_matrix_V028.csv"),
                   dtype=str, keep_default_na=False)
 
 def short(l):
     return {'L1 Modalities':'L1','L2 Subtypes':'L2','L3 Triggers':'L3',
-            'L4 Functional/conceptual':'L4','L5 Generic/composite':'L5'}.get(l,'L5')
+            'L4 Functional/contextual':'L4','L5 Generic/umbrella/taxon':'L5'}.get(l,'L5')
 
 LEVEL_COLORS = {'L1':'#FFD700','L2':'#00B0FF','L3':'#00E676','L4':'#E040FB','L5':'#FF6D00'}
 
@@ -27,7 +27,33 @@ for form, grp in v23.groupby('rcd_form_canonical'):
 entities.sort(key=lambda e: (-e['n'], e['name']))
 
 gene_ents = v23.groupby('gene_symbol')['rcd_form_canonical'].nunique()
-top_genes = gene_ents.nlargest(400).index.tolist()
+entity_genes = {e: set(g) for e, g in v23.groupby('rcd_form_canonical')['gene_symbol']}
+
+def gene_key(g):
+    return (-gene_ents.get(g, 0), g)
+
+# Coverage-aware sample (400 dots): every entity gets >= 1, preferably >= 2 genes;
+# shared genes are counted once, and their forms preserve connections to every entity.
+sampled = set()
+entity_names = [e['name'] for e in entities]
+
+for e in entity_names:
+    if sampled & entity_genes[e]:
+        continue
+    sampled.add(min(entity_genes[e], key=gene_key))
+
+for e in entity_names:
+    while len(sampled & entity_genes[e]) < 2:
+        candidates = entity_genes[e] - sampled
+        if not candidates:
+            break
+        sampled.add(min(candidates, key=gene_key))
+
+if len(sampled) < 400:
+    rest = sorted(set(gene_ents.index) - sampled, key=gene_key)
+    sampled.update(rest[:400 - len(sampled)])
+
+top_genes = sorted(sampled, key=gene_key)
 genes = []
 for g in top_genes:
     forms = sorted(v23[v23.gene_symbol==g]['rcd_form_canonical'].unique())
@@ -43,7 +69,7 @@ JS = """<script>
 const DATA = __DATA__;
 const LEVEL_COUNTS = __COUNTS__;
 const LEVEL_COLORS = {L1:"#FFD700", L2:"#00B0FF", L3:"#00E676", L4:"#E040FB", L5:"#FF6D00"};
-const LEVEL_NAMES = {L1:"L1 modalities", L2:"L2 subtypes", L3:"L3 triggers", L4:"L4 Functional/contextual", L5:"L5 Generic/umbrella/legacy/taxon/emerging"};
+const LEVEL_NAMES = {L1:"L1 modalities", L2:"L2 subtypes", L3:"L3 triggers", L4:"L4 Functional/contextual", L5:"L5 Generic/umbrella/taxon"};
 
 // legend
 document.getElementById("legend").innerHTML = Object.entries(LEVEL_NAMES).map(([k,v]) =>
@@ -312,6 +338,6 @@ def render(template):
                     .replace("__DATA__", json.dumps(DATA, ensure_ascii=False))
                     .replace("__COUNTS__", json.dumps(counts)))
 
-open(BASE + "/Shiny app/dome_prototype.html", "w", encoding="utf-8").write(render(standalone))
-open(BASE + "/Shiny app/landing_page.html", "w", encoding="utf-8").write(render(landing))
+open(os.path.join(BASE, "www", "dome_prototype.html"), "w", encoding="utf-8").write(render(standalone))
+open(os.path.join(BASE, "www", "landing_page.html"), "w", encoding="utf-8").write(render(landing))
 print("generated dome_prototype.html + landing_page.html with", len(entities), "entities and", len(genes), "genes")
