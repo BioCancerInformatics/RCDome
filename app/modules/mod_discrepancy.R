@@ -2,7 +2,7 @@
 # Maps the 7,905 classifier-disagreement hotspots (GPT-arbitrated),
 # faceted by axis (role / direction / mechanistic), with concordance dots,
 # the GPT arbitration verdict, the two curator votes, and the evidence-first
-# resolution (DELTA_ADJUDICATED 950 rows + PENDING_DELTA 3).
+# resolution from the twenty-two-rule adjudication.
 
 mod_discrepancy_ui <- function(id) {
   ns <- NS(id)
@@ -47,9 +47,7 @@ mod_discrepancy_ui <- function(id) {
                        options = list(placeholder = "All")),
         selectizeInput(ns("f_dir"), "Direction", choices = NULL, multiple = TRUE, width = "160px",
                        options = list(placeholder = "All")),
-        selectizeInput(ns("f_status"), "Adjudication",
-                       choices = c("Disagreement" = "UNIFORM_PIPELINE", "Delta adjudicated" = "DELTA_ADJUDICATED"),
-                       multiple = TRUE, width = "200px", options = list(placeholder = "All statuses"))
+
       ),
       uiOutput(ns("legend")),
       DTOutput(ns("table"))
@@ -186,7 +184,6 @@ mod_discrepancy_server <- function(id, evidence_trail_rv) {
       if (!is.null(input$f_rcd) && length(input$f_rcd) > 0) idx <- idx[df$rcd_form_canonical[idx] %in% input$f_rcd]
       if (!is.null(input$f_cancer) && length(input$f_cancer) > 0) idx <- idx[df$cancer_gene_type[idx] %in% input$f_cancer]
       if (!is.null(input$f_tier) && length(input$f_tier) > 0) idx <- idx[df$confidence_tier[idx] %in% input$f_tier]
-      if (!is.null(input$f_status) && length(input$f_status) > 0) idx <- idx[df$decision_status[idx] %in% input$f_status]
       if (!is.null(input$f_db) && length(input$f_db) > 0) {
         keep <- vapply(idx, function(i) {
           s <- df$source_databases[i]
@@ -195,11 +192,24 @@ mod_discrepancy_server <- function(id, evidence_trail_rv) {
         }, logical(1))
         idx <- idx[keep]
       }
-      # Axis-level (source-aware) filters.
+      # Axis-level (source-aware) filters, applied at the PAIR level.
+      # A pair passes an axis filter only if it has a row for that axis whose
+      # source value matches the selection; pairs without that axis are excluded
+      # (the radar stays conflict-only). Combining axes therefore ANDs across
+      # the pair's mechanistic, role, and direction rows.
       sv <- src_val(df, input$vote_source)
-      if (!is.null(input$f_mech) && length(input$f_mech) > 0) idx <- idx[df$label[idx] == "mechanistic" & sv[idx] %in% input$f_mech]
-      if (!is.null(input$f_role) && length(input$f_role) > 0) idx <- idx[df$label[idx] == "role" & sv[idx] %in% input$f_role]
-      if (!is.null(input$f_dir) && length(input$f_dir) > 0) idx <- idx[df$label[idx] == "direction" & sv[idx] %in% input$f_dir]
+      key <- paste(df$gene_symbol, df$rcd_form_canonical, sep = "\u001f")
+      keep <- unique(key[idx])
+      if (!is.null(input$f_mech) && length(input$f_mech) > 0) {
+        keep <- intersect(keep, unique(key[df$label == "mechanistic" & sv %in% input$f_mech]))
+      }
+      if (!is.null(input$f_role) && length(input$f_role) > 0) {
+        keep <- intersect(keep, unique(key[df$label == "role" & sv %in% input$f_role]))
+      }
+      if (!is.null(input$f_dir) && length(input$f_dir) > 0) {
+        keep <- intersect(keep, unique(key[df$label == "direction" & sv %in% input$f_dir]))
+      }
+      idx <- idx[key[idx] %in% keep]
       idx
     })
 
@@ -223,7 +233,7 @@ mod_discrepancy_server <- function(id, evidence_trail_rv) {
     observeEvent(input$reset_filters, {
       updateRadioButtons(session, "facet", selected = "All")
       updateRadioButtons(session, "vote_source", selected = "evidence")
-      for (id in c("f_gene", "f_biotype", "f_rcd", "f_cancer", "f_tier", "f_status", "f_db", "f_mech", "f_role", "f_dir")) {
+      for (id in c("f_gene", "f_biotype", "f_rcd", "f_cancer", "f_tier", "f_db", "f_mech", "f_role", "f_dir")) {
         updateSelectizeInput(session, id, selected = character(0))
       }
     })
