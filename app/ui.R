@@ -489,31 +489,23 @@ ui <- tagList(
       table.dataTable thead th { font-size: 12.5px !important; text-transform: uppercase; letter-spacing: 0.05em; color: #57534e !important; }
       table.dataTable tbody td { font-size: 13.6px !important; }
       table.dataTable th, table.dataTable td { padding: 8px 10px !important; border-bottom: 1px solid #f0efed !important; }
-      /* Sort controls: reserve a dedicated area and draw larger, high-contrast triangles */
+      /* Sort controls: keep the original diamond shape (up + down triangles), recolored black */
       table.dataTable thead th.sorting,
       table.dataTable thead th.sorting_asc,
       table.dataTable thead th.sorting_desc {
-        background-image: none !important;
-        padding-right: 24px !important;
-        position: relative;
-        white-space: normal;
+        background-repeat: no-repeat;
+        background-position: right 8px center;
+        padding-right: 28px !important;
       }
-      table.dataTable thead th.sorting::before,
-      table.dataTable thead th.sorting::after,
-      table.dataTable thead th.sorting_asc::before,
-      table.dataTable thead th.sorting_desc::after {
-        content: '';
-        position: absolute;
-        right: 8px;
-        border-left: 4px solid transparent;
-        border-right: 4px solid transparent;
+      table.dataTable thead th.sorting {
+        background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%203L12%207L4%207Z%22%20fill%3D%22%231c1917%22%2F%3E%3Cpath%20d%3D%22M8%2013L12%209L4%209Z%22%20fill%3D%22%231c1917%22%2F%3E%3C%2Fsvg%3E') !important;
       }
-      table.dataTable thead th.sorting::before { top: calc(50% - 8px); border-bottom: 5px solid #1c1917; }
-      table.dataTable thead th.sorting::after  { top: calc(50% + 3px); border-top: 5px solid #1c1917; }
-      table.dataTable thead th.sorting_asc::before { top: calc(50% - 5px); border-bottom: 7px solid #1c1917; }
-      table.dataTable thead th.sorting_desc::after { top: calc(50% - 2px); border-top: 7px solid #1c1917; }
-      table.dataTable thead th.sorting_asc::after { content: none; }
-      table.dataTable thead th.sorting_desc::before { content: none; }
+      table.dataTable thead th.sorting_asc {
+        background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%204L12%2010L4%2010Z%22%20fill%3D%22%231c1917%22%2F%3E%3C%2Fsvg%3E') !important;
+      }
+      table.dataTable thead th.sorting_desc {
+        background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M8%2012L12%206L4%206Z%22%20fill%3D%22%231c1917%22%2F%3E%3C%2Fsvg%3E') !important;
+      }
       .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
       .about-content {
         width: 100%;
