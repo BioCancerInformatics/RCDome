@@ -372,7 +372,13 @@ ui <- tagList(
             span("December 05, 2026", style = "color:#78716c; font-size:12.5px; margin-left:10px;"),
             span("Current", style = "display:inline-block; background:#dcfce7; color:#166534; font-weight:600; font-size:11px; border-radius:6px; padding:2px 8px; margin-left:8px;")
           ),
-          div("FAI Round 1 revision — twenty-two-rule evidence-first framework (139 executors, 3,352 regulators, 76 markers). New Zenodo DOI pending.", style = "margin-top:5px; font-size:13.5px; color:#44403c;")
+          div(HTML(paste0(
+            "FAI Round 1 revision — twenty-two-rule evidence-first framework (139 executors, 3,352 regulators, 76 markers). Zenodo DOI ",
+            '<a href="https://doi.org/10.5281/zenodo.25048951" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.25048951</a>',
+            " · Concept DOI ",
+            '<a href="https://doi.org/10.5281/zenodo.24090832" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.24090832</a>',
+            "."
+          )), style = "margin-top:5px; font-size:13.5px; color:#44403c;")
         ),
         # v1.1
         div(style = "position:relative; margin-bottom:22px;",
