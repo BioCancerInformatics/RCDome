@@ -71,6 +71,8 @@ def convert(md_path, docx_path):
         if body_lines:
             text = " ".join(body_lines)
             p = doc.add_paragraph()
+            # title-page metadata is tight (0); body paragraphs get 6 pt
+            p.paragraph_format.space_after = Pt(0) if not seen_first_heading else Pt(6)
             add_body(p, text, red=in_manuscript_amendments)
             body_lines.clear()
 
@@ -101,6 +103,7 @@ def convert(md_path, docx_path):
                 seen_first_heading = True
                 in_manuscript_amendments = (s[3:] == 'Manuscript amendments')
                 p = doc.add_paragraph()
+                p.paragraph_format.space_after = Pt(8)
                 run = p.add_run(s[3:])
                 set_run(run, bold=True)
                 continue
