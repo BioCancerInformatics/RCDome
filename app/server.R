@@ -805,11 +805,13 @@ server <- function(input, output, session) {
     )
     if (is.null(ds) || nrow(ds) == 0) return(tags$p("No data sources found."))
 
+    ds <- ds[order(tolower(trimws(ds$full_name)), tolower(trimws(ds$abbreviation))), ]
+
     items <- lapply(seq_len(nrow(ds)), function(i) {
       abbr <- ds$abbreviation[i]
       name <- ds$full_name[i]
       link <- ds$link[i]
-      label <- tags$span(tags$strong(abbr), " — ", name)
+      label <- tags$span(tags$strong(abbr), ": ", name)
       if (!is.na(link) && nzchar(trimws(link))) {
         label <- tags$a(href = link, target = "_blank", rel = "noopener", label)
       }
