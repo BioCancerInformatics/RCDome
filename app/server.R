@@ -27,7 +27,7 @@ server <- function(input, output, session) {
   observeEvent(input$main_nav, {
     if (isTRUE(input$main_nav == "Home")) {
       if (home_tab_seen) {
-        shinyjs::runjs('document.getElementById("home_iframe").src = "landing_page.html?v=20261210";')
+        shinyjs::runjs('document.getElementById("home_iframe").src = "landing_page.html?v=20261210b";')
       } else {
         home_tab_seen <<- TRUE
       }

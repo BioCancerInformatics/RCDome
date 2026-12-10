@@ -78,7 +78,7 @@ ui <- tagList(
       style = "position:relative; width:100%; height:calc(100vh - 100px);",
       tags$iframe(
         id = "home_iframe",
-        src = "landing_page.html?v=20261210",
+        src = "landing_page.html?v=20261210b",
         style = "width:100%; height:100%; border:none; display:block;",
         scrolling = "auto"
       ),
@@ -182,7 +182,7 @@ ui <- tagList(
     title = HTML(paste0("3D ", rcdome_span())),
     tags$iframe(
       id = "dome3d_iframe",
-      src = "dome_3d.html?v=20261210",
+      src = "dome_3d.html?v=20261210b",
       style = "width:100%; height:calc(100vh - 100px); border:none; display:block;",
       scrolling = "no"
     )
