@@ -7,6 +7,7 @@ Documented formatting contract (matches the previous DOCX generation):
 - body text              -> Calibri 12, single-spaced, black
 - inline ``**...**``     -> bold runs within a body paragraph
 - ``---``                -> skipped (no paragraph)
+- consecutive body lines -> merged into ONE paragraph (soft line wrapping)
 - "Manuscript amendments" section bodies -> red (FF0000), the amended-text convention
 - footer                 -> centered page-number field
 
@@ -63,15 +64,27 @@ def convert(md_path, docx_path):
     style.paragraph_format.line_spacing = 1.0
 
     in_manuscript_amendments = False
+    body_lines = []
+
+    def flush_body():
+        if body_lines:
+            text = " ".join(body_lines)
+            p = doc.add_paragraph()
+            add_body(p, text, red=in_manuscript_amendments)
+            body_lines.clear()
+
     with open(md_path, encoding='utf-8') as f:
         for raw in f:
             line = raw.rstrip('\n')
             s = line.strip()
             if not s:
+                flush_body()
                 continue
             if s == '---':
+                flush_body()
                 continue
             if s.startswith('# '):
+                flush_body()
                 p = doc.add_paragraph()
                 run = p.add_run(s[2:])
                 run.font.name = 'Calibri'; run.font.size = Pt(14); run.bold = True
@@ -79,19 +92,22 @@ def convert(md_path, docx_path):
                 in_manuscript_amendments = False
                 continue
             if s.startswith('## '):
+                flush_body()
                 in_manuscript_amendments = (s[3:] == 'Manuscript amendments')
                 p = doc.add_paragraph()
                 run = p.add_run(s[3:])
                 set_run(run, bold=True)
                 continue
-            # full-line bold (title-page metadata) or body
             if s.startswith('**') and s.endswith('**') and len(s) >= 4 and s.count('**') == 2:
+                flush_body()
                 p = doc.add_paragraph()
                 run = p.add_run(s[2:-2])
                 set_run(run, bold=True)
-            else:
-                p = doc.add_paragraph()
-                add_body(p, line, red=in_manuscript_amendments)
+                continue
+            # body line: accumulate (hard-wrapped paragraphs are merged on flush)
+            body_lines.append(line)
+
+    flush_body()
 
     # footer page number
     footer = doc.sections[0].footer
