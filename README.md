@@ -2,8 +2,8 @@
 
 **A multi-database human gene atlas of regulated cell death**
 
-[![DOI v2.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25048951.svg)](https://doi.org/10.5281/zenodo.25048951)
-[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24090832.svg)](https://doi.org/10.5281/zenodo.24090832)
+[![DOI v2.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25048951.svg)](https://zenodo.org/records/25048951)
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24090833.svg)](https://zenodo.org/records/24090833)
 
 <p align="center">
   <img src="docs/hero_dome.png" width="1100">
@@ -163,7 +163,7 @@ This project follows **Medina's AI Governance Rules in Writing Scientific Manusc
 
 > Rodrigues de Souza E, dos Santos Lopes V, Almeida Cordeiro Nogueira H, Medina-Acosta E. *RCDome: A Multi-Database Human Gene Atlas of Regulated Cell Death.* Preprint at bioRxiv. 2026. doi: [10.64898/2026.10.29.761548](https://doi.org/10.64898/2026.10.29.761548). Available at: [https://www.biorxiv.org/content/10.64898/2026.10.29.761548v1](https://www.biorxiv.org/content/10.64898/2026.10.29.761548v1)
 
-**Software (repository):** RCDome source code. Zenodo DOI (v2.0): [10.5281/zenodo.25048951](https://doi.org/10.5281/zenodo.25048951) · Concept DOI (all versions): [10.5281/zenodo.24090832](https://doi.org/10.5281/zenodo.24090832).
+**Software (repository):** RCDome source code. Zenodo DOI (v2.0): [10.5281/zenodo.25048951](https://zenodo.org/records/25048951) · Concept DOI (all versions): [10.5281/zenodo.24090833](https://zenodo.org/records/24090833).
 
 <p align="center">
   <a href="https://www.biorxiv.org/content/10.64898/2026.10.29.761548v1" target="_blank" rel="noopener">

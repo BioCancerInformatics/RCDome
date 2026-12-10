@@ -338,7 +338,7 @@ ui <- tagList(
         tags$ul(style = "font-size:16px; line-height:1.8;",
           tags$li(tags$strong("RCDome website: "), tags$a(href = CITATION$website, target = "_blank", rel = "noopener", CITATION$website)),
           tags$li(tags$strong("GitHub repository: "), tags$a(href = CITATION$github, target = "_blank", rel = "noopener", CITATION$github)),
-          tags$li(tags$strong("Zenodo DOI: "), tags$a(href = paste0("https://doi.org/", CITATION$zenodo_doi), target = "_blank", rel = "noopener", CITATION$zenodo_doi)),
+          tags$li(tags$strong("Zenodo DOI: "), tags$a(href = paste0("https://zenodo.org/records/", sub("10.5281/zenodo.", "", CITATION$zenodo_doi, fixed = TRUE)), target = "_blank", rel = "noopener", CITATION$zenodo_doi)),
           tags$li(tags$strong("Dataset: "), CITATION$dataset)
         ),
         tags$p("The GitHub repository is a software resource, not a formally published or DOI-registered citation.",
@@ -374,9 +374,9 @@ ui <- tagList(
           ),
           div(HTML(paste0(
             "FAI Round 1 revision — twenty-two-rule evidence-first framework (139 executors, 3,352 regulators, 76 markers). Zenodo DOI ",
-            '<a href="https://doi.org/10.5281/zenodo.25048951" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.25048951</a>',
+            '<a href="https://zenodo.org/records/25048951" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.25048951</a>',
             " · Concept DOI ",
-            '<a href="https://doi.org/10.5281/zenodo.24090832" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.24090832</a>',
+            '<a href="https://zenodo.org/records/24090833" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.24090833</a>',
             "."
           )), style = "margin-top:5px; font-size:13.5px; color:#44403c;")
         ),
@@ -400,7 +400,7 @@ ui <- tagList(
             "Initial preprint. bioRxiv DOI ",
             '<a href="https://www.biorxiv.org/content/10.64898/2026.10.29.761548v1" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.64898/2026.10.29.761548</a>',
             " · Zenodo DOI ",
-            '<a href="https://doi.org/10.5281/zenodo.25048951" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.25048951</a>',
+            '<a href="https://zenodo.org/records/25048951" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.25048951</a>',
             "."
           )), style = "margin-top:5px; font-size:13.5px; color:#44403c;")
         )
