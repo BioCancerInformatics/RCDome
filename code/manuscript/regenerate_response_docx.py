@@ -65,6 +65,7 @@ def convert(md_path, docx_path):
 
     in_manuscript_amendments = False
     body_lines = []
+    seen_first_heading = False
 
     def flush_body():
         if body_lines:
@@ -82,6 +83,10 @@ def convert(md_path, docx_path):
                 continue
             if s == '---':
                 flush_body()
+                if not seen_first_heading:
+                    # title-block separator -> blank paragraph (matches the
+                    # spacing of the reference full-response DOCX)
+                    doc.add_paragraph()
                 continue
             if s.startswith('# '):
                 flush_body()
@@ -93,6 +98,7 @@ def convert(md_path, docx_path):
                 continue
             if s.startswith('## '):
                 flush_body()
+                seen_first_heading = True
                 in_manuscript_amendments = (s[3:] == 'Manuscript amendments')
                 p = doc.add_paragraph()
                 run = p.add_run(s[3:])
