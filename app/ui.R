@@ -489,6 +489,31 @@ ui <- tagList(
       table.dataTable thead th { font-size: 12.5px !important; text-transform: uppercase; letter-spacing: 0.05em; color: #57534e !important; }
       table.dataTable tbody td { font-size: 13.6px !important; }
       table.dataTable th, table.dataTable td { padding: 8px 10px !important; border-bottom: 1px solid #f0efed !important; }
+      /* Sort controls: reserve a dedicated area and draw larger, high-contrast triangles */
+      table.dataTable thead th.sorting,
+      table.dataTable thead th.sorting_asc,
+      table.dataTable thead th.sorting_desc {
+        background-image: none !important;
+        padding-right: 26px !important;
+        position: relative;
+        white-space: normal;
+      }
+      table.dataTable thead th.sorting::before,
+      table.dataTable thead th.sorting::after,
+      table.dataTable thead th.sorting_asc::before,
+      table.dataTable thead th.sorting_desc::after {
+        content: '';
+        position: absolute;
+        right: 8px;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+      }
+      table.dataTable thead th.sorting::before { top: calc(50% - 9px); border-bottom: 6px solid #a8a29e; }
+      table.dataTable thead th.sorting::after  { top: calc(50% + 3px); border-top: 6px solid #a8a29e; }
+      table.dataTable thead th.sorting_asc::before { top: calc(50% - 7px); border-bottom: 9px solid #FF9800; }
+      table.dataTable thead th.sorting_desc::after { top: calc(50% - 2px); border-top: 9px solid #FF9800; }
+      table.dataTable thead th.sorting_asc::after { content: none; }
+      table.dataTable thead th.sorting_desc::before { content: none; }
       .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
       .about-content {
         width: 100%;
