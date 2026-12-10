@@ -131,10 +131,10 @@ node.append("circle")
   .attr("fill", d=>d.color).attr("stroke","#fff").attr("stroke-width",1.5)
   .attr("filter","url(#glow)");
 
-// threads: connect each gene to its REAL entities (top 2)
+// threads: connect each gene to ALL its real entities (full wiring)
 const threads = [];
 starData.forEach((g, gi) => {
-  g.forms.slice(0, 2).forEach(f => {
+  g.forms.forEach(f => {
     const e = nodeData.find(n => n.name === f);
     if (e) threads.push({ gi, entity: f, level: e.level, x1:g.x, y1:g.y, x2:e.x, y2:e.y });
   });
