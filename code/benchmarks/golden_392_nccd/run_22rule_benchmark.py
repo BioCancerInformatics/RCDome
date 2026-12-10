@@ -12,7 +12,7 @@ with open(os.path.join(BASE, "RCDome_distribution", ".Renviron"), encoding="utf-
             env[k.strip()] = v.strip().strip('"').strip("'")
 API_KEY = env["DEEPSEEK_API_KEY"]
 NCBI_KEY = ""
-with open(os.path.join(BASE, "HISTORICAL_ARCHIVE", "15_manuscript_V027", "RCDome Scout", ".Renviron"), encoding="utf-8") as f:
+with open(os.path.join(BASE, "RCDome_distribution", ".Renviron"), encoding="utf-8") as f:
     for line in f:
         if line.startswith("NCBI_API_KEY="):
             NCBI_KEY = line.split("=",1)[1].strip().strip('"').strip("'")

@@ -4,7 +4,7 @@ import pandas as pd
 REV = r"D:\Pré-artigo 5-optosis model\Cellular_Spatial_RCD_manuscript\RCDome_manuscript\Submission FAI\Round R1 reviews"
 BASE = r"D:\Pré-artigo 5-optosis model\Cellular_Spatial_RCD_manuscript\RCDome_manuscript"
 NCBI_KEY = ""
-with open(BASE + r"\HISTORICAL_ARCHIVE\15_manuscript_V027\RCDome Scout\.Renviron", encoding="utf-8") as f:
+with open(BASE + r"\RCDome_distribution\.Renviron"  # NCBI_API_KEY must be present here, encoding="utf-8") as f:
     for line in f:
         if line.startswith("NCBI_API_KEY="):
             NCBI_KEY = line.split("=",1)[1].strip().strip('"').strip("'")
