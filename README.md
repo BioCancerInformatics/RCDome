@@ -171,6 +171,10 @@ This project follows **Medina's AI Governance Rules in Writing Scientific Manusc
   </a>
 </p>
 
+**Zenodo (v2.0):**
+
+> Enrique Medina Acosta. BioCancerInformatics/RCDome: RCDome V2.0. V. v2.0. Zenodo, released December 10, 2026. [https://doi.org/10.5281/zenodo.25048951](https://doi.org/10.5281/zenodo.25048951).
+
 *BibTeX, RIS, and EndNote citations are available in the live app → [rcdome.org](https://rcdome.org/) → "Cite RCDome".*
 
 ## 👥 Authors
