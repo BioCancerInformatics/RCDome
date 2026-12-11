@@ -411,7 +411,12 @@ ui <- tagList(
           )), style = "margin-top:5px; font-size:13.5px; color:#44403c;")
         )
       ),
-      p("Issues and bugs: none reported.", style = "color:#78716c; font-size:12.5px; margin-top:12px;"),
+      h3("🐞 Bug reports & contact", style = "margin-top: 44px;"),
+      p(HTML(paste0(
+        '<a href="', CITATION$github, '/issues" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">Open an issue</a>',
+        ', or contact Enrique Medina-Acosta — ',
+        '<a href="mailto:quique@uenf.br" style="color:#1d4ed8; text-decoration:none;">quique@uenf.br</a>'
+      )), style = "color:#44403c; font-size:14px; margin-top:12px;"),
 
       h3("Related platforms", style = "margin-top: 56px;"),
       p(class = "lede", "Other tools from LBTGenomica/UENF"),
