@@ -330,7 +330,12 @@ ui <- tagList(
                      style = "width:130px; height:auto; border:1px solid #e7e5e4; border-radius:8px; display:block;")),
           tags$p(style = "font-size:13px; color:#57534e; margin-top:8px;",
             "Scan to open the preprint — ",
-            tags$a(href = CITATION$article_url, target = "_blank", rel = "noopener", "bioRxiv", style = "color:#c2410c; font-weight:600;"))
+            tags$a(href = CITATION$article_url, target = "_blank", rel = "noopener", "bioRxiv", style = "color:#c2410c; font-weight:600;")),
+          tags$p(style = "font-size:13px; color:#57534e; margin-top:8px;",
+            "Software (repository): RCDome source code. Zenodo DOI (v2.0): ",
+            tags$a(href = paste0("https://doi.org/", CITATION$zenodo_doi), target = "_blank", rel = "noopener", CITATION$zenodo_doi, style = "color:#c2410c;"),
+            " · Concept DOI (all versions): ",
+            tags$a(href = paste0("https://doi.org/", CITATION$zenodo_concept_doi), target = "_blank", rel = "noopener", CITATION$zenodo_concept_doi, style = "color:#c2410c;"))
         )
       ),
       tags$div(style = "background:#ffffff; border:1px solid #e7e5e4; border-radius:12px; padding:22px 24px;",
