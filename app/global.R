@@ -18,6 +18,33 @@ if (!nzchar(Sys.getenv("DEEPSEEK_API_KEY"))) {
   warning("DEEPSEEK_API_KEY não configurada. As funcionalidades de IA (Digital Molecular Board, Elicit, Consensus) ficam indisponíveis. O restante do aplicativo funciona normalmente.")
 }
 
+# ─── Anonymous AI usage meter (passive logging; never blocks) ────────────────
+# Best-effort append-only log of paid DeepSeek calls. Records module, session
+# token, status, and token counts with an estimated USD cost. No identity, no
+# question content. Used for budget tuning and the bot audit after publication.
+log_ai_usage <- function(module, session_token, status,
+                         prompt_tokens = NA, completion_tokens = NA) {
+  try({
+    pt <- if (is.na(prompt_tokens)) 0 else as.numeric(prompt_tokens)
+    ct <- if (is.na(completion_tokens)) 0 else as.numeric(completion_tokens)
+    est_usd <- round(pt / 1e6 * 0.27 + ct / 1e6 * 1.10, 6)
+    d <- data.frame(
+      ts           = format(Sys.time(), "%Y-%m-%d %H:%M:%S"),
+      module       = module,
+      session      = session_token,
+      status       = status,
+      prompt_tokens     = pt,
+      completion_tokens = ct,
+      est_cost_usd = est_usd,
+      stringsAsFactors = FALSE
+    )
+    f <- "data/ai_usage_log.tsv"
+    write.table(d, f, sep = "\t", row.names = FALSE,
+                col.names = !file.exists(f), append = TRUE, quote = FALSE)
+  }, silent = TRUE)
+  invisible(NULL)
+}
+
 # Ensure data directories exist
 
 # Serve RCD module static files (match reference app paths)

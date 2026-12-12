@@ -420,11 +420,21 @@ mod_board_qa_server <- function(id, board_reactive, pending_query = NULL) {
         status <- httr::status_code(resp)
         body   <- httr::content(resp, "text", encoding = "UTF-8")
         if (status != 200) {
+          log_ai_usage("qa", session$token, paste0("http_", status))
           paste0("Error: DeepSeek HTTP ", status)
         } else {
-          jsonlite::fromJSON(body)$choices$message$content[1]
+          parsed <- jsonlite::fromJSON(body)
+          u <- parsed$usage
+          log_ai_usage("qa", session$token, "ok",
+                       if (is.null(u$prompt_tokens)) NA else u$prompt_tokens,
+                       if (is.null(u$completion_tokens)) NA else u$completion_tokens)
+          parsed$choices$message$content[1]
         }
-      }, error = function(e) paste0("Error: ", conditionMessage(e)))
+      }, error = function(e) {
+        message("RCDome AI error (qa): ", conditionMessage(e))
+        log_ai_usage("qa", session$token, "exception")
+        "Sorry — the AI service did not respond correctly. Please try again shortly."
+      })
 
       reply <- htmltools::htmlEscape(reply)
       # markdown bold -> HTML strong; PMIDs -> clickable

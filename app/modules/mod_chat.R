@@ -237,19 +237,30 @@ mod_chat_server <- function(id, context_reactive) {
             "Content-Type" = "application/json"
           ),
           body = jsonlite::toJSON(list(
-            model = "deepseek-chat", messages = prompt, temperature = 0.3
+            model = "deepseek-chat", messages = prompt, temperature = 0.3,
+            max_tokens = 1500
           ), auto_unbox = TRUE),
-          encode = "raw"
+          encode = "raw",
+          httr::timeout(180)
         )
         status <- httr::status_code(resp)
         body   <- httr::content(resp, "text", encoding = "UTF-8")
         if (status != 200) {
+          log_ai_usage("chat", session$token, paste0("http_", status))
           paste0("Error: DeepSeek HTTP ", status)
         } else {
           parsed <- jsonlite::fromJSON(body)
+          u <- parsed$usage
+          log_ai_usage("chat", session$token, "ok",
+                       if (is.null(u$prompt_tokens)) NA else u$prompt_tokens,
+                       if (is.null(u$completion_tokens)) NA else u$completion_tokens)
           parsed$choices$message$content[1]
         }
-      }, error = function(e) paste0("Error: ", conditionMessage(e)))
+      }, error = function(e) {
+        message("RCDome AI error (chat): ", conditionMessage(e))
+        log_ai_usage("chat", session$token, "exception")
+        "Sorry — the AI service did not respond correctly. Please try again shortly."
+      })
 
       # Replace typing indicator with real reply
       msgs <- messages()

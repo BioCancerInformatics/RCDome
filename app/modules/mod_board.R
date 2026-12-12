@@ -672,7 +672,8 @@ mod_board_server <- function(id, board_reactive) {
             "Content-Type" = "application/json"
           ),
           body = jsonlite::toJSON(list(
-            model = "deepseek-chat", messages = prompt, temperature = 0.7
+            model = "deepseek-chat", messages = prompt, temperature = 0.7,
+            max_tokens = 1500
           ), auto_unbox = TRUE),
           encode = "raw",
           httr::timeout(300)
@@ -680,11 +681,21 @@ mod_board_server <- function(id, board_reactive) {
         status <- httr::status_code(resp)
         body   <- httr::content(resp, "text", encoding = "UTF-8")
         if (status != 200) {
+          log_ai_usage("board", session$token, paste0("http_", status))
           paste0("Error: DeepSeek HTTP ", status)
         } else {
-          jsonlite::fromJSON(body)$choices$message$content[1]
+          parsed <- jsonlite::fromJSON(body)
+          u <- parsed$usage
+          log_ai_usage("board", session$token, "ok",
+                       if (is.null(u$prompt_tokens)) NA else u$prompt_tokens,
+                       if (is.null(u$completion_tokens)) NA else u$completion_tokens)
+          parsed$choices$message$content[1]
         }
-      }, error = function(e) paste0("Error: ", conditionMessage(e)))
+      }, error = function(e) {
+        message("RCDome AI error (board): ", conditionMessage(e))
+        log_ai_usage("board", session$token, "exception")
+        "Sorry — the AI service did not respond correctly. Please try again shortly."
+      })
       elapsed <- as.numeric(difftime(Sys.time(), start_t, units = "secs"))
 
       synth <- scrub_board(res)
