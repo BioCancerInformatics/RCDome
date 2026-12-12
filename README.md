@@ -124,7 +124,7 @@ The app loads `data/unified_gene_rcd_matrix_V028.rds` (place a copy in `app/data
 
 ## 🔁 Reproducibility
 
-1. **Secrets** — the Shiny app reads `.Renviron` (`DEEPSEEK_API_KEY`, `SMTP_USER`, `SMTP_PASS`); the code-level API keys are templated in `.env.example` (`NCBI_KEY`, `DEEPSEEK_KEY`, `ELICIT_API_KEY`, `CONSENSUS_API_KEY`). **Keys are never committed.**
+1. **Secrets** — the Shiny app reads `.Renviron` (`DEEPSEEK_API_KEY`, `SENDGRID_API_KEY`, `SMTP_USER`); the code-level pipeline keys are templated in `.env.example` (`NCBI_KEY`, `DEEPSEEK_KEY`, `ELICIT_API_KEY`, `CONSENSUS_API_KEY`). Note: `DEEPSEEK_API_KEY` (Shiny runtime AI) is distinct from `DEEPSEEK_KEY` (extraction pipeline). **Keys are never committed.**
 2. **Execution order** — sources → channels (`code/extraction`) → Phase 2A/D & CoT & Consensus (`code/validation`) → merge (`code/merge`) → benchmarks (`code/benchmarks`) → figures (`code/figures`).
 3. **Benchmarks** — the benchmark families are agnostic (fixed ground-truth sets defined independently of the classifiers): DeepSeek model-selection (26 pairs), Elicit governance (784 records), Consensus query (26 pairs), PMID title validation (10,141 titles), and the Digital Molecular RCD Board & Q&A regression suite (five checks, n = 100 each).
 4. **Smoke tests** —  contains automated checks (run by GitHub Actions on every push) that verify the mechanistic classification mapping, the chain-of-thought governance rules, and the benchmark scoring.

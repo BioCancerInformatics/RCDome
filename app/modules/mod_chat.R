@@ -33,6 +33,11 @@ mod_chat_ui <- function(id) {
         uiOutput(ns("chat_ui"))
       ),
 
+      # External-inference disclosure
+      div(style = "font-size:13px; color:#57534e; padding:10px 14px; background:#f5f5f4; border:1px solid #e7e5e4; border-radius:8px; margin:12px 0;",
+        HTML("&#128274; <b>External AI inference:</b> your question and the gene/RCD context are sent to DeepSeek (deepseek-chat) over HTTPS. RCDome does not collect or track your identity.")
+      ),
+
       # ── Composer ─────────────────────────────────────────────────────
       div(
         class = "rcdchat-composer",

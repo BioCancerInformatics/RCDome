@@ -1,0 +1,7 @@
+# RCDome — runtime credentials template.
+# Copy this file to .Renviron and fill in your values, or set them in the
+# system environment. The atlas runs without an AI key; only the AI features
+# (Digital Molecular RCD Board, Q&A, RCDchat) and the contact form need keys.
+DEEPSEEK_API_KEY=
+SENDGRID_API_KEY=
+SMTP_USER=
