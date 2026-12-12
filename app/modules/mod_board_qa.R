@@ -411,8 +411,7 @@ mod_board_qa_server <- function(id, board_reactive, pending_query = NULL) {
             "Content-Type" = "application/json"
           ),
           body = jsonlite::toJSON(list(
-            model = "deepseek-chat", messages = prompt, temperature = 0.3,
-            max_tokens = 1500
+            model = "deepseek-chat", messages = prompt, temperature = 0.3
           ), auto_unbox = TRUE),
           encode = "raw",
           httr::timeout(180)
