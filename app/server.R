@@ -7,6 +7,17 @@ server <- function(input, output, session) {
   evidence_trail_rv <- shiny::reactiveVal(NULL)
   gene_catalog_entity_rv <- shiny::reactiveVal(NULL)
 
+  # ── Anonymous device log (one record per session; informs responsive audit) ──
+  observe({
+    req(session$token)
+    ua <- tryCatch(session$request$HTTP_USER_AGENT, error = function(e) "")
+    if (is.null(ua) || is.na(ua)) ua <- ""
+    device <- if (grepl("Mobile|Android|iPhone|iPod", ua, ignore.case = TRUE)) "mobile"
+              else if (grepl("Tablet|iPad", ua, ignore.case = TRUE)) "tablet"
+              else "desktop"
+    log_device(session$token, device)
+  })
+
   # ── Global not-found pop-up: a value typed into any scroll-down that matches
   #    no option triggers this centered pop-up (value is never added). ──
   observeEvent(input$rcdome_not_found, {

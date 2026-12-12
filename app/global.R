@@ -45,6 +45,20 @@ log_ai_usage <- function(module, session_token, status,
   invisible(NULL)
 }
 
+# ─── Anonymous device log (one record per session) ──────────────────────────
+log_device <- function(session_token, device) {
+  try({
+    d <- data.frame(ts = format(Sys.time(), "%Y-%m-%d %H:%M:%S"),
+                    session = session_token,
+                    device  = device,
+                    stringsAsFactors = FALSE)
+    f <- "data/device_log.tsv"
+    write.table(d, f, sep = "\t", row.names = FALSE,
+                col.names = !file.exists(f), append = TRUE, quote = FALSE)
+  }, silent = TRUE)
+  invisible(NULL)
+}
+
 # Ensure data directories exist
 
 # Serve RCD module static files (match reference app paths)
