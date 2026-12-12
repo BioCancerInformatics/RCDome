@@ -300,6 +300,12 @@ ui <- tagList(
     )
   ),
 
+  # ── Data & Downloads ──────────────────────────────────────────────────
+  tabPanel(
+    title = "Data & Downloads",
+    mod_downloads_ui("downloads")
+  ),
+
   # ── Cite RCDome ─────────────────────────────────────────────────────────
   tabPanel(
     title = HTML(paste0("Cite ", rcdome_span())),

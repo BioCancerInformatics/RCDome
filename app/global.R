@@ -83,6 +83,7 @@ source("modules/mod_od.R")
 source("modules/mod_od_compare.R")
 source("modules/mod_board_qa.R")
 source("modules/mod_board.R")
+source("modules/mod_downloads.R")
 
 # Load gene reference data (from omic directory) — with RDS cache
 # Fingerprint v2: sourced from the V028 matrix (the truth).

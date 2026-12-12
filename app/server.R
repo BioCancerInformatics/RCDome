@@ -58,6 +58,9 @@ server <- function(input, output, session) {
   # ── Reader Mode (first-visit guided tour) ──────────────────────────
   mod_tour_server("tour")
 
+  # ── Data & Downloads ────────────────────────────────────────────────
+  mod_downloads_server("downloads")
+
   # ── 3D Dome gene click → Evidence Trail drawer ───────────────────────
   observeEvent(input$dome3d_gene, {
     req(input$dome3d_gene)
