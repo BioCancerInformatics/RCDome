@@ -747,8 +747,10 @@ mod_board_server <- function(id, board_reactive) {
         style = "background:#ffffff; border:1px solid #e7e5e4; border-radius:12px; padding:24px 26px;",
         div(style = "font-family:'Segoe UI',system-ui,sans-serif; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#c2410c; margin-bottom:6px;",
             HTML(paste0(rcdome_span(), " \u00b7 Digital Molecular Synthesis Report"))),
-        div(style = "font-family:'Segoe UI',system-ui,sans-serif; font-size:20px; font-weight:600; color:#1c1917; margin-bottom:16px;",
+        div(style = "font-family:'Segoe UI',system-ui,sans-serif; font-size:20px; font-weight:600; color:#1c1917; margin-bottom:6px;",
             r$entity),
+        div(style = "font-style:italic; font-size:12.5px; color:#78716c; margin-bottom:16px;",
+            "AI-generated synthesis — verify all claims against the cited evidence (PMIDs) before reuse."),
         render_synthesis(synth),
         if (isTRUE(r$api_ok)) div(
           style = "background:#dcfce7; color:#166534; padding:8px 14px; border-radius:8px; font-size:12.5px; margin-top:16px;",
