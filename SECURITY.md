@@ -125,7 +125,7 @@
 | Phase | Content | When |
 |---|---|---|
 | 0 | docs/config: README credential fix, `.Renviron.example` (3 vars), variable docs, disclosure text, this SECURITY.md | now |
-| 1 | resilience: error sanitization, `max_tokens`/`timeout` (Board, Chat), passive meter | now |
+| 1 | resilience: error sanitization, passive meter | now |
 | 2 | enforcement: signals, tiers, budget gate, unblock | ~mid-February (after 4 weeks post-publication data) |
 
 ## 9. Decision log
@@ -158,4 +158,4 @@
 | AUTH-07 | raw R exceptions shown to visitors | Phase 1: sanitize errors |
 | AUTH-08 | disclose external inference | Phase 0: disclosure text |
 | AUTH-09 | 3rd DeepSeek consumer (`mod_chat.R`) | Phase 1: in scope |
-| AUTH-10 | Board/Chat missing `max_tokens`/`timeout` | Phase 1: add |
+| AUTH-10 | Board/Chat missing `max_tokens`/`timeout` | **REJECTED** — reverted to original configuration (report completeness preserved) |
