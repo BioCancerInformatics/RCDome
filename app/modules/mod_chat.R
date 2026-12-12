@@ -239,8 +239,7 @@ mod_chat_server <- function(id, context_reactive) {
           body = jsonlite::toJSON(list(
             model = "deepseek-chat", messages = prompt, temperature = 0.3
           ), auto_unbox = TRUE),
-          encode = "raw",
-          httr::timeout(180)
+          encode = "raw"
         )
         status <- httr::status_code(resp)
         body   <- httr::content(resp, "text", encoding = "UTF-8")
