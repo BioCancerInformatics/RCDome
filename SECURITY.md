@@ -1,6 +1,6 @@
 # Security & Anti-Abuse Policy — RCDome
 
-**Status:** DRAFT for review — not yet implemented
+**Status:** Phase 0 + Phase 1 implemented (2026-12-11/12); **Phase 2 DEFERRED/PENDING (~mid-February 2027)**
 **Date:** 2026-12-11
 **Scope:** Authentication architecture, credential management, and anti-abuse controls for the RCDome Shiny app and GitHub repository.
 
@@ -124,9 +124,9 @@
 
 | Phase | Content | When |
 |---|---|---|
-| 0 | docs/config: README credential fix, `.Renviron.example` (3 vars), variable docs, disclosure text, this SECURITY.md | now |
-| 1 | resilience: error sanitization, passive meter | now |
-| 2 | enforcement: signals, tiers, budget gate, unblock | ~mid-February (after 4 weeks post-publication data) |
+| 0 | docs/config: README credential fix, `.Renviron.example` (3 vars), variable docs, disclosure text, this SECURITY.md | ✅ done |
+| 1 | resilience: error sanitization, passive meter | ✅ done |
+| 2 | enforcement: signals, tiers, budget gate, unblock | ⏳ DEFERRED/PENDING (~mid-February 2027) |
 
 ## 9. Decision log
 
