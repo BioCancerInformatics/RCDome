@@ -122,9 +122,9 @@ mod_gene_catalog_ui <- function(id) {
            textOutput(ns("shown_count"), inline = TRUE),
            style = "color:#44403c; font-size:13px; font-style:italic; margin-top:6px;"),
     tags$div(style = "margin-top: 28px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;",
-      tags$h4("RCD Entities — Compiled gene role vs DeepSeek (executors / regulators)", style = "margin:0; color:#1c1917;"),
+      tags$h4("RCD Entities — Compiled gene role (partial) vs DeepSeek (complete): executors & regulators inventory", style = "margin:0; color:#1c1917;"),
       downloadButton(ns("download_entities"), "Download comparison table (CSV)",
-        `data-tip` = "Download the 53-entity comparison (Compiled gene role vs DeepSeek executors and regulators) as a CSV file.",
+        `data-tip` = "Download the 53-entity inventory (Compiled gene role partial vs DeepSeek complete, executors and regulators) as a CSV file.",
         class = "search-evidence-btn")
     ),
     DTOutput(ns("table_entities")),
@@ -493,13 +493,16 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
       ents <- sort(unique(pairs$rcd_form_canonical))
       do.call(rbind, lapply(ents, function(e) {
         g <- pairs[pairs$rcd_form_canonical == e, , drop = FALSE]
+        annotated <- !is.na(g$rcd_gene_type) & nzchar(trimws(as.character(g$rcd_gene_type)))
         data.frame(
           Entity = e,
           Level = g$rcdome_level_name[1],
-          `Compiled executors` = sum(g$rcd_gene_type == "EXECUTOR"),
-          `DeepSeek executors` = sum(g$cot_role == "EXECUTOR"),
-          `Compiled regulators` = sum(g$rcd_gene_type == "REGULATOR"),
-          `DeepSeek regulators` = sum(g$cot_role == "REGULATOR"),
+          `Total pairs` = nrow(g),
+          `Compiled annotated` = sum(annotated),
+          `Compiled executors` = sum(g$rcd_gene_type == "EXECUTOR", na.rm = TRUE),
+          `Compiled regulators` = sum(g$rcd_gene_type == "REGULATOR", na.rm = TRUE),
+          `DeepSeek executors` = sum(g$cot_role == "EXECUTOR", na.rm = TRUE),
+          `DeepSeek regulators` = sum(g$cot_role == "REGULATOR", na.rm = TRUE),
           check.names = FALSE
         )
       }))
@@ -517,10 +520,12 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
             "  var tips = [",
             "    'RCD-related entity (one of 53).',",
             "    'RCDome ontological level (L1 Modalities, L2 Subtypes, L3 Triggers, L4 Functional/contextual, L5 Generic/umbrella/taxon).',",
-            "    'Number of EXECUTOR pairs from the Elicit Phase 2/3 extraction (~20% annotated).',",
-            "    'Number of EXECUTOR pairs from DeepSeek (complete, 100% classified).',",
-            "    'Number of REGULATOR pairs from Compiled gene role.',",
-            "    'Number of REGULATOR pairs from DeepSeek.'",
+            "    'Unique gene-RCD pairs for this entity (the full denominator).',",
+            "    'Pairs with a source-derived compiled role (subset of total; coverage varies by entity).',",
+            "    'Number of EXECUTOR pairs among the compiled-annotated subset.',",
+            "    'Number of REGULATOR pairs among the compiled-annotated subset.',",
+            "    'Number of EXECUTOR pairs from DeepSeek across all pairs (complete, 100%).',",
+            "    'Number of REGULATOR pairs from DeepSeek across all pairs (complete, 100%).'",
             "  ];",
             "  $('th', thead).each(function(i){ if(tips[i]) $(this).attr('data-tip', tips[i]); });",
             "}"
