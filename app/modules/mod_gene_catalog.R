@@ -102,8 +102,7 @@ mod_gene_catalog_ui <- function(id) {
       selectizeInput(ns("f_tier"), "Confidence Tier", choices = NULL, multiple = TRUE, width = "160px", options = list(create = rcdome_create_js)),
       selectizeInput(ns("f_mech"), "Mechanistic", choices = NULL, multiple = TRUE, width = "170px", options = list(create = rcdome_create_js)),
       selectizeInput(ns("f_role"), "Role", choices = NULL, multiple = TRUE, width = "150px", options = list(create = rcdome_create_js)),
-      selectizeInput(ns("f_dir"), "Direction", choices = NULL, multiple = TRUE, width = "170px", options = list(create = rcdome_create_js)),
-      selectizeInput(ns("f_status"), "Adjudication", choices = c("Disagreement" = "UNIFORM_PIPELINE", "Agreement" = "AGREED_LABEL_ABSTRACT", "Pending" = "PENDING_DELTA"), multiple = TRUE, width = "180px", options = list(placeholder = "All statuses"))
+      selectizeInput(ns("f_dir"), "Direction", choices = NULL, multiple = TRUE, width = "170px", options = list(create = rcdome_create_js))
     ),
     tags$script(HTML(sprintf(
       "document.querySelectorAll('input[name=\"%s\"]').forEach(function(r){ r.addEventListener('change', function(){ Shiny.setInputValue('%s', r.value, {priority:'event'}); }); });",
@@ -419,7 +418,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
         "var r = document.querySelector('input[name=\"%s\"][value=\"evidence\"]'); if(r && !r.checked){ r.checked = true; Shiny.setInputValue('%s', 'evidence', {priority:'event'}); }",
         session$ns("source_sel_r"), session$ns("source_sel")))
       dedup_flag(FALSE)
-      for (id in c("f_gene", "f_biotype", "f_rcd", "f_cancer", "f_tier", "f_mech", "f_role", "f_dir", "f_status", "f_db")) {
+      for (id in c("f_gene", "f_biotype", "f_rcd", "f_cancer", "f_tier", "f_mech", "f_role", "f_dir", "f_db")) {
         updateSelectizeInput(session, id, selected = character(0))
       }
       shinyjs::runjs(sprintf("$('#%s input[type=\"search\"]').val('').trigger('input');", session$ns("table_genes")))
@@ -475,7 +474,6 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
       if (!is.null(input$f_rcd) && length(input$f_rcd) > 0) df <- df[df$rcd_form_canonical %in% input$f_rcd, , drop = FALSE]
       if (!is.null(input$f_cancer) && length(input$f_cancer) > 0) df <- df[df$cancer_gene_type %in% input$f_cancer, , drop = FALSE]
       if (!is.null(input$f_tier) && length(input$f_tier) > 0) df <- df[df$confidence_tier %in% input$f_tier, , drop = FALSE]
-      if (!is.null(input$f_status) && length(input$f_status) > 0) df <- df[df$decision_status_v22 %in% input$f_status, , drop = FALSE]
       if (!is.null(input$f_db) && length(input$f_db) > 0) {
         keep <- sapply(df$source_databases, function(s) any(vapply(input$f_db, function(d) grepl(d, s, fixed = TRUE), logical(1))))
         df <- df[keep, , drop = FALSE]
