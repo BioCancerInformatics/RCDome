@@ -253,7 +253,7 @@ mod_discrepancy_server <- function(id, evidence_trail_rv) {
       }, character(1))
       tags$div(style = "margin:10px 0 0;",
         HTML(paste0(parts, collapse = "")),
-        tags$span(sprintf("Total %d · evidence-first adjudicated", tot),
+        tags$span(sprintf("Total %d · Evidence-first adjudicated", tot),
                   style = "color:#78716c; font-size:12px; margin-left:4px;")
       )
     })

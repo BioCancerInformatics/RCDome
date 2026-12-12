@@ -213,7 +213,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
         showModal(modalDialog(
           title = gene_sym, size = "m", easyClose = TRUE,
           footer = modalButton("Close"),
-          tags$p("No data found for this gene.")
+          tags$p("No records match your selection.")
         ))
         return()
       }
@@ -510,7 +510,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
 
     output$table_entities <- renderDT({
       ec <- entity_compare()
-      if (nrow(ec) == 0) return(datatable(data.frame(Message = "No data")))
+      if (nrow(ec) == 0) return(datatable(data.frame(Message = "No records match your selection.")))
       ec$Level <- rc_pill(ec$Level, level_class(ec$Level))
       datatable(ec, rownames = FALSE, escape = FALSE,
         options = list(
@@ -551,7 +551,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
 
     output$table_genes <- renderDT({
       df <- filtered_genes()
-      if (nrow(df) == 0) return(datatable(data.frame(Message = "No data")))
+      if (nrow(df) == 0) return(datatable(data.frame(Message = "No records match your selection.")))
       sc <- src_cols()
       cols <- c("gene_symbol", "gene_biotype", "rcd_form_canonical", "rcdome_level_name", "cancer_gene_type", "confidence_tier", "cot_mechanistic", sc$role, sc$dir, "source_databases")
       cols <- intersect(cols, names(df))
@@ -585,7 +585,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
       datatable(show, rownames = FALSE, selection = "none", escape = FALSE,
         options = list(
           pageLength = 15, search = list(regex = TRUE, smart = TRUE),
-          language = list(search = "Filter:", zeroRecords = "No genes found."),
+          language = list(search = "Filter:", zeroRecords = "No records match your selection."),
           headerCallback = JS(
             "function(thead, data, start, end, display){",
             "  var tips = [",

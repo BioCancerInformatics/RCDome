@@ -52,7 +52,7 @@ mod_od_compare_server <- function(id) {
         if (!any(grepl(q, tolower(ents), fixed = TRUE))) {
           tags$div(
             style = "margin-top:6px; padding:10px 12px; background:#fff7ed; border:1px solid #fdba74; border-radius:8px; color:#9a3412; font-size:14px;",
-            tags$strong("Not found. "),
+            tags$strong("Not found in the RCDome compilation. "),
             "The RCD form you typed is not among the 53 canonicalized RCDome entities, or it may be misspelled."
           )
         }

@@ -497,7 +497,7 @@ mod_board_ui <- function(id) {
             selectizeInput(
               ns("board_entity"),
               tags$span(style = "color:#1c1917; font-weight:600;", "1. RCD entity"),
-              choices = c("Select an entity" = ""),
+              choices = c("Select an RCD entity…" = ""),
               width = "100%",
               options = list(placeholder = "Select or type an RCD entity", create = rcdome_create_js)
             ),
@@ -550,7 +550,7 @@ mod_board_server <- function(id, board_reactive) {
     observe({
       if (exists("canonical_pathways", inherits = TRUE) && length(canonical_pathways) > 0) {
         updateSelectizeInput(session, "board_entity",
-                             choices = c("Select an entity" = "", canonical_pathways),
+                             choices = c("Select an RCD entity…" = "", canonical_pathways),
                              server = FALSE)
       }
     })
@@ -564,7 +564,7 @@ mod_board_server <- function(id, board_reactive) {
       if (!ent %in% canonical_pathways) {
         showNotification(paste0("Sorry, '", ent, "' is not in the RCDome database (53 RCD-related entities)."), type = "error")
         updateSelectizeInput(session, "board_entity",
-                             choices = c("Select an entity" = "", canonical_pathways), server = FALSE)
+                             choices = c("Select an RCD entity…" = "", canonical_pathways), server = FALSE)
         updateSelectizeInput(session, "board_gene", choices = character(0), server = FALSE)
         return()
       }
@@ -739,7 +739,7 @@ mod_board_server <- function(id, board_reactive) {
       if (is.null(r)) {
         return(tags$div(
           style = "color:#57534e; font-style:italic; text-align:center; padding:40px 20px; font-size:13.5px;",
-          "Select an entity and click Generate Synthesis. The report and its suggested queries will appear here."
+          "Select an RCD entity to begin."
         ))
       }
       synth <- r$synthesis

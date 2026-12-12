@@ -126,7 +126,7 @@ ui <- tagList(
 
   # ── RCD entities ───────────────────────────────────────────────────
   tabPanel(
-    title = "RCD entities",
+    title = "RCD Entities",
     div(class = "wrap",
       style = "max-width: 1100px; margin: 0 auto; padding: 20px;",
       mod_rcd_entities_ui("rcd_entities")

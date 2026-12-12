@@ -315,7 +315,7 @@ mod_board_qa_server <- function(id, board_reactive, pending_query = NULL) {
           id = ns("qa_input"),
           class = "form-control rcdchat-textarea",
           rows = "1",
-          placeholder = if (has_entity) "Ask about this RCD entity..." else "Select an RCD entity and generate a synthesis to enable Q&A.",
+          placeholder = if (has_entity) "Ask about this RCD entity…" else "Select an RCD entity to begin.",
           disabled = if (has_entity) NULL else NA
         ),
         actionButton(ns("qa_send"), HTML("&#8593;"),
@@ -323,7 +323,7 @@ mod_board_qa_server <- function(id, board_reactive, pending_query = NULL) {
                      disabled = if (has_entity) NULL else NA),
         div(class = "rcdchat-hint",
             if (has_entity) "RCDome Q&A answers from the RCDome database and decoder. Enter to send."
-            else "Select an RCD entity and generate a synthesis to enable Q&A.")
+            else "Select an RCD entity to begin.")
       )
     })
 

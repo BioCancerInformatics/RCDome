@@ -102,7 +102,7 @@ mod_od_server <- function(id) {
       if (nzchar(q) && length(e) == 0) {
         tags$div(
           style = "padding:14px 16px; background:#fff7ed; border:1px solid #fdba74; border-radius:8px; color:#9a3412; font-size:14px;",
-          tags$strong("Not found. "),
+          tags$strong("Not found in the RCDome compilation. "),
           "The RCD form you typed is not among the 53 canonicalized RCDome entities, or it may be misspelled. Check the spelling, or clear the search to browse the full list."
         )
       } else {
