@@ -10,7 +10,7 @@
 
 - **No user authentication.** Visitors explore the atlas anonymously: no registration, password, OAuth/OIDC, JWT, roles, or visitor-specific keys.
 - **Server-side service credentials.** The R server authenticates to external providers using shared credentials:
-  - DeepSeek — Digital Molecular RCD Board, Board Q&A, and Chat
+  - DeepSeek — Digital Molecular RCD Board and Board Q&A
   - SendGrid — Contact form
 - **Session model.** Shiny keeps separate reactive state per session. A session identifies an interaction, not a person.
 
@@ -19,7 +19,7 @@
 | Function | Policy |
 |---|---|
 | Atlas & downloads | Public |
-| Board, Q&A & Chat (AI) | Public, with controlled service consumption |
+| Board & Q&A (AI) | Public, with controlled service consumption |
 | Contact form | Public, with submission controls |
 | Credentials | Restricted to authorized administrators |
 
@@ -29,7 +29,7 @@
 
 | Variable | Consumer |
 |---|---|
-| `DEEPSEEK_API_KEY` | Board, Q&A, Chat |
+| `DEEPSEEK_API_KEY` | Board, Q&A |
 | `SENDGRID_API_KEY` | Contact form (Bearer header) |
 | `SMTP_USER` | Contact form (sender address) |
 
@@ -52,7 +52,7 @@
 
 ### 4.1 Scope
 
-- **Gated:** the paid `generate/send` action in exactly three modules: Digital Molecular RCD Board, Board Q&A, and Chat.
+- **Gated:** the paid `generate/send` action in exactly two modules: Digital Molecular RCD Board and Board Q&A.
 - **Never gated:** all other modules, reading/browsing inside the AI modules, and the Contact form.
 
 ### 4.2 Bot signals (per session)
@@ -157,5 +157,5 @@
 | AUTH-06 | credential owners, rotation, revocation | Phase 0: documented here (Section 3) |
 | AUTH-07 | raw R exceptions shown to visitors | Phase 1: sanitize errors |
 | AUTH-08 | disclose external inference | Phase 0: disclosure text |
-| AUTH-09 | 3rd DeepSeek consumer (`mod_chat.R`) | Phase 1: in scope |
+| AUTH-09 | 3rd DeepSeek consumer (`mod_chat.R`) | **REMOVED** — unused standalone module deleted |
 | AUTH-10 | Board/Chat missing `max_tokens`/`timeout` | **REJECTED** — reverted to original configuration (report completeness preserved) |
