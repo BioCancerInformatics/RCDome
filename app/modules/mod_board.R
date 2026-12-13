@@ -566,7 +566,7 @@ mod_board_server <- function(id, board_reactive) {
       al <- get_entity_alias_map()
       if (ent %in% names(al)) {
         ent <- al[[ent]]
-        updateSelectizeInput(session, "board_entity", selected = ent, server = TRUE)
+        updateSelectizeInput(session, "board_entity", selected = ent)
       }
       if (!ent %in% canonical_pathways) {
         showNotification(paste0("Sorry, '", ent, "' is not in the RCDome database (53 RCD-related entities)."), type = "error")
@@ -619,7 +619,7 @@ mod_board_server <- function(id, board_reactive) {
       al <- get_entity_alias_map()
       if (ent %in% names(al)) {
         ent <- al[[ent]]
-        updateSelectizeInput(session, "board_entity", selected = ent, server = TRUE)
+        updateSelectizeInput(session, "board_entity", selected = ent)
       }
       if (!ent %in% canonical_pathways) {
         showNotification(paste0("Sorry, '", ent, "' is not in the RCDome database (53 RCD-related entities)."), type = "error")

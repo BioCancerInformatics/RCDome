@@ -80,7 +80,7 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
       if (is.null(ent) || ent == "") return()
       canon <- resolve_entity_aliases(ent)[[1]]
       if (!identical(canon, ent)) {
-        updateSelectizeInput(session, "entity", selected = canon, server = TRUE)
+        updateSelectizeInput(session, "entity", selected = canon)
       }
     }, ignoreNULL = TRUE)
 
