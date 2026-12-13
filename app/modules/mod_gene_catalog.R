@@ -190,6 +190,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
     navigate_to_gene_page <- function(gene_sym) {
       if (is.null(gene_sym) || !nzchar(gene_sym)) return()
       js_sym <- gsub("'", "\\'", gene_sym, fixed = TRUE)
+      session$userData$home_reload_suppressed <- TRUE
       updateTabsetPanel(session, "main_nav", selected = "Home")
       shinyjs::runjs(sprintf(
         "var ov = document.getElementById('home_loading_overlay');

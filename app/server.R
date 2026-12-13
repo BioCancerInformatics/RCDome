@@ -26,6 +26,9 @@ server <- function(input, output, session) {
   })
 
   navigate_global_gene <- function(sym) {
+    if (!isTRUE(input$main_nav == "Home")) {
+      session$userData$home_reload_suppressed <- TRUE
+    }
     updateTabsetPanel(session, "main_nav", selected = "Home")
     js <- gsub("'", "\\'", sym, fixed = TRUE)
     shinyjs::runjs(sprintf(
@@ -36,6 +39,9 @@ server <- function(input, output, session) {
   }
 
   navigate_global_entity <- function(ent) {
+    if (!isTRUE(input$main_nav == "Home")) {
+      session$userData$home_reload_suppressed <- TRUE
+    }
     updateTabsetPanel(session, "main_nav", selected = "Home")
     js <- gsub("'", "\\'", ent, fixed = TRUE)
     shinyjs::runjs(sprintf(
@@ -82,7 +88,11 @@ server <- function(input, output, session) {
   observeEvent(input$main_nav, {
     if (isTRUE(input$main_nav == "Home")) {
       if (home_tab_seen) {
-        shinyjs::runjs('document.getElementById("home_iframe").src = "landing_page.html?v=20261213e";')
+        if (isTRUE(session$userData$home_reload_suppressed)) {
+          session$userData$home_reload_suppressed <- FALSE
+        } else {
+          shinyjs::runjs('document.getElementById("home_iframe").src = "landing_page.html?v=20261213e";')
+        }
       } else {
         home_tab_seen <<- TRUE
       }
