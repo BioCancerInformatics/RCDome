@@ -31,7 +31,7 @@
 |---|---|---|---|
 | M1 | Manuscript em-dash revisions (paragraphs 199, 251, 286, 398) | approved, not yet applied | when revisiting manuscript |
 | M2 | The four R2 cross-reference sections (vague) | pending explicit approval | when desired |
-| M3 | Replace English email in `R1 submission folder` with Portuguese v2 email | pending approval | when desired |
+| M3 | Replace English email in `R1 submission folder` with Portuguese v2 email | **closed — resubmission already done, not needed** | — |
 
 ## Distribution / release
 
