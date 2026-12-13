@@ -499,7 +499,7 @@ mod_board_ui <- function(id) {
               tags$span(style = "color:#1c1917; font-weight:600;", "1. RCD entity"),
               choices = c("Select an RCD entity…" = ""),
               width = "100%",
-              options = list(placeholder = "Select or type an RCD entity", create = rcdome_create_js)
+              options = list(placeholder = "Select or type an RCD entity")
             ),
             selectizeInput(
               ns("board_gene"),

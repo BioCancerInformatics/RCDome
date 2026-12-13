@@ -207,7 +207,7 @@ mod_rcd_grid_server <- function(id) {
           choices = c("Select an RCD entity…" = "", setNames(nm, nm)),
           selected = "",
           width = "100%",
-          options = list(placeholder = "Select or type an RCD entity", create = rcdome_create_js)
+          options = list(placeholder = "Select or type an RCD entity")
         )
       )
     })

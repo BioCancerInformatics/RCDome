@@ -93,7 +93,7 @@ mod_gene_catalog_ui <- function(id) {
     ),
     tags$div(style = "display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:12px;",
       selectizeInput(ns("f_gene"), "Gene", choices = NULL, multiple = TRUE, width = "200px", options = list(placeholder = "All genes", create = rcdome_create_js)),
-      selectizeInput(ns("f_rcd"), "RCD entity", choices = NULL, multiple = TRUE, width = "200px", options = list(create = rcdome_create_js)),
+      selectizeInput(ns("f_rcd"), "RCD entity", choices = NULL, multiple = TRUE, width = "200px"),
       selectizeInput(ns("f_biotype"), "Biotype", choices = NULL, multiple = TRUE, width = "160px", options = list(create = rcdome_create_js)),
       selectizeInput(ns("f_cancer"), "Cancer Gene", choices = NULL, multiple = TRUE, width = "160px", options = list(create = rcdome_create_js)),
       selectizeInput(ns("f_db"), "Source DBs", choices = NULL, multiple = TRUE, width = "200px", options = list(create = rcdome_create_js))
