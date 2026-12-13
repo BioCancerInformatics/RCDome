@@ -455,6 +455,27 @@ ui <- tagList(
     )
   ),
 
+  # ── Contact ─────────────────────────────────────────────────────────────
+  tabPanel(
+    title = "Contact",
+    div(class = "wrap", style = "max-width: 1100px; margin: 0 auto; padding: 20px;",
+      tags$div(style = "background:#0b1020; color:#e7e5e4; border-radius:12px; padding:28px 26px; margin-bottom:24px;",
+        tags$h1("Contact", style = "font-size:35px; margin:0;"),
+        tags$p("Send feedback, report a bug, or ask a question. Messages go to the RCDome developers.",
+               style = "color:#d6d3d1; margin:6px 0 0; font-size:15px;")
+      ),
+      tags$div(style = "background:#ffffff; border:1px solid #e7e5e4; border-radius:12px; padding:22px 24px; max-width:640px;",
+        textInput("contact_name", "Your name:", placeholder = "e.g. John Doe"),
+        textInput("contact_email", "Your email:", placeholder = "e.g. john@example.com"),
+        textInput("contact_email_confirm", "Confirm your email:", placeholder = "e.g. john@example.com"),
+        checkboxInput("contact_reply", "I'd like a reply", value = FALSE),
+        textAreaInput("contact_msg", "Your message:", rows = 6,
+                      placeholder = "Write your feedback, bug report, or suggestion here..."),
+        actionButton("contact_send", "Send message", class = "search-evidence-btn")
+      )
+    )
+  ),
+
   # ── CSS + Fonts ────────────────────────────────────────────────────────
   header = tags$head(
     shinyjs::useShinyjs(),

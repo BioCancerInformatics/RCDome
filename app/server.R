@@ -858,27 +858,7 @@ server <- function(input, output, session) {
     )
   })
 
-  # ── Contact form ────────────────────────────────────────────────────
-  observeEvent(input$open_contact, {
-    showModal(modalDialog(
-        title = "Contact the developers",
-        size = "m", easyClose = TRUE,
-        footer = tagList(
-          div(style = "display: flex; gap: 10px; justify-content: flex-end;",
-            modalButton("Cancel"),
-            actionButton("contact_send", "Send message", class = "search-evidence-btn",
-                         style = "margin-top: 0;")
-          )
-        ),
-        textInput("contact_name", "Your name:", placeholder = "e.g. John Doe"),
-        textInput("contact_email", "Your email:", placeholder = "e.g. john@example.com"),
-        textInput("contact_email_confirm", "Confirm your email:", placeholder = "e.g. john@example.com"),
-        checkboxInput("contact_reply", "I'd like a reply", value = FALSE),
-        textAreaInput("contact_msg", "Your message:", rows = 6,
-                      placeholder = "Write your feedback, bug report, or suggestion here...")
-      ))
-  })
-
+  # ── Contact form (inline, in the Contact tab) ───────────────────────
   observeEvent(input$contact_send, {
     msg <- trimws(input$contact_msg)
     if (msg == "") {
@@ -940,7 +920,6 @@ server <- function(input, output, session) {
       updateTextInput(session, "contact_email", value = "")
       updateTextInput(session, "contact_email_confirm", value = "")
       showNotification("Message sent!", type = "message")
-      removeModal()
     }
   })
 
