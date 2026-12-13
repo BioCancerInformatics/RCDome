@@ -101,6 +101,7 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
         b <- sub("^#{1,6}\\s+", "", b, perl = TRUE)
         b <- gsub("\\[(\\d+)([0-9,\\-\\s]*)\\]",
                   '<a href="#ent-ref-\\1" class="ent-cite">[\\1\\2]</a>', b, perl = TRUE)
+        b <- italicize_gene_text(b)
         b <- gsub("\\*\\*(.*?)\\*\\*", "<em>\\1</em>", b, perl = TRUE)
         b <- gsub("\\*(.*?)\\*", "<em>\\1</em>", b, perl = TRUE)
         tags$p(HTML(b),

@@ -90,7 +90,7 @@ mod_od_compare_server <- function(id) {
         }
         return(as.character(v))
       }
-      as.character(v)
+      italicize_gene_text(htmltools::htmlEscape(as.character(v)))
     }
 
     build_cmp_table <- function(ents, mode = "all") {

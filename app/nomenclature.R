@@ -58,3 +58,50 @@ audit_gene_italics <- function(text) {
   if (length(hits) == 0) return(character(0))
   hits[!vapply(hits, function(g) grepl(paste0("*", g, "*"), text, fixed = TRUE), logical(1))]
 }
+
+# Context-aware gene italicization for curated free text (entity descriptions,
+# decoder). Deterministic and conservative:
+#   - a bare uppercase HGNC gene symbol defaults to GENE -> wrapped in <i>
+#   - overridden to plain when followed by a protein/family marker word
+# Operates on plain text only; does not touch existing *...* emphasis markers.
+italicize_gene_text <- function(text) {
+  if (is.null(text) || !nzchar(text)) return(text)
+  inv <- gene_symbol_inventory()
+  if (length(inv) == 0) return(text)
+
+  gene_set <- new.env(hash = TRUE, parent = emptyenv())
+  for (g in inv) assign(g, TRUE, envir = gene_set)
+
+  protein_next <- c("protein", "proteins", "enzyme", "enzymes", "activity",
+                    "activities", "levels", "level", "family", "families",
+                    "complex", "complexes", "inflammasome", "inflammasomes",
+                    "subunit", "subunits", "caspase", "caspases", "protease",
+                    "proteases")
+  prot_set <- new.env(hash = TRUE, parent = emptyenv())
+  for (p in protein_next) assign(p, TRUE, envir = prot_set)
+
+  m <- gregexpr("[A-Za-z][A-Za-z0-9-]*", text, perl = TRUE)[[1]]
+  if (length(m) == 0 || m[1] == -1) return(text)
+  toks <- regmatches(text, list(m))[[1]]
+  mlens <- attr(m, "match.length")
+
+  mark <- logical(length(toks))
+  for (i in seq_along(toks)) {
+    g <- toks[i]
+    if (!exists(g, envir = gene_set, inherits = FALSE)) next
+    nxt <- if (i < length(toks)) tolower(gsub("[^A-Za-z]", "", toks[i + 1])) else ""
+    if (nzchar(nxt) && exists(nxt, envir = prot_set, inherits = FALSE)) next
+    mark[i] <- TRUE
+  }
+
+  if (!any(mark)) return(text)
+  out <- text
+  idx <- which(mark)
+  for (i in rev(idx)) {
+    s <- m[i]
+    e <- s + mlens[i] - 1
+    out <- paste0(substr(out, 1, s - 1), "<i>", toks[i], "</i>",
+                  substr(out, e + 1, nchar(out)))
+  }
+  out
+}
