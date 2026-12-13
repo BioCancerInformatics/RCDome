@@ -91,7 +91,7 @@ server <- function(input, output, session) {
         if (isTRUE(session$userData$home_reload_suppressed)) {
           session$userData$home_reload_suppressed <- FALSE
         } else {
-          shinyjs::runjs('document.getElementById("home_iframe").src = "landing_page.html?v=20261213e";')
+          shinyjs::runjs('document.getElementById("home_iframe").src = "landing_page.html?v=20261213f";')
         }
       } else {
         home_tab_seen <<- TRUE
