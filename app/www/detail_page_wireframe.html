@@ -441,6 +441,7 @@ function showEntity(name) {
 
 function showGene(name) {
   geneView.style.display = "block"; entityView.style.display = "none";
+  if (entityJump) entityJump.value = "";
   crumb.textContent = name;
   const g = DATA.genes[name];
   document.getElementById("geneTitle").textContent = name;
@@ -561,7 +562,15 @@ if (!navType) {
 }
 if (navType === "gene" && navName) showGene(navName);
 else if (navType === "entity" && navName) showEntity(navName);
-else showEntity("Apoptosis");
+else {
+  geneView.style.display = "block"; entityView.style.display = "none";
+  document.getElementById("geneTitle").textContent = "Search a gene or RCD entity to begin";
+  document.getElementById("geneMeta").textContent = "";
+  document.getElementById("geneInfo").innerHTML = "";
+  document.getElementById("geneEntities").innerHTML = "";
+  if (entityJump) entityJump.value = "";
+  crumb.textContent = "";
+}
 </script>
 </body>
 </html>
