@@ -38,4 +38,4 @@
 | # | Item | Status | Trigger / target |
 |---|---|---|---|
 | R1 | Regenerate distribution ZIP to bundle latest app fixes | **closed — regenerated 2026-12-13 (761 files, 907.3 MB)** | — |
-| R2 | v2.0 re-tag/re-archive (Zenodo archive predates recent app changes) | pending | after final app code is frozen |
+| R2 | v2.0 re-tag/re-archive (Zenodo archive predates recent app changes) | **deferred — next release update in 3–6 months** | — |
