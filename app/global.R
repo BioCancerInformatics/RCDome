@@ -238,6 +238,15 @@ get_hgnc_map <- function() {
 canonical_pathways <- sort(unique(trimws(genes_df$Pathway_Categorization)))
 canonical_pathways <- canonical_pathways[!is.na(canonical_pathways) & nzchar(canonical_pathways)]
 
+# ─── Entity alias map (non-canonical RCD designation -> canonical entity) ────
+# Derived from the V028 matrix rcd_form -> rcd_form_canonical columns only.
+get_entity_alias_map <- function() {
+  canon <- sort(unique(genes_df$rcd_form_canonical))
+  fm <- unique(genes_df[, c("rcd_form", "rcd_form_canonical")])
+  is_alias <- !(fm$rcd_form %in% canon)
+  setNames(fm$rcd_form_canonical[is_alias], fm$rcd_form[is_alias])
+}
+
 if (length(canonical_pathways) != expected_canonical_pathways) {
   warning(
     "Fingerprint expected ", expected_canonical_pathways,

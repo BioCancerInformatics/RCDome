@@ -549,8 +549,9 @@ mod_board_server <- function(id, board_reactive) {
 
     observe({
       if (exists("canonical_pathways", inherits = TRUE) && length(canonical_pathways) > 0) {
+        al <- get_entity_alias_map()
         updateSelectizeInput(session, "board_entity",
-                             choices = c("Select an RCD entity…" = "", canonical_pathways),
+                             choices = c("Select an RCD entity…" = "", setNames(canonical_pathways, canonical_pathways), al),
                              server = FALSE)
       }
     })
@@ -561,10 +562,17 @@ mod_board_server <- function(id, board_reactive) {
         updateSelectizeInput(session, "board_gene", choices = character(0), server = FALSE)
         return()
       }
+      # Permissive alias resolution (non-canonical -> canonical)
+      al <- get_entity_alias_map()
+      if (ent %in% names(al)) {
+        ent <- al[[ent]]
+        updateSelectizeInput(session, "board_entity", selected = ent, server = FALSE)
+      }
       if (!ent %in% canonical_pathways) {
         showNotification(paste0("Sorry, '", ent, "' is not in the RCDome database (53 RCD-related entities)."), type = "error")
+        al <- get_entity_alias_map()
         updateSelectizeInput(session, "board_entity",
-                             choices = c("Select an RCD entity…" = "", canonical_pathways), server = FALSE)
+                             choices = c("Select an RCD entity…" = "", setNames(canonical_pathways, canonical_pathways), al), server = FALSE)
         updateSelectizeInput(session, "board_gene", choices = character(0), server = FALSE)
         return()
       }
@@ -606,6 +614,12 @@ mod_board_server <- function(id, board_reactive) {
       if (is.null(ent) || ent == "") {
         showNotification("Please select an RCD entity.", type = "error")
         return()
+      }
+      # Permissive alias resolution (non-canonical -> canonical)
+      al <- get_entity_alias_map()
+      if (ent %in% names(al)) {
+        ent <- al[[ent]]
+        updateSelectizeInput(session, "board_entity", selected = ent, server = FALSE)
       }
       if (!ent %in% canonical_pathways) {
         showNotification(paste0("Sorry, '", ent, "' is not in the RCDome database (53 RCD-related entities)."), type = "error")

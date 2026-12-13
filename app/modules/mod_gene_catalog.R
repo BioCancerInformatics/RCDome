@@ -451,7 +451,10 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
       if (nrow(df) == 0) return()
       updateSelectizeInput(session, "f_gene", choices = sort(unique(df$gene_symbol)))
       updateSelectizeInput(session, "f_biotype", choices = sort(unique(df$gene_biotype)))
-      updateSelectizeInput(session, "f_rcd", choices = sort(unique(df$rcd_form_canonical)))
+      canon <- sort(unique(df$rcd_form_canonical))
+      al <- get_entity_alias_map()
+      al <- al[al %in% canon]
+      updateSelectizeInput(session, "f_rcd", choices = c(setNames(canon, canon), al))
       updateSelectizeInput(session, "f_cancer", choices = sort(unique(df$cancer_gene_type[df$cancer_gene_type != ""])))
       updateSelectizeInput(session, "f_tier", choices = sort(unique(df$confidence_tier[df$confidence_tier != ""])))
       db_choices <- sort(unique(unlist(strsplit(df$source_databases, ";"))))
