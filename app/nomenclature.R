@@ -59,6 +59,32 @@ audit_gene_italics <- function(text) {
   hits[!vapply(hits, function(g) grepl(paste0("*", g, "*"), text, fixed = TRUE), logical(1))]
 }
 
+# Cached hash sets for fast gene-symbol lookups (built once, reused).
+.gene_set_cache <- NULL
+.gene_prot_set_cache <- NULL
+
+get_gene_set <- function() {
+  if (!is.null(.gene_set_cache)) return(.gene_set_cache)
+  inv <- gene_symbol_inventory()
+  env <- new.env(hash = TRUE, parent = emptyenv())
+  for (g in inv) assign(g, TRUE, envir = env)
+  .gene_set_cache <<- env
+  env
+}
+
+get_gene_prot_set <- function() {
+  if (!is.null(.gene_prot_set_cache)) return(.gene_prot_set_cache)
+  protein_next <- c("protein", "proteins", "enzyme", "enzymes", "activity",
+                    "activities", "levels", "level", "family", "families",
+                    "complex", "complexes", "inflammasome", "inflammasomes",
+                    "subunit", "subunits", "caspase", "caspases", "protease",
+                    "proteases")
+  env <- new.env(hash = TRUE, parent = emptyenv())
+  for (p in protein_next) assign(p, TRUE, envir = env)
+  .gene_prot_set_cache <<- env
+  env
+}
+
 # Context-aware gene italicization for curated free text (entity descriptions,
 # decoder). Deterministic and conservative:
 #   - a bare uppercase HGNC gene symbol defaults to GENE -> wrapped in <i>
@@ -66,19 +92,9 @@ audit_gene_italics <- function(text) {
 # Operates on plain text only; does not touch existing *...* emphasis markers.
 italicize_gene_text <- function(text) {
   if (is.null(text) || !nzchar(text)) return(text)
-  inv <- gene_symbol_inventory()
-  if (length(inv) == 0) return(text)
-
-  gene_set <- new.env(hash = TRUE, parent = emptyenv())
-  for (g in inv) assign(g, TRUE, envir = gene_set)
-
-  protein_next <- c("protein", "proteins", "enzyme", "enzymes", "activity",
-                    "activities", "levels", "level", "family", "families",
-                    "complex", "complexes", "inflammasome", "inflammasomes",
-                    "subunit", "subunits", "caspase", "caspases", "protease",
-                    "proteases")
-  prot_set <- new.env(hash = TRUE, parent = emptyenv())
-  for (p in protein_next) assign(p, TRUE, envir = prot_set)
+  gene_set <- get_gene_set()
+  if (is.null(gene_set)) return(text)
+  prot_set <- get_gene_prot_set()
 
   m <- gregexpr("[A-Za-z][A-Za-z0-9-]*", text, perl = TRUE)[[1]]
   if (length(m) == 0 || m[1] == -1) return(text)
