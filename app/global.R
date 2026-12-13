@@ -190,7 +190,7 @@ get_search_choices <- function() {
       conflated <- names(which(table(fm$rcd_form) > 1))
       form_label <- fm$rcd_form
       if (length(conflated)) {
-        is_conf <- fm$rcd_form %in% conflated
+        is_conf <- (fm$rcd_form %in% conflated) & (fm$rcd_form != fm$rcd_form_canonical)
         form_label[is_conf] <- paste0(fm$rcd_form[is_conf], " (", fm$rcd_form_canonical[is_conf], ")")
       }
       form_choices <- setNames(paste0("entity:", fm$rcd_form_canonical), form_label)
