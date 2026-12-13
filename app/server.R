@@ -19,7 +19,11 @@ server <- function(input, output, session) {
   })
 
   # ── Global search (navbar) ─────────────────────────────────────────────
-  updateSelectizeInput(session, "global_search", choices = get_search_choices(), server = TRUE)
+  session$onFlushed(function() {
+    sc <- get_search_choices()
+    message("global_search index:", length(sc), " terms; Entosis=", ifelse("Entosis" %in% names(sc), "yes", "NO"))
+    updateSelectizeInput(session, "global_search", choices = sc, server = TRUE)
+  })
 
   navigate_global_gene <- function(sym) {
     updateTabsetPanel(session, "main_nav", selected = "Home")
