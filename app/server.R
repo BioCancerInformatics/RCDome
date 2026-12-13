@@ -45,6 +45,12 @@ server <- function(input, output, session) {
        else { f.onload = function(){ call(); }; f.src = 'detail_page_wireframe.html?v=6'; }", js))
   }
 
+  # Dome rim entity node click -> same RCD landing page as search entity
+  observeEvent(input$dome_entity_click, {
+    req(input$dome_entity_click)
+    navigate_global_entity(input$dome_entity_click)
+  }, ignoreNULL = TRUE)
+
   observeEvent(input$global_search, {
     req(input$global_search)
     val <- input$global_search
