@@ -67,11 +67,22 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
       alias_names <- fm$rcd_form[is_alias]
       alias_canon <- fm$rcd_form_canonical[is_alias]
       canon_choices <- setNames(ents, ents)
-      alias_choices <- setNames(alias_canon, alias_names)
+      alias_choices <- setNames(alias_names, alias_names)
       updateSelectizeInput(session, "entity",
                            choices = c("Select an RCD entity\u2026" = "", canon_choices, alias_choices),
                            server = TRUE)
     })
+
+    # Resolve a selected non-canonical alias to its canonical entity immediately
+    # so all downstream lookups (level, figures, legend) use the canonical name.
+    observeEvent(input$entity, {
+      ent <- input$entity
+      if (is.null(ent) || ent == "") return()
+      canon <- resolve_entity_aliases(ent)[[1]]
+      if (!identical(canon, ent)) {
+        updateSelectizeInput(session, "entity", selected = canon, server = TRUE)
+      }
+    }, ignoreNULL = TRUE)
 
     ent_level <- reactive({
       req(input$entity)

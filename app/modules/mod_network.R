@@ -642,13 +642,13 @@ mod_network_server <- function(
         unique(edges$to)
       )
       al <- get_entity_alias_map()
-      al <- al[names(al) %in% rcds]
+      alias_choices <- setNames(names(al)[names(al) %in% rcds], names(al)[names(al) %in% rcds])
       
       keep_sel <- intersect(input$rcd_filter, rcds)
       updateSelectizeInput(
         session = session,
         inputId = "rcd_filter",
-        choices = c(setNames(rcds, rcds), al),
+        choices = c(setNames(rcds, rcds), alias_choices),
         server = TRUE,
         selected = keep_sel
       )
@@ -687,7 +687,7 @@ mod_network_server <- function(
       
       # ── Apply selected RCD filters ─────────────────────────────────────────
       
-      selected_rcds <- input$rcd_filter
+      selected_rcds <- resolve_entity_aliases(input$rcd_filter)
       
       if (
         !is.null(selected_rcds) &&

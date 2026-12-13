@@ -453,8 +453,9 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
       updateSelectizeInput(session, "f_biotype", choices = sort(unique(df$gene_biotype)))
       canon <- sort(unique(df$rcd_form_canonical))
       al <- get_entity_alias_map()
-      al <- al[al %in% canon]
-      updateSelectizeInput(session, "f_rcd", choices = c(setNames(canon, canon), al), server = TRUE)
+      alias_names <- names(al)[al %in% canon]
+      alias_choices <- setNames(alias_names, alias_names)
+      updateSelectizeInput(session, "f_rcd", choices = c(setNames(canon, canon), alias_choices), server = TRUE)
       updateSelectizeInput(session, "f_cancer", choices = sort(unique(df$cancer_gene_type[df$cancer_gene_type != ""])))
       updateSelectizeInput(session, "f_tier", choices = sort(unique(df$confidence_tier[df$confidence_tier != ""])))
       db_choices <- sort(unique(unlist(strsplit(df$source_databases, ";"))))
@@ -475,7 +476,10 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
       if (dedup_flag()) df <- df[!duplicated(paste(df$gene_symbol, df$rcd_form_canonical)), , drop = FALSE]
       if (!is.null(input$f_gene) && length(input$f_gene) > 0) df <- df[df$gene_symbol %in% input$f_gene, , drop = FALSE]
       if (!is.null(input$f_biotype) && length(input$f_biotype) > 0) df <- df[df$gene_biotype %in% input$f_biotype, , drop = FALSE]
-      if (!is.null(input$f_rcd) && length(input$f_rcd) > 0) df <- df[df$rcd_form_canonical %in% input$f_rcd, , drop = FALSE]
+      if (!is.null(input$f_rcd) && length(input$f_rcd) > 0) {
+        sel <- resolve_entity_aliases(input$f_rcd)
+        df <- df[df$rcd_form_canonical %in% sel, , drop = FALSE]
+      }
       if (!is.null(input$f_cancer) && length(input$f_cancer) > 0) df <- df[df$cancer_gene_type %in% input$f_cancer, , drop = FALSE]
       if (!is.null(input$f_tier) && length(input$f_tier) > 0) df <- df[df$confidence_tier %in% input$f_tier, , drop = FALSE]
       if (!is.null(input$f_db) && length(input$f_db) > 0) {

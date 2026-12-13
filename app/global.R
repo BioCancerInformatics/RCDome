@@ -185,7 +185,15 @@ get_search_choices <- function() {
       ent_choices <- setNames(paste0("entity:", ents), ents)
 
       fm <- unique(g[, c("rcd_form", "rcd_form_canonical")])
-      form_choices <- setNames(paste0("entity:", fm$rcd_form_canonical), fm$rcd_form)
+      # Conflated (source-dependent) forms map to >1 canonical entity; give each
+      # a disambiguated label so the one-to-many relationship is preserved.
+      conflated <- names(which(table(fm$rcd_form) > 1))
+      form_label <- fm$rcd_form
+      if (length(conflated)) {
+        is_conf <- fm$rcd_form %in% conflated
+        form_label[is_conf] <- paste0(fm$rcd_form[is_conf], " (", fm$rcd_form_canonical[is_conf], ")")
+      }
+      form_choices <- setNames(paste0("entity:", fm$rcd_form_canonical), form_label)
 
       alias_choices <- character(0)
       hf <- "data/hgnc_complete_set.txt"
@@ -205,7 +213,8 @@ get_search_choices <- function() {
       }
 
       out <- c(gene_choices, alias_choices, ent_choices, form_choices)
-      out <- out[!duplicated(names(out))]
+      # Deduplicate by name+value so one-to-many (conflated) entries survive.
+      out <- out[!duplicated(paste(names(out), unname(out), sep = "\u001f"))]
       out
     }
   }, error = function(e) {
@@ -245,6 +254,26 @@ get_entity_alias_map <- function() {
   fm <- unique(genes_df[, c("rcd_form", "rcd_form_canonical")])
   is_alias <- !(fm$rcd_form %in% canon)
   setNames(fm$rcd_form_canonical[is_alias], fm$rcd_form[is_alias])
+}
+
+# Alias choices for selectize widgets: value = alias NAME (unique), so alias
+# options never collide with canonical values in the client's value-keyed store.
+# Observers resolve the alias name to its canonical entity via resolve_entity_aliases().
+get_entity_alias_choices <- function() {
+  al <- get_entity_alias_map()
+  setNames(names(al), names(al))
+}
+
+# Resolve a character vector of entity selections: non-canonical alias names are
+# mapped to their canonical entity; canonical names pass through unchanged.
+resolve_entity_aliases <- function(x) {
+  if (is.null(x) || length(x) == 0) return(x)
+  al <- get_entity_alias_map()
+  idx <- match(x, names(al))
+  out <- as.character(x)
+  hit <- !is.na(idx)
+  out[hit] <- unname(al[idx[hit]])
+  out
 }
 
 if (length(canonical_pathways) != expected_canonical_pathways) {

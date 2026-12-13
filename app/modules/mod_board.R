@@ -549,9 +549,9 @@ mod_board_server <- function(id, board_reactive) {
 
     observe({
       if (exists("canonical_pathways", inherits = TRUE) && length(canonical_pathways) > 0) {
-        al <- get_entity_alias_map()
+        alias_choices <- get_entity_alias_choices()
         updateSelectizeInput(session, "board_entity",
-                             choices = c("Select an RCD entity…" = "", setNames(canonical_pathways, canonical_pathways), al),
+                             choices = c("Select an RCD entity…" = "", setNames(canonical_pathways, canonical_pathways), alias_choices),
                              server = TRUE)
       }
     })
@@ -570,9 +570,9 @@ mod_board_server <- function(id, board_reactive) {
       }
       if (!ent %in% canonical_pathways) {
         showNotification(paste0("Sorry, '", ent, "' is not in the RCDome database (53 RCD-related entities)."), type = "error")
-        al <- get_entity_alias_map()
+        alias_choices <- get_entity_alias_choices()
         updateSelectizeInput(session, "board_entity",
-                             choices = c("Select an RCD entity…" = "", setNames(canonical_pathways, canonical_pathways), al), server = TRUE)
+                             choices = c("Select an RCD entity…" = "", setNames(canonical_pathways, canonical_pathways), alias_choices), server = TRUE)
         updateSelectizeInput(session, "board_gene", choices = character(0), server = FALSE)
         return()
       }
