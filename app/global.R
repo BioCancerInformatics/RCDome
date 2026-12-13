@@ -173,36 +173,41 @@ rcd_counts <- tryCatch({
 get_search_choices <- function() {
   if (!is.null(.search_choices_cache)) return(.search_choices_cache)
   .search_choices_cache <<- tryCatch({
-    g <- genes_df
-    syms <- sort(unique(g$gene_symbol))
-    gene_choices <- setNames(paste0("gene:", syms), syms)
+    cache_file <- "data/search_choices.rds"
+    if (file.exists(cache_file)) {
+      readRDS(cache_file)
+    } else {
+      g <- genes_df
+      syms <- sort(unique(g$gene_symbol))
+      gene_choices <- setNames(paste0("gene:", syms), syms)
 
-    ents <- sort(unique(g$rcd_form_canonical))
-    ent_choices <- setNames(paste0("entity:", ents), ents)
+      ents <- sort(unique(g$rcd_form_canonical))
+      ent_choices <- setNames(paste0("entity:", ents), ents)
 
-    fm <- unique(g[, c("rcd_form", "rcd_form_canonical")])
-    form_choices <- setNames(paste0("entity:", fm$rcd_form_canonical), fm$rcd_form)
+      fm <- unique(g[, c("rcd_form", "rcd_form_canonical")])
+      form_choices <- setNames(paste0("entity:", fm$rcd_form_canonical), fm$rcd_form)
 
-    alias_choices <- character(0)
-    hf <- "data/hgnc_complete_set.txt"
-    if (file.exists(hf)) {
-      h <- read.delim(hf, sep = "\t", header = TRUE,
-                      stringsAsFactors = FALSE, check.names = FALSE)
-      h <- h[h$symbol %in% syms, , drop = FALSE]
-      add_alias <- function(col) {
-        keep <- !is.na(h[[col]]) & nzchar(h[[col]])
-        parts <- strsplit(h[[col]][keep], "|", fixed = TRUE)
-        lens <- lengths(parts)
-        alias <- trimws(unlist(parts, use.names = FALSE))
-        canon <- rep(h$symbol[keep], times = lens)
-        setNames(paste0("gene:", canon), alias)
+      alias_choices <- character(0)
+      hf <- "data/hgnc_complete_set.txt"
+      if (file.exists(hf)) {
+        h <- read.delim(hf, sep = "\t", header = TRUE,
+                        stringsAsFactors = FALSE, check.names = FALSE)
+        h <- h[h$symbol %in% syms, , drop = FALSE]
+        add_alias <- function(col) {
+          keep <- !is.na(h[[col]]) & nzchar(h[[col]])
+          parts <- strsplit(h[[col]][keep], "|", fixed = TRUE)
+          lens <- lengths(parts)
+          alias <- trimws(unlist(parts, use.names = FALSE))
+          canon <- rep(h$symbol[keep], times = lens)
+          setNames(paste0("gene:", canon), alias)
+        }
+        alias_choices <- c(add_alias("alias_symbol"), add_alias("prev_symbol"))
       }
-      alias_choices <- c(add_alias("alias_symbol"), add_alias("prev_symbol"))
-    }
 
-    out <- c(gene_choices, alias_choices, ent_choices, form_choices)
-    out <- out[!duplicated(names(out))]
-    out
+      out <- c(gene_choices, alias_choices, ent_choices, form_choices)
+      out <- out[!duplicated(names(out))]
+      out
+    }
   }, error = function(e) {
     message("RCDome search index error: ", conditionMessage(e))
     setNames(character(0), character(0))

@@ -22,7 +22,7 @@ server <- function(input, output, session) {
   session$onFlushed(function() {
     sc <- get_search_choices()
     message("global_search index:", length(sc), " terms; Entosis=", ifelse("Entosis" %in% names(sc), "yes", "NO"))
-    updateSelectizeInput(session, "global_search", choices = sc, server = TRUE)
+    updateSelectizeInput(session, "global_search", choices = sc, selected = character(0), server = TRUE)
   })
 
   navigate_global_gene <- function(sym) {
@@ -82,7 +82,7 @@ server <- function(input, output, session) {
   observeEvent(input$main_nav, {
     if (isTRUE(input$main_nav == "Home")) {
       if (home_tab_seen) {
-        shinyjs::runjs('document.getElementById("home_iframe").src = "landing_page.html?v=20261210b";')
+        shinyjs::runjs('document.getElementById("home_iframe").src = "landing_page.html?v=20261213e";')
       } else {
         home_tab_seen <<- TRUE
       }
