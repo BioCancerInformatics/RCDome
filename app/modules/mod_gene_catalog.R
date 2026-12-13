@@ -589,7 +589,6 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
         session$ns("evidence_click"), raw_gene, raw_entity
       )
       show <- show[, c("gene_symbol","gene_biotype","rcd_form_canonical","cancer_gene_type","confidence_tier","cot_mechanistic", sc$role, sc$dir, "evidence_first","source_databases","evidence")]
-      show$gene_symbol <- italicize_gene_field(show$gene_symbol)
       colnames(show) <- c("Gene", "Biotype", "RCD entity", "Cancer Gene", "Confidence Tier", "Mechanistic (DeepSeek)", paste0("Role (", sc$label, ")"), paste0("Direction (", sc$label, ")"), "Evidence-first", "Source DBs", "Evidence Trail")
       datatable(show, rownames = FALSE, selection = "none", escape = FALSE,
         options = list(
