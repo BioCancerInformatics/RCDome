@@ -214,7 +214,7 @@ DECODER_DESC <- list(
 build_payload_table <- function(ent, gene, ctx) {
   drow <- ctx$drow
   rows <- list()
-  rows[[length(rows) + 1]] <- c("Entity", "RCD-related entity queried", ent)
+  rows[[length(rows) + 1]] <- c("Entity", "RCD-related entity queried", ent, FALSE)
 
   if (!is.null(gene)) {
     m <- genes_df[genes_df$rcd_form_canonical == ent & genes_df$gene_symbol == gene, ]
@@ -222,20 +222,26 @@ build_payload_table <- function(ent, gene, ctx) {
       for (k in names(MATRIX_DESC)) {
         v <- m[[k]][1]
         v <- if (is.null(v) || is.na(v) || v == "") "not applicable" else as.character(v)
-        rows[[length(rows) + 1]] <- c(MATRIX_DESC[[k]][1], MATRIX_DESC[[k]][2], v)
+        is_html <- FALSE
+        if (k == "gene_symbol" && v != "not applicable") {
+          v <- paste0("<i>", htmltools::htmlEscape(v), "</i>")
+          is_html <- TRUE
+        }
+        rows[[length(rows) + 1]] <- c(MATRIX_DESC[[k]][1], MATRIX_DESC[[k]][2], v, is_html)
       }
     }
   } else {
     g <- ctx$genes
     gtxt <- if (length(g) == 0) "not recorded" else paste0("<i>", sort(g), "</i>", collapse = ", ")
-    rows[[length(rows) + 1]] <- c("Associated genes", "Gene symbols associated with this entity in the RCDome database", gtxt)
+    rows[[length(rows) + 1]] <- c("Associated genes", "Gene symbols associated with this entity in the RCDome database", gtxt, TRUE)
   }
 
   if (!is.null(drow)) {
     for (k in names(DECODER_DESC)) {
       v <- drow[[k]][1]
       v <- if (is.null(v) || is.na(v) || v == "" || tolower(v) == "nan") "not applicable" else as.character(v)
-      rows[[length(rows) + 1]] <- c(DECODER_DESC[[k]][1], DECODER_DESC[[k]][2], v)
+      v <- italicize_gene_text(htmltools::htmlEscape(v))
+      rows[[length(rows) + 1]] <- c(DECODER_DESC[[k]][1], DECODER_DESC[[k]][2], v, TRUE)
     }
   }
 
@@ -248,7 +254,7 @@ build_payload_table <- function(ent, gene, ctx) {
     )),
     tags$tbody(
       lapply(rows, function(r) {
-        val <- if (identical(r[1], "Associated genes") && !identical(r[3], "not recorded")) HTML(r[3]) else r[3]
+        val <- if (length(r) >= 4 && isTRUE(as.logical(r[4]))) HTML(r[3]) else r[3]
         tags$tr(
           tags$td(style = "color:#1c1917; padding:3px 8px 3px 0; vertical-align:top; font-weight:500;", r[1]),
           tags$td(style = "color:#57534e; padding:3px 8px 3px 0; vertical-align:top;", r[2]),
@@ -262,27 +268,33 @@ build_payload_table <- function(ent, gene, ctx) {
 # HTML-string version of the payload table (for the downloaded report).
 build_payload_table_html <- function(ent, gene, ctx) {
   rows <- list()
-  rows[[length(rows) + 1]] <- c("Entity", "RCD-related entity queried", ent)
+  rows[[length(rows) + 1]] <- c("Entity", "RCD-related entity queried", ent, FALSE)
   if (!is.null(gene)) {
     m <- genes_df[genes_df$rcd_form_canonical == ent & genes_df$gene_symbol == gene, ]
     if (nrow(m) > 0) {
       for (k in names(MATRIX_DESC)) {
         v <- m[[k]][1]
         v <- if (is.null(v) || is.na(v) || v == "") "not applicable" else as.character(v)
-        rows[[length(rows) + 1]] <- c(MATRIX_DESC[[k]][1], MATRIX_DESC[[k]][2], v)
+        is_html <- FALSE
+        if (k == "gene_symbol" && v != "not applicable") {
+          v <- paste0("<i>", htmltools::htmlEscape(v), "</i>")
+          is_html <- TRUE
+        }
+        rows[[length(rows) + 1]] <- c(MATRIX_DESC[[k]][1], MATRIX_DESC[[k]][2], v, is_html)
       }
     }
   } else {
     g <- ctx$genes
-    gtxt <- if (length(g) == 0) "not recorded" else paste(sort(g), collapse = ", ")
+    gtxt <- if (length(g) == 0) "not recorded" else paste0("<i>", sort(g), "</i>", collapse = ", ")
     rows[[length(rows) + 1]] <- c("Associated genes",
-                                  "Gene symbols associated with this entity in the RCDome database", gtxt)
+                                  "Gene symbols associated with this entity in the RCDome database", gtxt, TRUE)
   }
   if (!is.null(ctx$drow)) {
     for (k in names(DECODER_DESC)) {
       v <- ctx$drow[[k]][1]
       v <- if (is.null(v) || is.na(v) || v == "" || tolower(v) == "nan") "not applicable" else as.character(v)
-      rows[[length(rows) + 1]] <- c(DECODER_DESC[[k]][1], DECODER_DESC[[k]][2], v)
+      v <- italicize_gene_text(htmltools::htmlEscape(v))
+      rows[[length(rows) + 1]] <- c(DECODER_DESC[[k]][1], DECODER_DESC[[k]][2], v, TRUE)
     }
   }
   body <- paste0(sapply(rows, function(r) {
