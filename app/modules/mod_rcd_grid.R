@@ -199,12 +199,13 @@ mod_rcd_grid_server <- function(id) {
     output$rcd_search_ui <- renderUI({
       pathways <- rcd_pathways()
       nm <- if (length(pathways) > 0) vapply(pathways, function(x) x$name, character(1)) else character(0)
+      al <- get_entity_alias_map()
       tags$div(
         style = "max-width: 460px; margin: 0 auto 16px;",
         selectizeInput(
           session$ns("rcd_search"),
           label = NULL,
-          choices = c("Select an RCD entity…" = "", setNames(nm, nm)),
+          choices = c("Select an RCD entity…" = "", setNames(nm, nm), al),
           selected = "",
           width = "100%",
           options = list(placeholder = "Select or type an RCD entity")
@@ -218,21 +219,24 @@ mod_rcd_grid_server <- function(id) {
       req(input$rcd_search)
       if (!nzchar(input$rcd_search)) return()
       nm <- vapply(rcd_pathways(), function(x) x$name, character(1))
-      if (!input$rcd_search %in% nm) {
+      ent <- input$rcd_search
+      al <- get_entity_alias_map()
+      if (ent %in% names(al)) ent <- al[[ent]]
+      if (!ent %in% nm) {
         showNotification(paste0("Sorry, '", input$rcd_search, "' is not in the RCDome database (53 RCD-related entities)."), type = "error")
         updateSelectizeInput(session, "rcd_search",
-                             choices = c("Select an RCD entity…" = "", setNames(nm, nm)),
-                             selected = "", server = FALSE)
+                             choices = c("Select an RCD entity…" = "", setNames(nm, nm), al),
+                             selected = "", server = TRUE)
         return()
       }
-      safe <- gsub("'", "\\\\'", input$rcd_search)
+      safe <- gsub("'", "\\\\'", ent)
       shinyjs::runjs(sprintf(
         "Shiny.setInputValue('%s', '%s', {priority: 'event'})",
         session$ns("rcd_clicked"), safe
       ))
       updateSelectizeInput(session, "rcd_search",
-                           choices = c("Select an RCD entity…" = "", setNames(nm, nm)),
-                           selected = "", server = FALSE)
+                           choices = c("Select an RCD entity…" = "", setNames(nm, nm), al),
+                           selected = "", server = TRUE)
     })
 
     output$honeycomb <- renderUI({

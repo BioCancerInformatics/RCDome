@@ -92,8 +92,7 @@ mod_network_ui <- function(id) {
           choices = NULL,
           multiple = TRUE,
           options = list(
-            placeholder = "All entities...",
-            create = rcdome_create_js
+            placeholder = "All entities..."
           )
         )
       ),
@@ -642,13 +641,15 @@ mod_network_server <- function(
       rcds <- sort(
         unique(edges$to)
       )
+      al <- get_entity_alias_map()
+      al <- al[names(al) %in% rcds]
       
       keep_sel <- intersect(input$rcd_filter, rcds)
       updateSelectizeInput(
         session = session,
         inputId = "rcd_filter",
-        choices = rcds,
-        server = FALSE,
+        choices = c(setNames(rcds, rcds), al),
+        server = TRUE,
         selected = keep_sel
       )
     })
