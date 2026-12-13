@@ -483,7 +483,8 @@ ui <- tagList(
 ,
 
   # ── CSS + Fonts ────────────────────────────────────────────────────────
-  header = tags$head(
+  header = tagList(
+    tags$head(
     shinyjs::useShinyjs(),
     tags$link(rel = "icon", type = "image/svg+xml", href = "rcdome_logo.svg"),
     tags$script(src = "contact_intercept.js"),
@@ -976,6 +977,11 @@ ui <- tagList(
         .search-evidence-btn { width: 100%; }
       }
     "))
+  ),
+  div(style = "display:inline-block; vertical-align:middle; margin-left:15px;",
+    selectizeInput("global_search", NULL, choices = NULL, width = "240px",
+                   options = list(placeholder = "Search genes, entities, aliases…"))
   )
+)
 )
 )

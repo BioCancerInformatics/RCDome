@@ -165,6 +165,51 @@ rcd_counts <- tryCatch({
   )
 }, error = function(e) list(n_genes = 0, n_pairs = 0, mech_yes = 0, role_exec = 0, role_reg = 0, ef_mech = 0, ef_exec = 0, ef_reg = 0, compiled_exec = 0, compiled_reg = 0))
 
+# ─── Global search index (gene symbols + aliases + entity forms) ─────────────
+# Lazy-loaded (reads the 16.9 MB HGNC table on first use). Every term resolves
+# to a canonical target: "gene:SYMBOL" or "entity:CANONICAL". Derived from the
+# V028 matrix + HGNC only — no hand-authored mappings.
+.search_choices_cache <- NULL
+get_search_choices <- function() {
+  if (!is.null(.search_choices_cache)) return(.search_choices_cache)
+  .search_choices_cache <<- tryCatch({
+    g <- genes_df
+    syms <- sort(unique(g$gene_symbol))
+    gene_choices <- setNames(paste0("gene:", syms), syms)
+
+    ents <- sort(unique(g$rcd_form_canonical))
+    ent_choices <- setNames(paste0("entity:", ents), ents)
+
+    fm <- unique(g[, c("rcd_form", "rcd_form_canonical")])
+    form_choices <- setNames(paste0("entity:", fm$rcd_form_canonical), fm$rcd_form)
+
+    alias_choices <- character(0)
+    hf <- "data/hgnc_complete_set.txt"
+    if (file.exists(hf)) {
+      h <- read.delim(hf, sep = "\t", header = TRUE,
+                      stringsAsFactors = FALSE, check.names = FALSE)
+      h <- h[h$symbol %in% syms, , drop = FALSE]
+      add_alias <- function(col) {
+        keep <- !is.na(h[[col]]) & nzchar(h[[col]])
+        parts <- strsplit(h[[col]][keep], "|", fixed = TRUE)
+        lens <- lengths(parts)
+        alias <- trimws(unlist(parts, use.names = FALSE))
+        canon <- rep(h$symbol[keep], times = lens)
+        setNames(paste0("gene:", canon), alias)
+      }
+      alias_choices <- c(add_alias("alias_symbol"), add_alias("prev_symbol"))
+    }
+
+    out <- c(gene_choices, alias_choices, ent_choices, form_choices)
+    out <- out[!duplicated(names(out))]
+    out
+  }, error = function(e) {
+    message("RCDome search index error: ", conditionMessage(e))
+    setNames(character(0), character(0))
+  })
+  .search_choices_cache
+}
+
 # ── HGNC gene metadata (name, location, HGNC id, Entrez id) ──────────────────
 # Used by the Network gene pop-up for external links + the gene name summary.
 # Lazy-loaded: the 16.9 MB HGNC table is read on first use, not at startup.

@@ -18,6 +18,40 @@ server <- function(input, output, session) {
     log_device(session$token, device)
   })
 
+  # ── Global search (navbar) ─────────────────────────────────────────────
+  updateSelectizeInput(session, "global_search", choices = get_search_choices(), server = TRUE)
+
+  navigate_global_gene <- function(sym) {
+    updateTabsetPanel(session, "main_nav", selected = "Home")
+    js <- gsub("'", "\\'", sym, fixed = TRUE)
+    shinyjs::runjs(sprintf(
+      "var f = document.getElementById('home_iframe');
+       var call = function(){ try { f.contentWindow.showGene('%s'); } catch(e){} };
+       if (f && f.src.indexOf('detail_page_wireframe') !== -1) { call(); }
+       else { f.onload = function(){ call(); }; f.src = 'detail_page_wireframe.html?v=5'; }", js))
+  }
+
+  navigate_global_entity <- function(ent) {
+    updateTabsetPanel(session, "main_nav", selected = "Home")
+    js <- gsub("'", "\\'", ent, fixed = TRUE)
+    shinyjs::runjs(sprintf(
+      "var f = document.getElementById('home_iframe');
+       var call = function(){ try { f.contentWindow.showEntity('%s'); } catch(e){} };
+       if (f && f.src.indexOf('detail_page_wireframe') !== -1) { call(); }
+       else { f.onload = function(){ call(); }; f.src = 'detail_page_wireframe.html?v=5'; }", js))
+  }
+
+  observeEvent(input$global_search, {
+    req(input$global_search)
+    val <- input$global_search
+    if (startsWith(val, "gene:")) {
+      navigate_global_gene(sub("^gene:", "", val))
+    } else if (startsWith(val, "entity:")) {
+      navigate_global_entity(sub("^entity:", "", val))
+    }
+    updateSelectizeInput(session, "global_search", selected = character(0))
+  }, ignoreNULL = TRUE)
+
   # ── Global not-found pop-up: a value typed into any scroll-down that matches
   #    no option triggers this centered pop-up (value is never added). ──
   observeEvent(input$rcdome_not_found, {
