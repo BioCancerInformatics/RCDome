@@ -34,6 +34,47 @@ gene_symbol_inventory <- function() {
   .gene_inventory_cache
 }
 
+# Cached HGNC gene-alias map (alias/prev symbol -> canonical symbol), restricted
+# to genes present in the V028 matrix. Used to resolve non-canonical gene
+# designations (e.g., MTABC3 -> ABCB6) in the Q&A matcher.
+.gene_alias_map_cache <- NULL
+get_gene_alias_map <- function() {
+  if (!is.null(.gene_alias_map_cache)) return(.gene_alias_map_cache)
+  .gene_alias_map_cache <<- tryCatch({
+    hf <- "data/hgnc_complete_set.txt"
+    if (!file.exists(hf)) return(setNames(character(0), character(0)))
+    syms <- if (exists("genes_df", inherits = TRUE)) unique(genes_df$gene_symbol) else character(0)
+    h <- read.delim(hf, sep = "\t", header = TRUE,
+                    stringsAsFactors = FALSE, check.names = FALSE)
+    h <- h[h$symbol %in% syms, , drop = FALSE]
+    add <- function(col) {
+      keep <- !is.na(h[[col]]) & nzchar(h[[col]])
+      parts <- strsplit(h[[col]][keep], "|", fixed = TRUE)
+      lens <- lengths(parts)
+      alias <- trimws(unlist(parts, use.names = FALSE))
+      canon <- rep(h$symbol[keep], times = lens)
+      setNames(canon, alias)
+    }
+    c(add("alias_symbol"), add("prev_symbol"))
+  }, error = function(e) {
+    message("gene alias map error: ", conditionMessage(e))
+    setNames(character(0), character(0))
+  })
+  .gene_alias_map_cache
+}
+
+# Resolve a character vector of gene tokens: non-canonical alias/prev symbols are
+# mapped to their canonical HGNC symbol; canonical tokens pass through unchanged.
+resolve_gene_aliases <- function(tokens) {
+  al <- get_gene_alias_map()
+  if (length(al) == 0 || is.null(tokens) || length(tokens) == 0) return(tokens)
+  idx <- match(toupper(tokens), toupper(names(al)))
+  out <- as.character(tokens)
+  hit <- !is.na(idx)
+  out[hit] <- unname(al[idx[hit]])
+  out
+}
+
 # Convert Markdown emphasis in ALREADY-ESCAPED text to HTML:
 #   **bold** -> <strong>bold</strong>  (defensive; the prompt forbids bold)
 #   *italic* -> <i>italic</i>          (gene symbols, per the prompt)

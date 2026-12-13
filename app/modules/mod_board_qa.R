@@ -51,18 +51,25 @@ build_rag_records <- function(question, default_entity = NULL, max_chars = 60000
   raw <- unique(unlist(strsplit(question, "[^A-Za-z0-9-]+")))
   toks <- unique(unlist(lapply(raw, function(t) strsplit(t, "-", fixed = TRUE)[[1]])))
   genes_all <- unique(genes_df$gene_symbol)
+  # Resolve non-canonical gene designations (HGNC alias/prev symbols) to the
+  # canonical symbol (e.g., MTABC3 -> ABCB6) so the Q&A matcher is permissive.
+  resolved <- resolve_gene_aliases(toks)
   # Match 1-2 character gene symbols FIRST (TF, AR, C3, KL, ...) so the length
   # filter below does not drop them. Longer tokens keep the original order
   # (length -> stopwords -> gene match) to preserve the stopword guard (e.g.,
   # "was" vs the WAS gene).
-  short_genes <- toks[nchar(toks) < 3 & toupper(toks) %in% toupper(genes_all)]
-  toks <- toks[nchar(toks) >= 3]
+  short_genes <- resolved[nchar(toks) < 3 & toupper(resolved) %in% toupper(genes_all)]
+  keep <- nchar(toks) >= 3
+  toks <- toks[keep]
+  resolved <- resolved[keep]
   stopwords <- c("THE", "AND", "FOR", "ARE", "WAS", "WERE", "WITH", "WHAT",
                  "WHICH", "GENE", "GENES", "FORM", "FORMS", "THAT", "THIS",
                  "THESE", "THOSE", "HOW", "WHY", "WHO", "WHOM", "YOU", "YOUR",
                  "FROM", "HAVE", "HAS", "ITS", "NOT", "RCD", "RCDOME")
-  toks <- toks[!toupper(toks) %in% stopwords]
-  matched_genes <- c(short_genes, toks[toupper(toks) %in% toupper(genes_all)])
+  keep <- !toupper(toks) %in% stopwords
+  toks <- toks[keep]
+  resolved <- resolved[keep]
+  matched_genes <- c(short_genes, resolved[toupper(resolved) %in% toupper(genes_all)])
 
   # 3) Fall back to the current entity when nothing matched
   if (length(matched_ents) == 0 && length(matched_genes) == 0) {
