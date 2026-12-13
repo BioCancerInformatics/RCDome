@@ -67,6 +67,7 @@ ui <- tagList(
   title = HTML(rcdome_span()),
   windowTitle = "RCDome",
   id    = "main_nav",
+  # ── Primary modules (always visible) ───────────────────────────────
 
   # ── Home = FRONT PAGE ─────────────────────────────────────────────────
   # The first tab in navbarPage() is selected by default on app launch.
@@ -106,24 +107,6 @@ ui <- tagList(
     )
   ),
 
-  # ── Operational Definitions ─────────────────────────────────────────
-  tabPanel(
-    title = "Operational Definitions",
-    div(class = "wrap",
-      style = "max-width: 1160px; margin: 0 auto; padding: 20px;",
-      mod_od_ui("od")
-    )
-  ),
-
-  # ── Compare Definitions ─────────────────────────────────────────
-  tabPanel(
-    title = "Compare Definitions",
-    div(class = "wrap",
-      style = "max-width: 1200px; margin: 0 auto; padding: 20px;",
-      mod_od_compare_ui("od_compare")
-    )
-  ),
-
   # ── RCD entities ───────────────────────────────────────────────────
   tabPanel(
     title = "RCD Entities",
@@ -142,24 +125,6 @@ ui <- tagList(
     )
   ),
 
-  # ── Discrepancy Radar ─────────────────────────────────────────────
-  tabPanel(
-    title = "Discrepancy Radar",
-    div(class = "wrap",
-      style = "max-width: 1200px; margin: 0 auto; padding: 20px;",
-      mod_discrepancy_ui("discrepancy")
-    )
-  ),
-
-  # ── Discovery Timeline ────────────────────────────────────────────
-  tabPanel(
-    title = "Discovery Timeline",
-    div(class = "wrap",
-      style = "max-width: 1200px; margin: 0 auto; padding: 20px;",
-      mod_timeline_ui("timeline")
-    )
-  ),
-
   tabPanel(
     title = HTML(paste0(rcdome_span(), " Board")),
     div(class = "wrap",
@@ -168,313 +133,354 @@ ui <- tagList(
     )
   ),
 
-  # ── Network ───────────────────────────────────────────────────────────
-  tabPanel(
-    title = "Network",
-    div(class = "wrap",
-      style = "max-width: 1200px; margin: 0 auto; padding: 20px;",
-      mod_network_ui("network")
-    )
-  ),
+  # ── All Modules (dropdown) ─────────────────────────────────────────
+  navbarMenu("☰ All Modules",
 
-  # ── 3D RCDome ────────────────────────────────────────────────────────
-  tabPanel(
-    title = HTML(paste0("3D ", rcdome_span())),
-    tags$iframe(
-      id = "dome3d_iframe",
-      src = "dome_3d.html?v=20261210c",
-      style = "width:100%; height:calc(100vh - 100px); border:none; display:block;",
-      scrolling = "no"
-    )
-  ),
-
-              # ── Multimedia ─────────────────────────────────────────────────────────
-  tabPanel(
-    title = "Multimedia",
-    div(
-      style = "background:#0b1020; min-height:calc(100vh - 100px); padding: 28px 20px;",
-      div(style = "max-width: 1200px; margin: 0 auto;",
-        tags$div(style = "margin-bottom:24px;",
-          tags$h1("Multimedia", style = "font-size:35px; margin:0; color:#ffffff;"),
-          tags$p("Video and audio presentations covering the core concepts and findings of RCDome.",
-                 style = "color:#a8a29e; margin:6px 0 0; font-size:15px;"),
-          tags$div(style = "background:#fff7ed; border:1px solid #fdba74; border-radius:8px; padding:10px 14px; margin-top:10px;",
-            tags$p(HTML("<strong style='color:#c2410c;'>AI-generated.</strong> The podcast, video, and infographic in this module were generated with Google NotebookLM from the V028 prompts documented in the GitHub repository."),
-              style = "color:#7c2d12; font-size:13px; margin:0; line-height:1.55;"),
-            tags$div(style = "margin-top:8px;",
-              tags$a("Podcast prompt", href = "media/prompts/RCDome_NotebookLM_45_Minute_Podcast_Prompt_V028.txt", download = NA, style = "color:#60a5fa; font-size:13.5px; margin-right:8px; margin-bottom:4px;"),
-              tags$a("Video prompt", href = "media/prompts/RCDome_NotebookLM_Video_Generation_Prompt_V028.txt", download = NA, style = "color:#60a5fa; font-size:13.5px; margin-right:8px; margin-bottom:4px;"),
-              tags$a("Producer notes", href = "media/prompts/RCDome_Producer_Notes_V028.txt", download = NA, style = "color:#60a5fa; font-size:13.5px; margin-bottom:4px;")
-            ))
-        ),
-        fluidRow(
-          column(6,
-            tags$div(style = "background:#131a2e; border:1px solid #1e293b; border-radius:12px; padding:20px; height:100%; display:flex; flex-direction:column;",
-              tags$div(style = "display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;",
-                tags$h4(style = "color:#60a5fa; margin:0;", HTML('🎧 <a href="https://doi.org/10.13140/RG.2.2.13175.25769" target="_blank" rel="noopener" style="color:#60a5fa; text-decoration:none;">Podcast</a>')),
-                actionButton("btn_audio_desc", "Description", icon = icon("info-circle"),
-                             class = "btn btn-sm", style = "color:#60a5fa; border:1px solid #60a5fa; background:transparent;")
-              ),
-              tags$h5("RCDome: AI Exposes Unproven Cell Death Genes", style = "color:#cbd5e1; margin:0 0 8px; font-weight:600;"),
-              tags$p(HTML("Emanuell Rodrigues de Souza &middot; Victor dos Santos Lopes &middot; Higor Almeida Cordeiro Nogueira &middot; Enrique Medina-Acosta"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px; line-height:1.5;"),
-              tags$p(HTML("December 2026 &middot; ResearchGate"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px;"),
-              tags$p(HTML('DOI: <a href="https://doi.org/10.13140/RG.2.2.13175.25769" target="_blank" rel="noopener" style="color:#60a5fa;">https://doi.org/10.13140/RG.2.2.13175.25769</a>'),
-                     style = "color:#a8a29e; margin:0 0 12px; font-size:12.5px;"),
-              tags$audio(controls = NA, style = "width:100%; outline:none;", tags$source(src = "media/002_Media_Potscat_AI_Exposes_Unproven_Cell_Death_Genes.m4a", type = "audio/mp4")),
-              tags$div(style = "margin-top:8px;",
-                tags$a("Download podcast (m4a)", href = "media/002_Media_Potscat_AI_Exposes_Unproven_Cell_Death_Genes.m4a", download = NA, style = "color:#60a5fa; font-size:12px;")
-              ),
-              tags$div(style = "margin-top:14px; border-top:1px solid #1e293b; padding-top:12px;",
-                tags$strong("How to Cite", style = "color:#e7e5e4; font-size:12.5px;"),
-                tags$p(id = "podcast_cite", HTML('Rodrigues de Souza E, dos Santos Lopes V, Almeida Cordeiro Nogueira H, Medina-Acosta E. (2026). RCDome: AI Exposes Unproven Cell Death Genes [Audio podcast]. ResearchGate. <a href="https://doi.org/10.13140/RG.2.2.13175.25769" target="_blank" rel="noopener" style="color:#60a5fa;">https://doi.org/10.13140/RG.2.2.13175.25769</a>'), style = "color:#cbd5e1; font-size:12px; line-height:1.5; margin:6px 0 8px;"),
-                tags$button("Copy Citation", onclick = "var t=document.getElementById('podcast_cite'); var txt=t.textContent; var done=function(){this.textContent='✓ Copied!'; setTimeout(function(){this.textContent='Copy Citation';}.bind(this),2000);}.bind(this); if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done)}else{var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();}",
-                            style = "background:#FF9800; color:#0b1020; border:none; border-radius:6px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;")
-              )
-            )
-          ),
-          column(6,
-            tags$div(style = "background:#131a2e; border:1px solid #1e293b; border-radius:12px; padding:20px; height:100%; display:flex; flex-direction:column;",
-              tags$div(style = "display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;",
-                tags$h4(style = "color:#f87171; margin:0;", HTML('🎬 <a href="https://doi.org/10.13140/RG.2.2.26597.03040" target="_blank" rel="noopener" style="color:#f87171; text-decoration:none;">Video</a> Presentation')),
-                actionButton("btn_video_desc", "Description", icon = icon("info-circle"),
-                             class = "btn btn-sm", style = "color:#f87171; border:1px solid #f87171; background:transparent;")
-              ),
-              tags$h5("RCDome: Beyond the Gene List — Decoding the Evidence Behind Regulated Cell Death", style = "color:#cbd5e1; margin:0 0 8px; font-weight:600;"),
-              tags$p(HTML("Emanuell Rodrigues de Souza &middot; Victor dos Santos Lopes &middot; Higor Almeida Cordeiro Nogueira &middot; Enrique Medina-Acosta"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px; line-height:1.5;"),
-              tags$p(HTML("December 2026 &middot; ResearchGate"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px;"),
-              tags$p(HTML('DOI: <a href="https://doi.org/10.13140/RG.2.2.26597.03040" target="_blank" rel="noopener" style="color:#f87171;">https://doi.org/10.13140/RG.2.2.26597.03040</a>'),
-                     style = "color:#a8a29e; margin:0 0 12px; font-size:12.5px;"),
-              tags$video(controls = NA, style = "width:100%; border-radius:8px;", tags$source(src = "media/001_Media_Video_RCDome_Beyond_Gene_Lists.mp4", type = "video/mp4")),
-              tags$div(style = "margin-top:8px;",
-                tags$a("Download video (mp4)", href = "media/001_Media_Video_RCDome_Beyond_Gene_Lists.mp4", download = NA, style = "color:#60a5fa; font-size:12px;")
-              ),
-              tags$div(style = "margin-top:14px; border-top:1px solid #1e293b; padding-top:12px;",
-                tags$strong("How to Cite", style = "color:#e7e5e4; font-size:12.5px;"),
-                tags$p(id = "video_cite", HTML('Rodrigues de Souza E, dos Santos Lopes V, Almeida Cordeiro Nogueira H, Medina-Acosta E. (2026). RCDome: Beyond Gene Lists [Scientific video]. ResearchGate. <a href="https://doi.org/10.13140/RG.2.2.26597.03040" target="_blank" rel="noopener" style="color:#f87171;">https://doi.org/10.13140/RG.2.2.26597.03040</a>'), style = "color:#cbd5e1; font-size:12px; line-height:1.5; margin:6px 0 8px;"),
-                tags$button("Copy Citation", onclick = "var t=document.getElementById('video_cite'); var txt=t.textContent; var done=function(){this.textContent='✓ Copied!'; setTimeout(function(){this.textContent='Copy Citation';}.bind(this),2000);}.bind(this); if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done)}else{var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();}",
-                            style = "background:#FF9800; color:#0b1020; border:none; border-radius:6px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;")
-              )
-            )
-          )
-        )
+    # ── Operational Definitions ─────────────────────────────────────────
+    tabPanel(
+      title = "Operational Definitions",
+      div(class = "wrap",
+        style = "max-width: 1160px; margin: 0 auto; padding: 20px;",
+        mod_od_ui("od")
       )
-    )
-  ),
-# ── Evidence ─────────────────────────────────────────────────────────────
-  # ── RCDchat ───────────────────────────────────────────────────────────
-  # ── Infographics ─────────────────────────────────────────────────────────
-  tabPanel(
-    title = "Infographics",
-    div(
-      style = "background:#0b1020; min-height:calc(100vh - 100px); padding: 28px 20px;",
-      div(style = "max-width: 1400px; margin: 0 auto;",
-        tags$div(style = "display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;",
-          tags$div(
-            tags$h1("Infographics", style = "font-size:35px; margin:0; color:#ffffff;"),
-            tags$p("Regulated Cell Death Evidence Landscape — the 22-rule evidence-first atlas behind the RCDome scientific podcast.",
+    ),
+
+    # ── Compare Definitions ─────────────────────────────────────────
+    tabPanel(
+      title = "Compare Definitions",
+      div(class = "wrap",
+        style = "max-width: 1200px; margin: 0 auto; padding: 20px;",
+        mod_od_compare_ui("od_compare")
+      )
+    ),
+
+    # ── Discrepancy Radar ─────────────────────────────────────────────
+    tabPanel(
+      title = "Discrepancy Radar",
+      div(class = "wrap",
+        style = "max-width: 1200px; margin: 0 auto; padding: 20px;",
+        mod_discrepancy_ui("discrepancy")
+      )
+    ),
+
+    # ── Discovery Timeline ────────────────────────────────────────────
+    tabPanel(
+      title = "Discovery Timeline",
+      div(class = "wrap",
+        style = "max-width: 1200px; margin: 0 auto; padding: 20px;",
+        mod_timeline_ui("timeline")
+      )
+    ),
+
+    # ── Network ───────────────────────────────────────────────────────────
+    tabPanel(
+      title = "Network",
+      div(class = "wrap",
+        style = "max-width: 1200px; margin: 0 auto; padding: 20px;",
+        mod_network_ui("network")
+      )
+    ),
+
+    # ── 3D RCDome ────────────────────────────────────────────────────────
+    tabPanel(
+      title = HTML(paste0("3D ", rcdome_span())),
+      tags$iframe(
+        id = "dome3d_iframe",
+        src = "dome_3d.html?v=20261210c",
+        style = "width:100%; height:calc(100vh - 100px); border:none; display:block;",
+        scrolling = "no"
+      )
+    ),
+
+                # ── Multimedia ─────────────────────────────────────────────────────────
+    tabPanel(
+      title = "Multimedia",
+      div(
+        style = "background:#0b1020; min-height:calc(100vh - 100px); padding: 28px 20px;",
+        div(style = "max-width: 1200px; margin: 0 auto;",
+          tags$div(style = "margin-bottom:24px;",
+            tags$h1("Multimedia", style = "font-size:35px; margin:0; color:#ffffff;"),
+            tags$p("Video and audio presentations covering the core concepts and findings of RCDome.",
                    style = "color:#a8a29e; margin:6px 0 0; font-size:15px;"),
             tags$div(style = "background:#fff7ed; border:1px solid #fdba74; border-radius:8px; padding:10px 14px; margin-top:10px;",
-              tags$p(HTML("<strong style='color:#c2410c;'>AI-generated.</strong> This infographic was generated with Google NotebookLM from the V028 prompts documented in the GitHub repository."),
+              tags$p(HTML("<strong style='color:#c2410c;'>AI-generated.</strong> The podcast, video, and infographic in this module were generated with Google NotebookLM from the V028 prompts documented in the GitHub repository."),
                 style = "color:#7c2d12; font-size:13px; margin:0; line-height:1.55;"),
               tags$div(style = "margin-top:8px;",
                 tags$a("Podcast prompt", href = "media/prompts/RCDome_NotebookLM_45_Minute_Podcast_Prompt_V028.txt", download = NA, style = "color:#60a5fa; font-size:13.5px; margin-right:8px; margin-bottom:4px;"),
                 tags$a("Video prompt", href = "media/prompts/RCDome_NotebookLM_Video_Generation_Prompt_V028.txt", download = NA, style = "color:#60a5fa; font-size:13.5px; margin-right:8px; margin-bottom:4px;"),
-                tags$a("Producer notes", href = "media/prompts/RCDome_Producer_Notes_V028.txt", download = NA, style = "color:#60a5fa; font-size:13.5px; margin-right:8px; margin-bottom:4px;"),
-                tags$a("Exact Values Guide", href = "media/prompts/V028_Exact_Values_Guide.txt", download = NA, style = "color:#60a5fa; font-size:13.5px; margin-bottom:4px;")
+                tags$a("Producer notes", href = "media/prompts/RCDome_Producer_Notes_V028.txt", download = NA, style = "color:#60a5fa; font-size:13.5px; margin-bottom:4px;")
               ))
           ),
-          tags$button("⛶ Full screen",
-            onclick = "var el = document.getElementById('infograph_img'); if (el.requestFullscreen) { el.requestFullscreen(); } else if (el.webkitRequestFullscreen) { el.webkitRequestFullscreen(); } else if (el.msRequestFullscreen) { el.msRequestFullscreen(); }",
-            style = "background:#FF9800; color:#0b1020; border:none; border-radius:8px; padding:8px 18px; font-size:14px; font-weight:700; cursor:pointer;")
-        ),
-        tags$div(style = "background:#131a2e; border:1px solid #1e293b; border-radius:12px; padding:20px;",
-          tags$img(id = "infograph_img", src = "infographics/003_Infograph_RCDome_V028_Evidence_Landscape.png",
-                   alt = "Regulated Cell Death Evidence Landscape infographic",
-                   style = "width:100%; height:auto; display:block; border-radius:8px;"),
-          tags$div(style = "margin-top:12px;",
-            tags$a("Download infographic (PNG)", href = "infographics/003_Infograph_RCDome_V028_Evidence_Landscape.png", download = NA,
-                   style = "display:inline-block; background:#0b1020; color:#fff; border:none; border-radius:8px; padding:8px 18px; font-size:14px; font-weight:700; text-decoration:none; cursor:pointer;")
+          fluidRow(
+            column(6,
+              tags$div(style = "background:#131a2e; border:1px solid #1e293b; border-radius:12px; padding:20px; height:100%; display:flex; flex-direction:column;",
+                tags$div(style = "display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;",
+                  tags$h4(style = "color:#60a5fa; margin:0;", HTML('🎧 <a href="https://doi.org/10.13140/RG.2.2.13175.25769" target="_blank" rel="noopener" style="color:#60a5fa; text-decoration:none;">Podcast</a>')),
+                  actionButton("btn_audio_desc", "Description", icon = icon("info-circle"),
+                               class = "btn btn-sm", style = "color:#60a5fa; border:1px solid #60a5fa; background:transparent;")
+                ),
+                tags$h5("RCDome: AI Exposes Unproven Cell Death Genes", style = "color:#cbd5e1; margin:0 0 8px; font-weight:600;"),
+                tags$p(HTML("Emanuell Rodrigues de Souza &middot; Victor dos Santos Lopes &middot; Higor Almeida Cordeiro Nogueira &middot; Enrique Medina-Acosta"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px; line-height:1.5;"),
+                tags$p(HTML("December 2026 &middot; ResearchGate"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px;"),
+                tags$p(HTML('DOI: <a href="https://doi.org/10.13140/RG.2.2.13175.25769" target="_blank" rel="noopener" style="color:#60a5fa;">https://doi.org/10.13140/RG.2.2.13175.25769</a>'),
+                       style = "color:#a8a29e; margin:0 0 12px; font-size:12.5px;"),
+                tags$audio(controls = NA, style = "width:100%; outline:none;", tags$source(src = "media/002_Media_Potscat_AI_Exposes_Unproven_Cell_Death_Genes.m4a", type = "audio/mp4")),
+                tags$div(style = "margin-top:8px;",
+                  tags$a("Download podcast (m4a)", href = "media/002_Media_Potscat_AI_Exposes_Unproven_Cell_Death_Genes.m4a", download = NA, style = "color:#60a5fa; font-size:12px;")
+                ),
+                tags$div(style = "margin-top:14px; border-top:1px solid #1e293b; padding-top:12px;",
+                  tags$strong("How to Cite", style = "color:#e7e5e4; font-size:12.5px;"),
+                  tags$p(id = "podcast_cite", HTML('Rodrigues de Souza E, dos Santos Lopes V, Almeida Cordeiro Nogueira H, Medina-Acosta E. (2026). RCDome: AI Exposes Unproven Cell Death Genes [Audio podcast]. ResearchGate. <a href="https://doi.org/10.13140/RG.2.2.13175.25769" target="_blank" rel="noopener" style="color:#60a5fa;">https://doi.org/10.13140/RG.2.2.13175.25769</a>'), style = "color:#cbd5e1; font-size:12px; line-height:1.5; margin:6px 0 8px;"),
+                  tags$button("Copy Citation", onclick = "var t=document.getElementById('podcast_cite'); var txt=t.textContent; var done=function(){this.textContent='✓ Copied!'; setTimeout(function(){this.textContent='Copy Citation';}.bind(this),2000);}.bind(this); if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done)}else{var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();}",
+                              style = "background:#FF9800; color:#0b1020; border:none; border-radius:6px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;")
+                )
+              )
+            ),
+            column(6,
+              tags$div(style = "background:#131a2e; border:1px solid #1e293b; border-radius:12px; padding:20px; height:100%; display:flex; flex-direction:column;",
+                tags$div(style = "display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;",
+                  tags$h4(style = "color:#f87171; margin:0;", HTML('🎬 <a href="https://doi.org/10.13140/RG.2.2.26597.03040" target="_blank" rel="noopener" style="color:#f87171; text-decoration:none;">Video</a> Presentation')),
+                  actionButton("btn_video_desc", "Description", icon = icon("info-circle"),
+                               class = "btn btn-sm", style = "color:#f87171; border:1px solid #f87171; background:transparent;")
+                ),
+                tags$h5("RCDome: Beyond the Gene List — Decoding the Evidence Behind Regulated Cell Death", style = "color:#cbd5e1; margin:0 0 8px; font-weight:600;"),
+                tags$p(HTML("Emanuell Rodrigues de Souza &middot; Victor dos Santos Lopes &middot; Higor Almeida Cordeiro Nogueira &middot; Enrique Medina-Acosta"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px; line-height:1.5;"),
+                tags$p(HTML("December 2026 &middot; ResearchGate"), style = "color:#a8a29e; margin:0 0 4px; font-size:12.5px;"),
+                tags$p(HTML('DOI: <a href="https://doi.org/10.13140/RG.2.2.26597.03040" target="_blank" rel="noopener" style="color:#f87171;">https://doi.org/10.13140/RG.2.2.26597.03040</a>'),
+                       style = "color:#a8a29e; margin:0 0 12px; font-size:12.5px;"),
+                tags$video(controls = NA, style = "width:100%; border-radius:8px;", tags$source(src = "media/001_Media_Video_RCDome_Beyond_Gene_Lists.mp4", type = "video/mp4")),
+                tags$div(style = "margin-top:8px;",
+                  tags$a("Download video (mp4)", href = "media/001_Media_Video_RCDome_Beyond_Gene_Lists.mp4", download = NA, style = "color:#60a5fa; font-size:12px;")
+                ),
+                tags$div(style = "margin-top:14px; border-top:1px solid #1e293b; padding-top:12px;",
+                  tags$strong("How to Cite", style = "color:#e7e5e4; font-size:12.5px;"),
+                  tags$p(id = "video_cite", HTML('Rodrigues de Souza E, dos Santos Lopes V, Almeida Cordeiro Nogueira H, Medina-Acosta E. (2026). RCDome: Beyond Gene Lists [Scientific video]. ResearchGate. <a href="https://doi.org/10.13140/RG.2.2.26597.03040" target="_blank" rel="noopener" style="color:#f87171;">https://doi.org/10.13140/RG.2.2.26597.03040</a>'), style = "color:#cbd5e1; font-size:12px; line-height:1.5; margin:6px 0 8px;"),
+                  tags$button("Copy Citation", onclick = "var t=document.getElementById('video_cite'); var txt=t.textContent; var done=function(){this.textContent='✓ Copied!'; setTimeout(function(){this.textContent='Copy Citation';}.bind(this),2000);}.bind(this); if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done)}else{var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();}",
+                              style = "background:#FF9800; color:#0b1020; border:none; border-radius:6px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;")
+                )
+              )
+            )
           )
         )
       )
-    )
-  ),
-
-  # ── Data & Downloads ──────────────────────────────────────────────────
-  tabPanel(
-    title = "Data & Downloads",
-    mod_downloads_ui("downloads")
-  ),
-
-  # ── Cite RCDome ─────────────────────────────────────────────────────────
-  tabPanel(
-    title = HTML(paste0("Cite ", rcdome_span())),
-    div(class = "wrap", style = "max-width: 1100px; margin: 0 auto; padding: 20px;",
-      tags$div(style = "background:#0b1020; color:#e7e5e4; border-radius:12px; padding:28px 26px; margin-bottom:24px;",
-        tags$h1(HTML(paste0("Cite ", rcdome_span())), style = "font-size:35px; margin:0;"),
-        tags$p("Bibliographic references for the RCDome manuscript, software, and dataset.",
-               style = "color:#d6d3d1; margin:6px 0 0; font-size:15px;")
-      ),
-      tags$div(style = "background:#ffffff; border:1px solid #e7e5e4; border-radius:12px; padding:22px 24px; margin-bottom:24px;",
-        tags$h3("Manuscript", style = "margin-top:0;"),
-        tags$p(HTML(paste0("Preprint — ", CITATION$journal, ". doi: ",
-          '<a href="https://doi.org/', CITATION$doi, '" target="_blank" rel="noopener">', CITATION$doi, '</a>')),
-          style = "color:#c2410c; font-weight:600; font-size:15px; margin-bottom:10px;"),
-        tags$div(id = "cite_text", HTML(CITATION_HTML),
-                 style = "width:100%; padding:14px; border:1px solid #e7e5e4; border-radius:8px; font-size:18px; line-height:1.6; font-family:inherit; background:#f5f5f4; word-wrap:break-word;"),
-        tags$button(id = "cite_copy_btn", "Copy Citation",
-                    onclick = "var t=document.getElementById('cite_text').textContent.trim(); var done=function(){document.getElementById('cite_copy_btn').textContent='✓ Copied!'; setTimeout(function(){document.getElementById('cite_copy_btn').textContent='Copy Citation';},2000);}; if(navigator.clipboard){navigator.clipboard.writeText(t).then(done)}else{var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();}",
-                    style = "margin-top:10px; background:#FF9800; color:#0b1020; border:none; border-radius:8px; padding:8px 16px; font-size:14px; font-weight:700; cursor:pointer;"),
-        tags$div(style = "margin-top:16px;",
-          downloadButton("dl_bibtex", "BibTeX", class = "btn btn-sm", style = "margin-right:8px;"),
-          downloadButton("dl_ris", "RIS", class = "btn btn-sm", style = "margin-right:8px;"),
-          downloadButton("dl_endnote", "EndNote", class = "btn btn-sm")
-        ),
-        tags$div(style = "margin-top:18px;",
-          tags$a(href = CITATION$article_url, target = "_blank", rel = "noopener", title = "Open the preprint on bioRxiv",
-            tags$img(src = "cite/qr_code.png", alt = "QR code to the RCDome preprint",
-                     style = "width:130px; height:auto; border:1px solid #e7e5e4; border-radius:8px; display:block;")),
-          tags$p(style = "font-size:13px; color:#57534e; margin-top:8px;",
-            "Scan to open the preprint — ",
-            tags$a(href = CITATION$article_url, target = "_blank", rel = "noopener", "bioRxiv", style = "color:#c2410c; font-weight:600;")),
-          tags$p(style = "font-size:13px; color:#57534e; margin-top:8px;",
-            "Software (repository): RCDome source code. Zenodo DOI (v2.0): ",
-            tags$a(href = paste0("https://doi.org/", CITATION$zenodo_doi), target = "_blank", rel = "noopener", CITATION$zenodo_doi, style = "color:#c2410c;"),
-            " · Concept DOI (all versions): ",
-            tags$a(href = paste0("https://doi.org/", CITATION$zenodo_concept_doi), target = "_blank", rel = "noopener", CITATION$zenodo_concept_doi, style = "color:#c2410c;"))
+    ),
+  # ── Evidence ─────────────────────────────────────────────────────────────
+    # ── RCDchat ───────────────────────────────────────────────────────────
+    # ── Infographics ─────────────────────────────────────────────────────────
+    tabPanel(
+      title = "Infographics",
+      div(
+        style = "background:#0b1020; min-height:calc(100vh - 100px); padding: 28px 20px;",
+        div(style = "max-width: 1400px; margin: 0 auto;",
+          tags$div(style = "display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;",
+            tags$div(
+              tags$h1("Infographics", style = "font-size:35px; margin:0; color:#ffffff;"),
+              tags$p("Regulated Cell Death Evidence Landscape — the 22-rule evidence-first atlas behind the RCDome scientific podcast.",
+                     style = "color:#a8a29e; margin:6px 0 0; font-size:15px;"),
+              tags$div(style = "background:#fff7ed; border:1px solid #fdba74; border-radius:8px; padding:10px 14px; margin-top:10px;",
+                tags$p(HTML("<strong style='color:#c2410c;'>AI-generated.</strong> This infographic was generated with Google NotebookLM from the V028 prompts documented in the GitHub repository."),
+                  style = "color:#7c2d12; font-size:13px; margin:0; line-height:1.55;"),
+                tags$div(style = "margin-top:8px;",
+                  tags$a("Podcast prompt", href = "media/prompts/RCDome_NotebookLM_45_Minute_Podcast_Prompt_V028.txt", download = NA, style = "color:#60a5fa; font-size:13.5px; margin-right:8px; margin-bottom:4px;"),
+                  tags$a("Video prompt", href = "media/prompts/RCDome_NotebookLM_Video_Generation_Prompt_V028.txt", download = NA, style = "color:#60a5fa; font-size:13.5px; margin-right:8px; margin-bottom:4px;"),
+                  tags$a("Producer notes", href = "media/prompts/RCDome_Producer_Notes_V028.txt", download = NA, style = "color:#60a5fa; font-size:13.5px; margin-right:8px; margin-bottom:4px;"),
+                  tags$a("Exact Values Guide", href = "media/prompts/V028_Exact_Values_Guide.txt", download = NA, style = "color:#60a5fa; font-size:13.5px; margin-bottom:4px;")
+                ))
+            ),
+            tags$button("⛶ Full screen",
+              onclick = "var el = document.getElementById('infograph_img'); if (el.requestFullscreen) { el.requestFullscreen(); } else if (el.webkitRequestFullscreen) { el.webkitRequestFullscreen(); } else if (el.msRequestFullscreen) { el.msRequestFullscreen(); }",
+              style = "background:#FF9800; color:#0b1020; border:none; border-radius:8px; padding:8px 18px; font-size:14px; font-weight:700; cursor:pointer;")
+          ),
+          tags$div(style = "background:#131a2e; border:1px solid #1e293b; border-radius:12px; padding:20px;",
+            tags$img(id = "infograph_img", src = "infographics/003_Infograph_RCDome_V028_Evidence_Landscape.png",
+                     alt = "Regulated Cell Death Evidence Landscape infographic",
+                     style = "width:100%; height:auto; display:block; border-radius:8px;"),
+            tags$div(style = "margin-top:12px;",
+              tags$a("Download infographic (PNG)", href = "infographics/003_Infograph_RCDome_V028_Evidence_Landscape.png", download = NA,
+                     style = "display:inline-block; background:#0b1020; color:#fff; border:none; border-radius:8px; padding:8px 18px; font-size:14px; font-weight:700; text-decoration:none; cursor:pointer;")
+            )
+          )
         )
-      ),
-      tags$div(style = "background:#ffffff; border:1px solid #e7e5e4; border-radius:12px; padding:22px 24px;",
-        tags$h3("Software & Data", style = "margin-top:0;"),
-        tags$ul(style = "font-size:16px; line-height:1.8;",
-          tags$li(tags$strong("RCDome website: "), tags$a(href = CITATION$website, target = "_blank", rel = "noopener", CITATION$website)),
-          tags$li(tags$strong("GitHub repository: "), tags$a(href = CITATION$github, target = "_blank", rel = "noopener", CITATION$github)),
-          tags$li(tags$strong("Zenodo DOI (v2.0): "), tags$a(href = paste0("https://doi.org/", CITATION$zenodo_doi), target = "_blank", rel = "noopener", CITATION$zenodo_doi)),
-          tags$li(tags$strong("Concept DOI (all versions): "), tags$a(href = paste0("https://doi.org/", CITATION$zenodo_concept_doi), target = "_blank", rel = "noopener", CITATION$zenodo_concept_doi)),
-          tags$li(tags$strong("Dataset: "), CITATION$dataset)
+      )
+    ),
+
+    # ── Data & Downloads ──────────────────────────────────────────────────
+    tabPanel(
+      title = "Data & Downloads",
+      mod_downloads_ui("downloads")
+    ),
+
+    # ── Cite RCDome ─────────────────────────────────────────────────────────
+    tabPanel(
+      title = HTML(paste0("Cite ", rcdome_span())),
+      div(class = "wrap", style = "max-width: 1100px; margin: 0 auto; padding: 20px;",
+        tags$div(style = "background:#0b1020; color:#e7e5e4; border-radius:12px; padding:28px 26px; margin-bottom:24px;",
+          tags$h1(HTML(paste0("Cite ", rcdome_span())), style = "font-size:35px; margin:0;"),
+          tags$p("Bibliographic references for the RCDome manuscript, software, and dataset.",
+                 style = "color:#d6d3d1; margin:6px 0 0; font-size:15px;")
         ),
-        tags$p("The GitHub repository is a software resource, not a formally published or DOI-registered citation.",
-               style = "color:#57534e; font-size:13px; margin-top:12px;")
+        tags$div(style = "background:#ffffff; border:1px solid #e7e5e4; border-radius:12px; padding:22px 24px; margin-bottom:24px;",
+          tags$h3("Manuscript", style = "margin-top:0;"),
+          tags$p(HTML(paste0("Preprint — ", CITATION$journal, ". doi: ",
+            '<a href="https://doi.org/', CITATION$doi, '" target="_blank" rel="noopener">', CITATION$doi, '</a>')),
+            style = "color:#c2410c; font-weight:600; font-size:15px; margin-bottom:10px;"),
+          tags$div(id = "cite_text", HTML(CITATION_HTML),
+                   style = "width:100%; padding:14px; border:1px solid #e7e5e4; border-radius:8px; font-size:18px; line-height:1.6; font-family:inherit; background:#f5f5f4; word-wrap:break-word;"),
+          tags$button(id = "cite_copy_btn", "Copy Citation",
+                      onclick = "var t=document.getElementById('cite_text').textContent.trim(); var done=function(){document.getElementById('cite_copy_btn').textContent='✓ Copied!'; setTimeout(function(){document.getElementById('cite_copy_btn').textContent='Copy Citation';},2000);}; if(navigator.clipboard){navigator.clipboard.writeText(t).then(done)}else{var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();}",
+                      style = "margin-top:10px; background:#FF9800; color:#0b1020; border:none; border-radius:8px; padding:8px 16px; font-size:14px; font-weight:700; cursor:pointer;"),
+          tags$div(style = "margin-top:16px;",
+            downloadButton("dl_bibtex", "BibTeX", class = "btn btn-sm", style = "margin-right:8px;"),
+            downloadButton("dl_ris", "RIS", class = "btn btn-sm", style = "margin-right:8px;"),
+            downloadButton("dl_endnote", "EndNote", class = "btn btn-sm")
+          ),
+          tags$div(style = "margin-top:18px;",
+            tags$a(href = CITATION$article_url, target = "_blank", rel = "noopener", title = "Open the preprint on bioRxiv",
+              tags$img(src = "cite/qr_code.png", alt = "QR code to the RCDome preprint",
+                       style = "width:130px; height:auto; border:1px solid #e7e5e4; border-radius:8px; display:block;")),
+            tags$p(style = "font-size:13px; color:#57534e; margin-top:8px;",
+              "Scan to open the preprint — ",
+              tags$a(href = CITATION$article_url, target = "_blank", rel = "noopener", "bioRxiv", style = "color:#c2410c; font-weight:600;")),
+            tags$p(style = "font-size:13px; color:#57534e; margin-top:8px;",
+              "Software (repository): RCDome source code. Zenodo DOI (v2.0): ",
+              tags$a(href = paste0("https://doi.org/", CITATION$zenodo_doi), target = "_blank", rel = "noopener", CITATION$zenodo_doi, style = "color:#c2410c;"),
+              " · Concept DOI (all versions): ",
+              tags$a(href = paste0("https://doi.org/", CITATION$zenodo_concept_doi), target = "_blank", rel = "noopener", CITATION$zenodo_concept_doi, style = "color:#c2410c;"))
+          )
+        ),
+        tags$div(style = "background:#ffffff; border:1px solid #e7e5e4; border-radius:12px; padding:22px 24px;",
+          tags$h3("Software & Data", style = "margin-top:0;"),
+          tags$ul(style = "font-size:16px; line-height:1.8;",
+            tags$li(tags$strong("RCDome website: "), tags$a(href = CITATION$website, target = "_blank", rel = "noopener", CITATION$website)),
+            tags$li(tags$strong("GitHub repository: "), tags$a(href = CITATION$github, target = "_blank", rel = "noopener", CITATION$github)),
+            tags$li(tags$strong("Zenodo DOI (v2.0): "), tags$a(href = paste0("https://doi.org/", CITATION$zenodo_doi), target = "_blank", rel = "noopener", CITATION$zenodo_doi)),
+            tags$li(tags$strong("Concept DOI (all versions): "), tags$a(href = paste0("https://doi.org/", CITATION$zenodo_concept_doi), target = "_blank", rel = "noopener", CITATION$zenodo_concept_doi)),
+            tags$li(tags$strong("Dataset: "), CITATION$dataset)
+          ),
+          tags$p("The GitHub repository is a software resource, not a formally published or DOI-registered citation.",
+                 style = "color:#57534e; font-size:13px; margin-top:12px;")
+        )
+      )
+    ),
+
+    # ── About ─────────────────────────────────────────────────────────────
+    tabPanel(
+      title = "About",
+      div(class = "wrap", style = "max-width: 1100px; margin: 0 auto; padding: 20px;",
+        tags$div(style = "background:#0b1020; color:#e7e5e4; border-radius:12px; padding:28px 26px; margin-bottom:24px;",
+          tags$h1("About", style = "font-size:35px; margin:0;"),
+          tags$p(HTML(paste0("The ", rcdome_span(), " Atlas — a multi-database human gene atlas of regulated cell death.")),
+                 style = "color:#d6d3d1; margin:6px 0 0; font-size:15px;"),
+          tags$button("Replay tour",
+            onclick = "localStorage.removeItem('rcdome_tour_seen'); Shiny.setInputValue('tour-first_visit', Math.random(), {priority:'event'});",
+            style = "margin-top:14px; background:#FF9800; color:#0b1020; border:none; border-radius:8px; padding:6px 16px; font-size:13px; font-weight:700; cursor:pointer;")
+        ),
+        h3(HTML(paste0("Who built ", rcdome_span()))),
+        uiOutput("dev_cards"),
+
+        h3("Releases", style = "margin-top: 44px;"),
+        div(style = "position:relative; margin:18px 0 10px; padding-left:28px; border-left:2px solid #d6d3d1;",
+          # v2.0 (current)
+          div(style = "position:relative; margin-bottom:22px;",
+            span(style = "position:absolute; left:-35px; top:3px; width:12px; height:12px; border-radius:50%; background:#FF9800; border:2px solid #0b1020;"),
+            div(
+              span("v2.0", style = "display:inline-block; background:#FF9800; color:#0b1020; font-weight:700; font-size:12px; border-radius:6px; padding:2px 10px;"),
+              span("December 05, 2026", style = "color:#78716c; font-size:12.5px; margin-left:10px;"),
+              span("Current", style = "display:inline-block; background:#dcfce7; color:#166534; font-weight:600; font-size:11px; border-radius:6px; padding:2px 8px; margin-left:8px;")
+            ),
+            div(HTML(paste0(
+              "FAI Round 1 revision — twenty-two-rule evidence-first framework (139 executors, 3,352 regulators, 76 markers). Zenodo DOI ",
+              '<a href="https://doi.org/10.5281/zenodo.25048951" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.25048951</a>',
+              " · Concept DOI ",
+              '<a href="https://doi.org/10.5281/zenodo.24090833" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.24090833</a>',
+              "."
+            )), style = "margin-top:5px; font-size:13.5px; color:#44403c;")
+          ),
+          # v1.1
+          div(style = "position:relative; margin-bottom:22px;",
+            span(style = "position:absolute; left:-35px; top:3px; width:12px; height:12px; border-radius:50%; background:#d6d3d1; border:2px solid #0b1020;"),
+            div(
+              span("v1.1", style = "display:inline-block; background:#e7e5e4; color:#44403c; font-weight:700; font-size:12px; border-radius:6px; padding:2px 10px;"),
+              span("November 09, 2026", style = "color:#78716c; font-size:12.5px; margin-left:10px;")
+            ),
+            div("Preprint update — ten-rule evidence-first classification.", style = "margin-top:5px; font-size:13.5px; color:#44403c;")
+          ),
+          # v1.0
+          div(style = "position:relative;",
+            span(style = "position:absolute; left:-35px; top:3px; width:12px; height:12px; border-radius:50%; background:#d6d3d1; border:2px solid #0b1020;"),
+            div(
+              span("v1.0", style = "display:inline-block; background:#e7e5e4; color:#44403c; font-weight:700; font-size:12px; border-radius:6px; padding:2px 10px;"),
+              span("October 30, 2026", style = "color:#78716c; font-size:12.5px; margin-left:10px;")
+            ),
+            div(HTML(paste0(
+              "Initial preprint. bioRxiv DOI ",
+              '<a href="https://www.biorxiv.org/content/10.64898/2026.10.29.761548v1" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.64898/2026.10.29.761548</a>',
+              " · Zenodo DOI ",
+              '<a href="https://doi.org/10.5281/zenodo.24090833" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.24090833</a>',
+              "."
+            )), style = "margin-top:5px; font-size:13.5px; color:#44403c;")
+          )
+        ),
+        h3("🐞 Bug reports & contact", style = "margin-top: 44px;"),
+        p(HTML(paste0(
+          '<a href="', CITATION$github, '/issues" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">Open an issue</a>',
+          ', or contact Enrique Medina-Acosta — ',
+          '<a href="mailto:quique@uenf.br" style="color:#1d4ed8; text-decoration:none;">quique@uenf.br</a>'
+        )), style = "color:#44403c; font-size:14px; margin-top:12px;"),
+
+        h3("Related platforms", style = "margin-top: 56px;"),
+        p(class = "lede", "Other tools from LBTGenomica/UENF"),
+        div(class = "see-also",
+          a(href = "https://cancerrcdshiny.shinyapps.io/cancerrcdshiny/", target = "_blank", rel = "noopener",
+            img(src = "see_also/CancerRCDShiny.png", class = "sa-logo", alt = "CancerRCDShiny logo"),
+            span(class = "sa-text",
+              span(class = "sa-name", "CancerRCDShiny"),
+              span(class = "sa-url", "cancerrcdshiny.shinyapps.io"))),
+          a(href = "https://oncometabolismgps.be/", target = "_blank", rel = "noopener",
+            img(src = "see_also/Cancer_metabolism_GPS.png", class = "sa-logo", alt = "OncometabolismGPS logo"),
+            span(class = "sa-text",
+              span(class = "sa-name", "OncometabolismGPS"),
+              span(class = "sa-url", "oncometabolismgps.be"))),
+          a(href = "https://sigpolytope.shinyapps.io/geometricatlas/", target = "_blank", rel = "noopener",
+            img(src = "see_also/sigpolytope.svg", class = "sa-logo", alt = "SigPolytope logo"),
+            span(class = "sa-text",
+              span(class = "sa-name", "SigPolytope"),
+              span(class = "sa-url", "sigpolytope.shinyapps.io/geometricatlas"))),
+          a(href = "https://lbtgenomica.uenf.br/cancerrcdpredictor/", target = "_blank", rel = "noopener",
+            img(src = "see_also/CancerRCDPredictor.png", class = "sa-logo", alt = "CancerRCDPredictor logo"),
+            span(class = "sa-text",
+              span(class = "sa-name", "CancerRCDPredictor"),
+              span(class = "sa-url", "lbtgenomica.uenf.br")))
+        ),
+
+        h3("Data provenance", style = "margin-top: 56px;"),
+        p(class = "lede", "Where each gene–RCD association comes from"),
+        uiOutput("data_sources")
+      )
+    ),
+
+    # ── Contact ─────────────────────────────────────────────────────────────
+    tabPanel(
+      title = "Contact",
+      div(class = "wrap", style = "max-width: 1100px; margin: 0 auto; padding: 20px;",
+        tags$div(style = "background:#0b1020; color:#e7e5e4; border-radius:12px; padding:28px 26px; margin-bottom:24px;",
+          tags$h1("Contact", style = "font-size:35px; margin:0;"),
+          tags$p("Send feedback, report a bug, or ask a question. Messages go to the RCDome developers.",
+                 style = "color:#d6d3d1; margin:6px 0 0; font-size:15px;")
+        ),
+        tags$div(style = "background:#ffffff; border:1px solid #e7e5e4; border-radius:12px; padding:22px 24px; max-width:640px;",
+          textInput("contact_name", "Your name:", placeholder = "e.g. John Doe"),
+          textInput("contact_email", "Your email:", placeholder = "e.g. john@example.com"),
+          textInput("contact_email_confirm", "Confirm your email:", placeholder = "e.g. john@example.com"),
+          checkboxInput("contact_reply", "I'd like a reply", value = FALSE),
+          textAreaInput("contact_msg", "Your message:", rows = 6,
+                        placeholder = "Write your feedback, bug report, or suggestion here..."),
+          actionButton("contact_send", "Send message", class = "search-evidence-btn")
+        )
       )
     )
   ),
-
-  # ── About ─────────────────────────────────────────────────────────────
-  tabPanel(
-    title = "About",
-    div(class = "wrap", style = "max-width: 1100px; margin: 0 auto; padding: 20px;",
-      tags$div(style = "background:#0b1020; color:#e7e5e4; border-radius:12px; padding:28px 26px; margin-bottom:24px;",
-        tags$h1("About", style = "font-size:35px; margin:0;"),
-        tags$p(HTML(paste0("The ", rcdome_span(), " Atlas — a multi-database human gene atlas of regulated cell death.")),
-               style = "color:#d6d3d1; margin:6px 0 0; font-size:15px;"),
-        tags$button("Replay tour",
-          onclick = "localStorage.removeItem('rcdome_tour_seen'); Shiny.setInputValue('tour-first_visit', Math.random(), {priority:'event'});",
-          style = "margin-top:14px; background:#FF9800; color:#0b1020; border:none; border-radius:8px; padding:6px 16px; font-size:13px; font-weight:700; cursor:pointer;")
-      ),
-      h3(HTML(paste0("Who built ", rcdome_span()))),
-      uiOutput("dev_cards"),
-
-      h3("Releases", style = "margin-top: 44px;"),
-      div(style = "position:relative; margin:18px 0 10px; padding-left:28px; border-left:2px solid #d6d3d1;",
-        # v2.0 (current)
-        div(style = "position:relative; margin-bottom:22px;",
-          span(style = "position:absolute; left:-35px; top:3px; width:12px; height:12px; border-radius:50%; background:#FF9800; border:2px solid #0b1020;"),
-          div(
-            span("v2.0", style = "display:inline-block; background:#FF9800; color:#0b1020; font-weight:700; font-size:12px; border-radius:6px; padding:2px 10px;"),
-            span("December 05, 2026", style = "color:#78716c; font-size:12.5px; margin-left:10px;"),
-            span("Current", style = "display:inline-block; background:#dcfce7; color:#166534; font-weight:600; font-size:11px; border-radius:6px; padding:2px 8px; margin-left:8px;")
-          ),
-          div(HTML(paste0(
-            "FAI Round 1 revision — twenty-two-rule evidence-first framework (139 executors, 3,352 regulators, 76 markers). Zenodo DOI ",
-            '<a href="https://doi.org/10.5281/zenodo.25048951" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.25048951</a>',
-            " · Concept DOI ",
-            '<a href="https://doi.org/10.5281/zenodo.24090833" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.24090833</a>',
-            "."
-          )), style = "margin-top:5px; font-size:13.5px; color:#44403c;")
-        ),
-        # v1.1
-        div(style = "position:relative; margin-bottom:22px;",
-          span(style = "position:absolute; left:-35px; top:3px; width:12px; height:12px; border-radius:50%; background:#d6d3d1; border:2px solid #0b1020;"),
-          div(
-            span("v1.1", style = "display:inline-block; background:#e7e5e4; color:#44403c; font-weight:700; font-size:12px; border-radius:6px; padding:2px 10px;"),
-            span("November 09, 2026", style = "color:#78716c; font-size:12.5px; margin-left:10px;")
-          ),
-          div("Preprint update — ten-rule evidence-first classification.", style = "margin-top:5px; font-size:13.5px; color:#44403c;")
-        ),
-        # v1.0
-        div(style = "position:relative;",
-          span(style = "position:absolute; left:-35px; top:3px; width:12px; height:12px; border-radius:50%; background:#d6d3d1; border:2px solid #0b1020;"),
-          div(
-            span("v1.0", style = "display:inline-block; background:#e7e5e4; color:#44403c; font-weight:700; font-size:12px; border-radius:6px; padding:2px 10px;"),
-            span("October 30, 2026", style = "color:#78716c; font-size:12.5px; margin-left:10px;")
-          ),
-          div(HTML(paste0(
-            "Initial preprint. bioRxiv DOI ",
-            '<a href="https://www.biorxiv.org/content/10.64898/2026.10.29.761548v1" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.64898/2026.10.29.761548</a>',
-            " · Zenodo DOI ",
-            '<a href="https://doi.org/10.5281/zenodo.24090833" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">10.5281/zenodo.24090833</a>',
-            "."
-          )), style = "margin-top:5px; font-size:13.5px; color:#44403c;")
-        )
-      ),
-      h3("🐞 Bug reports & contact", style = "margin-top: 44px;"),
-      p(HTML(paste0(
-        '<a href="', CITATION$github, '/issues" target="_blank" rel="noopener" style="color:#1d4ed8; text-decoration:none;">Open an issue</a>',
-        ', or contact Enrique Medina-Acosta — ',
-        '<a href="mailto:quique@uenf.br" style="color:#1d4ed8; text-decoration:none;">quique@uenf.br</a>'
-      )), style = "color:#44403c; font-size:14px; margin-top:12px;"),
-
-      h3("Related platforms", style = "margin-top: 56px;"),
-      p(class = "lede", "Other tools from LBTGenomica/UENF"),
-      div(class = "see-also",
-        a(href = "https://cancerrcdshiny.shinyapps.io/cancerrcdshiny/", target = "_blank", rel = "noopener",
-          img(src = "see_also/CancerRCDShiny.png", class = "sa-logo", alt = "CancerRCDShiny logo"),
-          span(class = "sa-text",
-            span(class = "sa-name", "CancerRCDShiny"),
-            span(class = "sa-url", "cancerrcdshiny.shinyapps.io"))),
-        a(href = "https://oncometabolismgps.be/", target = "_blank", rel = "noopener",
-          img(src = "see_also/Cancer_metabolism_GPS.png", class = "sa-logo", alt = "OncometabolismGPS logo"),
-          span(class = "sa-text",
-            span(class = "sa-name", "OncometabolismGPS"),
-            span(class = "sa-url", "oncometabolismgps.be"))),
-        a(href = "https://sigpolytope.shinyapps.io/geometricatlas/", target = "_blank", rel = "noopener",
-          img(src = "see_also/sigpolytope.svg", class = "sa-logo", alt = "SigPolytope logo"),
-          span(class = "sa-text",
-            span(class = "sa-name", "SigPolytope"),
-            span(class = "sa-url", "sigpolytope.shinyapps.io/geometricatlas"))),
-        a(href = "https://lbtgenomica.uenf.br/cancerrcdpredictor/", target = "_blank", rel = "noopener",
-          img(src = "see_also/CancerRCDPredictor.png", class = "sa-logo", alt = "CancerRCDPredictor logo"),
-          span(class = "sa-text",
-            span(class = "sa-name", "CancerRCDPredictor"),
-            span(class = "sa-url", "lbtgenomica.uenf.br")))
-      ),
-
-      h3("Data provenance", style = "margin-top: 56px;"),
-      p(class = "lede", "Where each gene–RCD association comes from"),
-      uiOutput("data_sources")
-    )
-  ),
-
-  # ── Contact ─────────────────────────────────────────────────────────────
-  tabPanel(
-    title = "Contact",
-    div(class = "wrap", style = "max-width: 1100px; margin: 0 auto; padding: 20px;",
-      tags$div(style = "background:#0b1020; color:#e7e5e4; border-radius:12px; padding:28px 26px; margin-bottom:24px;",
-        tags$h1("Contact", style = "font-size:35px; margin:0;"),
-        tags$p("Send feedback, report a bug, or ask a question. Messages go to the RCDome developers.",
-               style = "color:#d6d3d1; margin:6px 0 0; font-size:15px;")
-      ),
-      tags$div(style = "background:#ffffff; border:1px solid #e7e5e4; border-radius:12px; padding:22px 24px; max-width:640px;",
-        textInput("contact_name", "Your name:", placeholder = "e.g. John Doe"),
-        textInput("contact_email", "Your email:", placeholder = "e.g. john@example.com"),
-        textInput("contact_email_confirm", "Confirm your email:", placeholder = "e.g. john@example.com"),
-        checkboxInput("contact_reply", "I'd like a reply", value = FALSE),
-        textAreaInput("contact_msg", "Your message:", rows = 6,
-                      placeholder = "Write your feedback, bug report, or suggestion here..."),
-        actionButton("contact_send", "Send message", class = "search-evidence-btn")
-      )
-    )
-  ),
+,
 
   # ── CSS + Fonts ────────────────────────────────────────────────────────
   header = tags$head(
@@ -500,6 +506,9 @@ ui <- tagList(
       }
 
       .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1030;
         background: #ffffff;
         border-bottom: 1px solid var(--line);
         font-family: 'Segoe UI', system-ui, sans-serif;
