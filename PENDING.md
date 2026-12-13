@@ -1,6 +1,6 @@
 # Pending Items — RCDome
 
-**Updated:** 2026-12-12
+**Updated:** 2026-12-13
 **Purpose:** Consolidated log of deferred/pending work items. Nothing here is forgotten; each item has a trigger or target date.
 
 ## UX / app
@@ -22,14 +22,14 @@
 | # | Item | Status | Trigger / target |
 |---|---|---|---|
 | D1 | Q&A matcher alias resolution (currently exact HUGO symbols only) — reuse the search alias map | pending | when desired |
-| D2 | Table S20: decide whether to report distinct 4-tuple count vs row count (287 exact-duplicate rows) | pending decision | when desired |
+| D2 | Table S20: decide whether to report distinct 4-tuple count vs row count (287 exact-duplicate rows) | **closed — post-submission dedup to 2,875 distinct (original submitted files retain 3,162)** | — |
 | D3 | DeepSeek/cost sub-audits (deterministic wording vs Thinking Mode temperature; per-model/per-step token/cost discrimination) | pending | when desired |
 
 ## Manuscript / publication
 
 | # | Item | Status | Trigger / target |
 |---|---|---|---|
-| M1 | Manuscript em-dash revisions (paragraphs 199, 251, 286, 398) | approved, not yet applied | when revisiting manuscript |
+| M1 | Manuscript em-dash revisions (paragraphs 199, 251, 286, 398) | **closed — already applied before resubmission (superseded)** | — |
 | M2 | The four R2 cross-reference sections (vague) | pending explicit approval | when desired |
 | M3 | Replace English email in `R1 submission folder` with Portuguese v2 email | **closed — resubmission already done, not needed** | — |
 
@@ -37,5 +37,5 @@
 
 | # | Item | Status | Trigger / target |
 |---|---|---|---|
-| R1 | Regenerate distribution ZIP to bundle latest app fixes | pending | next distribution cycle |
+| R1 | Regenerate distribution ZIP to bundle latest app fixes | **closed — regenerated 2026-12-13 (761 files, 907.3 MB)** | — |
 | R2 | v2.0 re-tag/re-archive (Zenodo archive predates recent app changes) | pending | after final app code is frozen |
