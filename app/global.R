@@ -208,7 +208,9 @@ get_search_choices <- function() {
           lens <- lengths(parts)
           alias <- trimws(unlist(parts, use.names = FALSE))
           canon <- rep(h$symbol[keep], times = lens)
-          setNames(paste0("gene:", canon), alias)
+          # Unique value per term (canonical|alias) so aliases never collide with
+          # the canonical symbol in the selectize value-keyed store.
+          setNames(paste0("gene:", canon, "|", alias), alias)
         }
         alias_choices <- c(add_alias("alias_symbol"), add_alias("prev_symbol"))
       }

@@ -61,7 +61,9 @@ server <- function(input, output, session) {
     req(input$global_search)
     val <- input$global_search
     if (startsWith(val, "gene:")) {
-      navigate_global_gene(sub("^gene:", "", val))
+      sym <- sub("^gene:", "", val)
+      sym <- sub("\\|.*$", "", sym)   # alias values carry canonical|alias
+      navigate_global_gene(sym)
     } else if (startsWith(val, "entity:")) {
       navigate_global_entity(sub("^entity:", "", val))
     }
