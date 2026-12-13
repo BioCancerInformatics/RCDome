@@ -7,7 +7,7 @@
 
 | # | Item | Status | Trigger / target |
 |---|---|---|---|
-| U1 | Server-side selectize for large catalog dropdowns (performance; kills "large options" warnings) | pending | when desired |
+| U1 | Server-side selectize for large catalog dropdowns (performance; kills "large options" warnings) | **rejected — leave as-is (warning is server-log only, no user impact, no feature loss)** | — |
 | U2 | Accessibility pass (keyboard tooltips + contrast `#a8a29e`) | deferred | if/when an a11y pass is prioritized |
 | U3 | Full mobile/responsive pass | deferred | after `device_log.tsv` shows meaningful mobile traffic |
 
