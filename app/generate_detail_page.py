@@ -23,6 +23,7 @@ def short(l):
 
 # HGNC + Entrez lookup (for external gene links)
 hgnc_map = {}
+gene_aliases_all = {}
 try:
     with open(BASE + '/RCDome_distribution/data/hgnc_complete_set.txt', encoding='utf-8', errors='ignore') as _f:
         for _row in csv.DictReader(_f, delimiter='\t'):
@@ -30,6 +31,11 @@ try:
             if _sym:
                 hgnc_map[_sym] = {'hgnc': (_row.get('hgnc_id') or '').strip(),
                                   'entrez': (_row.get('entrez_id') or '').strip()}
+                for _col in ('alias_symbol', 'prev_symbol'):
+                    for _a in (_row.get(_col) or '').split('|'):
+                        _a = _a.strip()
+                        if _a and _a != _sym:
+                            gene_aliases_all[_a] = _sym
 except Exception as _e:
     print('WARN: HGNC lookup failed:', _e)
 
@@ -122,7 +128,17 @@ for sym, grp in v23.groupby('gene_symbol'):
                                'type': info.get('locus_type', ''), 'location': info.get('location', ''),
                                'summary': info.get('summary', '')}}
 
-DATA = {'entities': entities, 'genes': gene_data}
+entity_aliases = {}
+_canon = set(entities.keys())
+for _f, _c in zip(v23['rcd_form'], v23['rcd_form_canonical']):
+    if _f and _c and _f != _c and _f not in _canon:
+        entity_aliases[_f] = _c
+
+_matrix_genes = set(v23['gene_symbol'])
+gene_aliases = {_a: _s for _a, _s in gene_aliases_all.items() if _s in _matrix_genes}
+
+DATA = {'entities': entities, 'genes': gene_data,
+        'entity_aliases': entity_aliases, 'gene_aliases': gene_aliases}
 DATA_JSON = json.dumps(DATA, ensure_ascii=False)
 
 # verified PMID -> title lookup (for hover tooltips)
@@ -639,13 +655,18 @@ const entityJump = document.getElementById("entityJump");
 if (entityJump) {
   const entityNames = Object.keys(DATA.entities).sort();
   const entityList = document.getElementById("entityList");
-  if (entityList) entityList.innerHTML = entityNames.map(n => `<option value="${n}">`).join("");
+  const aliasNames = Object.keys(DATA.entity_aliases || {}).sort();
+  if (entityList) entityList.innerHTML = entityNames.map(n => `<option value="${n}">`).join("") + aliasNames.map(n => `<option value="${n}">`).join("");
   entityJump.addEventListener("keydown", ev => {
     if (ev.key !== "Enter") return;
     const raw = entityJump.value.trim();
-    const match = entityNames.find(n => n.toLowerCase() === raw.toLowerCase());
+    const aliases = DATA.entity_aliases || {};
+    const aliasKey = Object.keys(aliases).find(a => a.toLowerCase() === raw.toLowerCase());
+    const target = aliasKey ? aliases[aliasKey] : raw;
+    const match = entityNames.find(n => n.toLowerCase() === target.toLowerCase());
     if (match) {
       showEntity(match);
+      entityJump.value = "";
     } else if (raw) {
       document.getElementById("pmidModalTitle").textContent = "RCD entity not found";
       document.getElementById("pmidModalBody").innerHTML =
@@ -664,7 +685,9 @@ if (geneJump) {
   geneJump.addEventListener("keydown", ev => {
     if (ev.key !== "Enter") return;
     const raw = geneJump.value.trim();
-    const key = raw.toUpperCase();
+    const aliases = DATA.gene_aliases || {};
+    const aliasKey = Object.keys(aliases).find(a => a.toLowerCase() === raw.toLowerCase());
+    const key = aliasKey ? aliases[aliasKey] : raw.toUpperCase();
     if (DATA.genes[key]) {
       showGene(key);
       geneJump.value = "";
