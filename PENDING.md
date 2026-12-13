@@ -1,0 +1,41 @@
+# Pending Items — RCDome
+
+**Updated:** 2026-12-12
+**Purpose:** Consolidated log of deferred/pending work items. Nothing here is forgotten; each item has a trigger or target date.
+
+## UX / app
+
+| # | Item | Status | Trigger / target |
+|---|---|---|---|
+| U1 | Server-side selectize for large catalog dropdowns (performance; kills "large options" warnings) | pending | when desired |
+| U2 | Accessibility pass (keyboard tooltips + contrast `#a8a29e`) | deferred | if/when an a11y pass is prioritized |
+| U3 | Full mobile/responsive pass | deferred | after `device_log.tsv` shows meaningful mobile traffic |
+
+## Anti-abuse / security
+
+| # | Item | Status | Trigger / target |
+|---|---|---|---|
+| S1 | Phase 2 anti-bot enforcement (signals, tiers, budget gate, unblock) | deferred | ~mid-February 2027 (4 weeks post-publication data) |
+
+## Data / analysis
+
+| # | Item | Status | Trigger / target |
+|---|---|---|---|
+| D1 | Q&A matcher alias resolution (currently exact HUGO symbols only) — reuse the search alias map | pending | when desired |
+| D2 | Table S20: decide whether to report distinct 4-tuple count vs row count (287 exact-duplicate rows) | pending decision | when desired |
+| D3 | DeepSeek/cost sub-audits (deterministic wording vs Thinking Mode temperature; per-model/per-step token/cost discrimination) | pending | when desired |
+
+## Manuscript / publication
+
+| # | Item | Status | Trigger / target |
+|---|---|---|---|
+| M1 | Manuscript em-dash revisions (paragraphs 199, 251, 286, 398) | approved, not yet applied | when revisiting manuscript |
+| M2 | The four R2 cross-reference sections (vague) | pending explicit approval | when desired |
+| M3 | Replace English email in `R1 submission folder` with Portuguese v2 email | pending approval | when desired |
+
+## Distribution / release
+
+| # | Item | Status | Trigger / target |
+|---|---|---|---|
+| R1 | Regenerate distribution ZIP to bundle latest app fixes | pending | next distribution cycle |
+| R2 | v2.0 re-tag/re-archive (Zenodo archive predates recent app changes) | pending | after final app code is frozen |
