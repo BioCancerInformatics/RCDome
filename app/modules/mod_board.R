@@ -320,7 +320,7 @@ render_synthesis <- function(synth) {
         lapply(seq_along(qs), function(i) {
           tags$div(style = "font-size:13.5px; color:#1c1917; line-height:1.5; padding:4px 0;",
                    tags$span(style = "color:#FF9800; font-weight:600; margin-right:6px;", paste0(i, ".")),
-                   qs[i])
+                   HTML(render_llm_emphasis(htmltools::htmlEscape(qs[i]))))
         })
       ))
     }
@@ -350,7 +350,7 @@ render_synthesis_html <- function(synth) {
       qhtml <- paste0(sapply(seq_along(qs), function(i) {
         paste0("<div style='font-size:13.5px; color:#1c1917; line-height:1.5; padding:4px 0;'>",
                "<span style='color:#FF9800; font-weight:600; margin-right:6px;'>", i, ".</span>",
-               qs[i], "</div>")
+               render_llm_emphasis(htmltools::htmlEscape(qs[i])), "</div>")
       }), collapse = "")
       body <- paste0(body,
         "<div style='margin-top:18px; padding:14px 16px; background:#f5f5f4; border:1px solid #e7e5e4; border-radius:10px;'>",
