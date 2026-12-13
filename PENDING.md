@@ -30,7 +30,7 @@
 | # | Item | Status | Trigger / target |
 |---|---|---|---|
 | M1 | Manuscript em-dash revisions (paragraphs 199, 251, 286, 398) | **closed — already applied before resubmission (superseded)** | — |
-| M2 | The four R2 cross-reference sections (vague) | **closed — already submitted and approved by reviewers (superseded)** | — |
+| M2 | The four R2 cross-reference sections (vague) | **deferred — revisit after manuscript publication (3–6 months)** | manuscript publication |
 | M3 | Replace English email in `R1 submission folder` with Portuguese v2 email | **closed — resubmission already done, not needed** | — |
 
 ## Distribution / release
