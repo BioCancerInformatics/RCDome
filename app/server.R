@@ -45,13 +45,6 @@ server <- function(input, output, session) {
        else { f.onload = function(){ call(); }; f.src = 'detail_page_wireframe.html?v=6'; }", js))
   }
 
-  # Dome rim entity node click -> Gene Catalog entity view
-  observeEvent(input$dome_entity_click, {
-    req(input$dome_entity_click)
-    gene_catalog_entity_rv(input$dome_entity_click)
-    updateTabsetPanel(session, "main_nav", selected = "Gene Catalog")
-  }, ignoreNULL = TRUE)
-
   observeEvent(input$global_search, {
     req(input$global_search)
     val <- input$global_search

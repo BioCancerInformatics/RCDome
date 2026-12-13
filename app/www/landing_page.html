@@ -217,9 +217,8 @@ star.on("mouseenter", function(ev,d){
   });
 
 node.on("click", (ev, d) => {
-  if (window.parent && window.parent.Shiny) {
-    window.parent.Shiny.setInputValue('dome_entity_click', d.name, {priority:'event'});
-  }
+  sessionStorage.setItem("rcd_target", JSON.stringify({type:"entity", name:d.name}));
+  window.location.href = "detail_page_wireframe.html?v=6";
 });
 star.on("click", (ev, d) => {
   sessionStorage.setItem("rcd_target", JSON.stringify({type:"gene", name:d.symbol}));
