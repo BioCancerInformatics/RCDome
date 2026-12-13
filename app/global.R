@@ -75,6 +75,7 @@ source("R/pathways.R")     # get_pathways_for_gene() — from the matrix
 source("R/rcd_modal.R")    # show_rcd_modal — shared RCD pop-up
 source("R/disc_html_build.R") # build_disc_html() — Discrepancy Radar pre-render
 source("R/validate_data_files.R")
+source("nomenclature.R")   # gene-symbol typography (render-time only)
 
 # Pre-flight data validation — fail fast if any bundled asset is missing/invalid.
 # Proactive: the error is caught + fixed at startup/build time, never shown to the user.

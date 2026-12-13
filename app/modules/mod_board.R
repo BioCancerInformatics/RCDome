@@ -227,7 +227,7 @@ build_payload_table <- function(ent, gene, ctx) {
     }
   } else {
     g <- ctx$genes
-    gtxt <- if (length(g) == 0) "not recorded" else paste(sort(g), collapse = ", ")
+    gtxt <- if (length(g) == 0) "not recorded" else paste0("<i>", sort(g), "</i>", collapse = ", ")
     rows[[length(rows) + 1]] <- c("Associated genes", "Gene symbols associated with this entity in the RCDome database", gtxt)
   }
 
@@ -248,10 +248,11 @@ build_payload_table <- function(ent, gene, ctx) {
     )),
     tags$tbody(
       lapply(rows, function(r) {
+        val <- if (identical(r[1], "Associated genes") && !identical(r[3], "not recorded")) HTML(r[3]) else r[3]
         tags$tr(
           tags$td(style = "color:#1c1917; padding:3px 8px 3px 0; vertical-align:top; font-weight:500;", r[1]),
           tags$td(style = "color:#57534e; padding:3px 8px 3px 0; vertical-align:top;", r[2]),
-          tags$td(style = "color:#1c1917; padding:3px 0; vertical-align:top; word-break:break-word;", r[3])
+          tags$td(style = "color:#1c1917; padding:3px 0; vertical-align:top; word-break:break-word;", val)
         )
       })
     )

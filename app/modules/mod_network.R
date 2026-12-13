@@ -949,7 +949,7 @@ mod_network_server <- function(
         
         id = connected_genes,
         
-        label = connected_genes,
+        label = italicize_gene_field(connected_genes),
         
         group = "Gene",
         
