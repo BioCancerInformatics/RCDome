@@ -60,8 +60,16 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
     })
 
     observe({
+      ents <- entities()
+      # Permissive alias resolution: non-canonical RCD designations map to their canonical entity.
+      fm <- unique(genes_df[, c("rcd_form", "rcd_form_canonical")])
+      is_alias <- !(fm$rcd_form %in% ents) & (fm$rcd_form_canonical %in% ents)
+      alias_names <- fm$rcd_form[is_alias]
+      alias_canon <- fm$rcd_form_canonical[is_alias]
+      canon_choices <- setNames(ents, ents)
+      alias_choices <- setNames(alias_canon, alias_names)
       updateSelectizeInput(session, "entity",
-                           choices = c("Select an RCD entity\u2026" = "", setNames(entities(), entities())),
+                           choices = c("Select an RCD entity\u2026" = "", canon_choices, alias_choices),
                            server = TRUE)
     })
 
