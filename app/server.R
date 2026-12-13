@@ -36,14 +36,16 @@ server <- function(input, output, session) {
   }
 
   navigate_global_entity <- function(ent) {
-    updateTabsetPanel(session, "main_nav", selected = "Home")
-    js <- gsub("'", "\\'", ent, fixed = TRUE)
-    shinyjs::runjs(sprintf(
-      "var f = document.getElementById('home_iframe');
-       var call = function(){ try { f.contentWindow.showEntity('%s'); } catch(e){} };
-       if (f && f.src.indexOf('detail_page_wireframe') !== -1) { call(); }
-       else { f.onload = function(){ call(); }; f.src = 'detail_page_wireframe.html?v=6'; }", js))
+    gene_catalog_entity_rv(ent)
+    updateTabsetPanel(session, "main_nav", selected = "Gene Catalog")
   }
+
+  # Dome rim entity node click -> Gene Catalog entity view
+  observeEvent(input$dome_entity_click, {
+    req(input$dome_entity_click)
+    gene_catalog_entity_rv(input$dome_entity_click)
+    updateTabsetPanel(session, "main_nav", selected = "Gene Catalog")
+  }, ignoreNULL = TRUE)
 
   observeEvent(input$global_search, {
     req(input$global_search)
