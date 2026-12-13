@@ -189,6 +189,9 @@ build_board_qa_prompt <- function(b, question = NULL) {
     "with\u201d, \u201crequires validation\u201d). Name the source in every factual claim ",
     "(\u201cthe RCDome database records\u2026\u201d, \u201cthe RCDome decoder ",
     "defines\u2026\u201d). Write prose only: no bullet lists, no bold, no headers.\n\n",
+    "GENE SYMBOL TYPOGRAPHY: italicize human gene symbols with SINGLE asterisks (*TP53*, *GPX4*). ",
+    "Do NOT italicize proteins (write \"GPX4 protein\" plain), gene families (\"the BCL-2 family\"), ",
+    "or RCD entity names (Apoptosis, Ferroptosis).\n\n",
     "DOMAIN BOUNDARY:\n",
     "- Questions about regulated cell death, gene associations, roles, directions, ",
     "evidence maturity, key molecules, or ontological relationships: answer from the data.\n",
@@ -436,8 +439,9 @@ mod_board_qa_server <- function(id, board_reactive, pending_query = NULL) {
       })
 
       reply <- htmltools::htmlEscape(reply)
-      # markdown bold -> HTML strong; PMIDs -> clickable
+      # markdown bold -> HTML strong; italic -> HTML i; PMIDs -> clickable
       reply <- gsub("\\*\\*(.+?)\\*\\*", "<strong>\\1</strong>", reply, perl = TRUE)
+      reply <- gsub("\\*([^*]+?)\\*", "<i>\\1</i>", reply, perl = TRUE)
       reply <- gsub("PMID[ :](\\d+)",
                     "<a href='https://pubmed.ncbi.nlm.nih.gov/\\1' target='_blank'>PMID \\1</a>",
                     reply, perl = TRUE)

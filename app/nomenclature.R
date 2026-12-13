@@ -33,3 +33,28 @@ gene_symbol_inventory <- function() {
   })
   .gene_inventory_cache
 }
+
+# Convert Markdown emphasis in ALREADY-ESCAPED text to HTML:
+#   **bold** -> <strong>bold</strong>  (defensive; the prompt forbids bold)
+#   *italic* -> <i>italic</i>          (gene symbols, per the prompt)
+# Call this AFTER htmltools::htmlEscape() so the wrapped content stays safe.
+render_llm_emphasis <- function(escaped_text) {
+  if (is.null(escaped_text) || !nzchar(escaped_text)) return(escaped_text)
+  txt <- gsub("\\*\\*([^*]+?)\\*\\*", "<strong>\\1</strong>", escaped_text, perl = TRUE)
+  txt <- gsub("\\*([^*]+?)\\*", "<i>\\1</i>", txt, perl = TRUE)
+  txt
+}
+
+# Light post-generation audit: return gene symbols that appear as plain tokens
+# but are NOT wrapped in single asterisks (*gene*). Conservative flag only —
+# never auto-fixes.
+audit_gene_italics <- function(text) {
+  if (is.null(text) || !nzchar(text)) return(character(0))
+  inv <- gene_symbol_inventory()
+  if (length(inv) == 0) return(character(0))
+  toks <- unique(unlist(strsplit(text, "[^A-Za-z0-9-]+", perl = TRUE)))
+  toks <- toks[nzchar(toks)]
+  hits <- intersect(toks, inv)
+  if (length(hits) == 0) return(character(0))
+  hits[!vapply(hits, function(g) grepl(paste0("*", g, "*"), text, fixed = TRUE), logical(1))]
+}

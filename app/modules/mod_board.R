@@ -306,6 +306,7 @@ render_synthesis <- function(synth) {
   prose_paras <- prose_paras[nzchar(trimws(prose_paras))]
   out <- tagList(lapply(prose_paras, function(p) {
     esc <- htmltools::htmlEscape(p)
+    esc <- render_llm_emphasis(esc)
     lnk <- gsub("PMID[ :](\\d+)", "<a href='https://pubmed.ncbi.nlm.nih.gov/\\1' target='_blank'>PMID \\1</a>", esc, perl = TRUE)
     tags$p(style = "font-size:14px; line-height:1.65; color:#1c1917;", HTML(gsub("\n", "<br>", lnk)))
   }))
@@ -339,6 +340,7 @@ render_synthesis_html <- function(synth) {
   prose_paras <- prose_paras[nzchar(trimws(prose_paras))]
   body <- paste0(sapply(prose_paras, function(p) {
     esc <- htmltools::htmlEscape(p)
+    esc <- render_llm_emphasis(esc)
     lnk <- gsub("PMID[ :](\\d+)", "<a href='https://pubmed.ncbi.nlm.nih.gov/\\1' target='_blank'>PMID \\1</a>", esc, perl = TRUE)
     paste0("<p style='font-size:14px; line-height:1.65; color:#1c1917;'>", gsub("\n", "<br>", lnk), "</p>")
   }), collapse = "")
@@ -716,7 +718,8 @@ mod_board_server <- function(id, board_reactive) {
       qs <- extract_suggested_queries(synth)
 
       report(list(entity = ent, gene = gene, synthesis = synth, suggested_queries = qs, ctx = ctx, elapsed = elapsed,
-                  api_ok = !grepl("^Error:", res)))
+                  api_ok = !grepl("^Error:", res),
+                  gene_italics = audit_gene_italics(synth)))
       board_reactive(list(
         entity = ent,
         gene = gene,
@@ -773,6 +776,11 @@ mod_board_server <- function(id, board_reactive) {
         ) else div(
           style = "background:#fef3c7; color:#92400e; padding:8px 14px; border-radius:8px; font-size:12.5px; margin-top:16px;",
           "⚠ Generation failed — no synthesis produced (DeepSeek API error)."
+        ),
+        if (length(r$gene_italics) > 0) div(
+          style = "background:#fef9c3; color:#854d0e; padding:8px 14px; border-radius:8px; font-size:12.5px; margin-top:10px;",
+          HTML(paste0("⚠ Gene-italicization check: these gene symbols appear without italics in the output — ",
+                      paste0("<b>", r$gene_italics, "</b>", collapse = ", "), "."))
         ),
         tags$details(
           style = "margin-top:12px; padding:12px 14px; background:#f5f5f4; border:1px solid #e7e5e4; border-radius:8px;",

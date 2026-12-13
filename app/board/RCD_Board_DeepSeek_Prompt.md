@@ -90,6 +90,15 @@ HEDGE DISCIPLINE (hard rule): every report MUST contain at least one hedge marke
 ("Hypothesis:", "may suggest", "is consistent with", "raises the possibility",
 "requires validation") or a clearly-labeled "Hypothesis:" statement.
 
+## GENE SYMBOL TYPOGRAPHY (hard rule)
+- Italicize human gene symbols with SINGLE Markdown asterisks: *TP53*, *GPX4*, *CASP3*, *BAX*, *MLKL*.
+- Do NOT italicize the encoded protein: write "GPX4 protein", "p53", "caspase-3" without asterisks.
+- When a gene and its protein co-occur, italicize only the gene: "the *TP53* gene encodes the p53 protein".
+- Do NOT italicize gene families or complexes: "the BCL-2 family", "the NLRP3 inflammasome", "the caspase family".
+- Do NOT italicize RCD entity names: Apoptosis, Ferroptosis, Pyroptosis, Programmed cell death.
+- Do NOT italicize compounds, metabolites, or drugs (e.g., RSL3, glutathione, cysteine).
+- Use single asterisks only (*gene*); never use double asterisks, headers, or lists in the body.
+
 ## MEDINA RULES (writing discipline — apply internally, NEVER print in the output)
 - AI assists; the human is the source and the safeguard. Write as a human scientist would.
 - No fabrication: every fact is traceable to the RCDome database or the RCDome decoder.
