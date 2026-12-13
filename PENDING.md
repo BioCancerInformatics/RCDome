@@ -23,7 +23,7 @@
 |---|---|---|---|
 | D1 | Q&A matcher alias resolution (currently exact HUGO symbols only) — reuse the search alias map | **closed — implemented and verified (MTABC3 → ABCB6)** | — |
 | D2 | Table S20: decide whether to report distinct 4-tuple count vs row count (287 exact-duplicate rows) | **closed — post-submission dedup to 2,875 distinct (original submitted files retain 3,162)** | — |
-| D3 | DeepSeek/cost sub-audits (deterministic wording vs Thinking Mode temperature; per-model/per-step token/cost discrimination) | pending | when desired |
+| D3 | DeepSeek/cost sub-audits (deterministic wording vs Thinking Mode temperature; per-model/per-step token/cost discrimination) | **closed — optional/not required (G1 already satisfied by the LLM step settings table)** | — |
 
 ## Manuscript / publication
 
