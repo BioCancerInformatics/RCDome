@@ -199,7 +199,7 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
          var done = function(){ var o = document.getElementById('home_loading_overlay'); if(o){ o.style.display = 'none'; } };
          setTimeout(function(){
            f.onload = function(){ callShow(); done(); };
-           f.src = 'detail_page_wireframe.html?v=5';
+           f.src = 'detail_page_wireframe.html?v=6';
          }, 100);", js_sym)
       )
     }

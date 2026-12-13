@@ -28,7 +28,7 @@ server <- function(input, output, session) {
       "var f = document.getElementById('home_iframe');
        var call = function(){ try { f.contentWindow.showGene('%s'); } catch(e){} };
        if (f && f.src.indexOf('detail_page_wireframe') !== -1) { call(); }
-       else { f.onload = function(){ call(); }; f.src = 'detail_page_wireframe.html?v=5'; }", js))
+       else { f.onload = function(){ call(); }; f.src = 'detail_page_wireframe.html?v=6'; }", js))
   }
 
   navigate_global_entity <- function(ent) {
@@ -38,7 +38,7 @@ server <- function(input, output, session) {
       "var f = document.getElementById('home_iframe');
        var call = function(){ try { f.contentWindow.showEntity('%s'); } catch(e){} };
        if (f && f.src.indexOf('detail_page_wireframe') !== -1) { call(); }
-       else { f.onload = function(){ call(); }; f.src = 'detail_page_wireframe.html?v=5'; }", js))
+       else { f.onload = function(){ call(); }; f.src = 'detail_page_wireframe.html?v=6'; }", js))
   }
 
   observeEvent(input$global_search, {
