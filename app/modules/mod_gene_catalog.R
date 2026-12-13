@@ -190,9 +190,9 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
     navigate_to_gene_page <- function(gene_sym) {
       if (is.null(gene_sym) || !nzchar(gene_sym)) return()
       js_sym <- gsub("'", "\\'", gene_sym, fixed = TRUE)
+      updateTabsetPanel(session, "main_nav", selected = "Home")
       shinyjs::runjs(sprintf(
-        "$('a[data-value=\"Home\"]').tab('show');
-         var ov = document.getElementById('home_loading_overlay');
+        "var ov = document.getElementById('home_loading_overlay');
          if (ov) ov.style.display = 'flex';
          var f = document.getElementById('home_iframe');
          var callShow = function(){ try { f.contentWindow.showGene('%s'); } catch(e){} };

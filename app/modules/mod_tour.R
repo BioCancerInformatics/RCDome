@@ -35,7 +35,7 @@ mod_tour_server <- function(id) {
     show_step <- function(i) {
       s <- steps[[i]]
       if (!is.null(s$tab) && nzchar(s$tab)) {
-        shinyjs::runjs(sprintf("$('a[data-value=\"%s\"]').tab('show');", s$tab))
+        updateTabsetPanel(session, "main_nav", selected = s$tab)
       }
       showModal(modalDialog(
         title = NULL, footer = NULL, easyClose = TRUE, size = "m",
@@ -63,7 +63,8 @@ mod_tour_server <- function(id) {
     }
 
     observeEvent(input$first_visit, {
-      shinyjs::runjs("localStorage.setItem('rcdome_tour_seen','1'); $('a[data-value=\"Home\"]').tab('show');")
+      shinyjs::runjs("localStorage.setItem('rcdome_tour_seen','1');")
+      updateTabsetPanel(session, "main_nav", selected = "Home")
       step_rv(1)
       show_step(1)
     })
@@ -79,7 +80,7 @@ mod_tour_server <- function(id) {
     observeEvent(input$done, {
       removeModal()
       step_rv(0)
-      shinyjs::runjs("$('a[data-value=\"Home\"]').tab('show');")
+      updateTabsetPanel(session, "main_nav", selected = "Home")
     })
 
     # First-visit trigger, fired once the session is fully ready (so the

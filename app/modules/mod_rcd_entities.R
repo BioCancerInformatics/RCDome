@@ -287,7 +287,7 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
     observeEvent(input$view_genes, {
       req(input$view_genes)
       gene_catalog_entity_rv(input$view_genes)
-      shinyjs::runjs("$('a[data-value=\"Gene Catalog\"]').tab('show');")
+      updateTabsetPanel(session, "main_nav", selected = "Gene Catalog")
     })
   })
 }
