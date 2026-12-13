@@ -975,9 +975,25 @@ ui <- tagList(
         .rcdmap-search-row .form-group { width: 100%; }
         .search-evidence-btn { width: 100%; }
       }
+      .global-search .selectize-input {
+        border: 1.5px solid #FF9800 !important;
+        border-radius: 8px;
+        padding-left: 32px !important;
+        background: #ffffff;
+        transition: border-color .15s ease, box-shadow .15s ease;
+      }
+      .global-search .selectize-input:hover {
+        border-color: #e08600 !important;
+      }
+      .global-search .selectize-input:focus-within {
+        border-color: #FF9800 !important;
+        box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.15) !important;
+      }
     "))
   ),
-  div(style = "display:inline-block; vertical-align:middle; margin-left:15px;",
+  div(class = "global-search", style = "display:inline-block; vertical-align:middle; margin-left:15px; position:relative;",
+    tags$span(style = "position:absolute; left:11px; top:50%; transform:translateY(-50%); pointer-events:none; z-index:2; display:inline-flex; align-items:center;",
+      HTML("<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='#FF9800' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='7'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>")),
     selectizeInput("global_search", NULL, choices = NULL, width = "240px",
                    options = list(placeholder = "Search genes, entities, aliases…"))
   )
