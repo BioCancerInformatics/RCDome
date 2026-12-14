@@ -309,7 +309,7 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
       gene_catalog_entity_rv(input$view_genes)
       # Navigate to the top-level Gene Catalog tab via JS (updateTabsetPanel from
       # inside a module namespaces the id and misses the top-level navbar).
-      shinyjs::runjs("var l = document.querySelectorAll('a[data-toggle=tab]'); for(var i=0;i<l.length;i++){ if(l[i].textContent.replace(/\\s+/g,' ').trim().indexOf('Gene Catalog')===0){ l[i].click(); return; } }")
+      shinyjs::runjs("$('a[data-value=\"Gene Catalog\"]').tab('show')")
     })
   })
 }
