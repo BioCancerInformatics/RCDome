@@ -644,7 +644,10 @@ mod_network_server <- function(
       al <- get_entity_alias_map()
       alias_choices <- setNames(names(al)[names(al) %in% rcds], names(al)[names(al) %in% rcds])
       
-      keep_sel <- intersect(input$rcd_filter, rcds)
+      # isolate() so this observer does NOT re-run when the user selects an
+      # entity (which would re-set the selection and loop forever). It only
+      # re-populates when the edge set itself changes.
+      keep_sel <- isolate(intersect(input$rcd_filter, rcds))
       updateSelectizeInput(
         session = session,
         inputId = "rcd_filter",
