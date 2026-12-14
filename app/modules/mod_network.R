@@ -642,7 +642,8 @@ mod_network_server <- function(
         unique(edges$to)
       )
       al <- get_entity_alias_map()
-      alias_choices <- setNames(names(al)[names(al) %in% rcds], names(al)[names(al) %in% rcds])
+      alias_names <- names(al)[al %in% rcds]
+      alias_choices <- setNames(alias_names, alias_names)
       
       # isolate() so this observer does NOT re-run when the user selects an
       # entity (which would re-set the selection and loop forever). It only
