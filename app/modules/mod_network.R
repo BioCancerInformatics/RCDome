@@ -424,7 +424,7 @@ mod_network_server <- function(
         session = session,
         inputId = "gene_search",
         choices = c(gene_choices, alias_choices),
-        server = FALSE,
+        server = TRUE,
         selected = character(0)
       )
     })
