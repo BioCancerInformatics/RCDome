@@ -979,6 +979,7 @@ ui <- tagList(
         border: 1.5px solid #FF9800 !important;
         border-radius: 8px;
         padding-left: 32px !important;
+        padding-right: 28px !important;
         background: #ffffff;
         transition: border-color .15s ease, box-shadow .15s ease;
       }
