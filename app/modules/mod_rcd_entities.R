@@ -44,7 +44,9 @@ mod_rcd_entities_ui <- function(id) {
         p(HTML("<strong style='color:#c2410c;'>AI-generated.</strong> The entity cartoons and logos in this module are AI-generated. They were produced under the figure-generation (Supplementary Prompt S1) and logo creation (Supplementary Prompt S3) frameworks documented in the Supplementary Information of the manuscript."),
           style = "color:#7c2d12; font-size:13px; margin:0; line-height:1.55;")),
       selectizeInput(ns("entity"), NULL, choices = NULL, width = "100%",
-                     options = list(placeholder = "Select or type an RCD entity")),
+                     options = list(placeholder = "Select or type an RCD entity",
+                                    onType = I(sprintf("function(str) { Shiny.setInputValue('%s', str); }", ns("entity_search"))))),
+      uiOutput(ns("entity_notification")),
       uiOutput(ns("entity_view"))
     )
   )
@@ -59,34 +61,66 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
       sort(gsub("\\.txt$", "", f))
     })
 
-    observe({
+    # Deep-Dive alias map restricted to the 53 descricao entities (the controlled
+    # canonical vocabulary). Non-canonical designations map to canonical entities.
+    alias_map <- reactive({
       ents <- entities()
-      # Permissive alias resolution: non-canonical RCD designations map to their canonical entity.
       fm <- unique(genes_df[, c("rcd_form", "rcd_form_canonical")])
       is_alias <- !(fm$rcd_form %in% ents) & (fm$rcd_form_canonical %in% ents)
-      alias_names <- fm$rcd_form[is_alias]
-      alias_canon <- fm$rcd_form_canonical[is_alias]
+      setNames(fm$rcd_form_canonical[is_alias], fm$rcd_form[is_alias])
+    })
+
+    observe({
+      ents <- entities()
       canon_choices <- setNames(ents, ents)
-      alias_choices <- setNames(alias_names, alias_names)
+      al <- alias_map()
+      alias_choices <- setNames(names(al), names(al))
       updateSelectizeInput(session, "entity",
                            choices = c("Select an RCD entity\u2026" = "", canon_choices, alias_choices),
                            server = TRUE)
     })
 
-    # Resolve a selected non-canonical alias to its canonical entity immediately
-    # so all downstream lookups (level, figures, legend) use the canonical name.
-    observeEvent(input$entity, {
+    # Canonical entity for ALL downstream rendering. A selected non-canonical
+    # alias is resolved reactively (before any render), so the alias is never
+    # rendered transiently and never reaches the view. No flicker, no error.
+    current_entity <- reactive({
       ent <- input$entity
-      if (is.null(ent) || ent == "") return()
-      canon <- resolve_entity_aliases(ent)[[1]]
-      if (!identical(canon, ent)) {
-        updateSelectizeInput(session, "entity", selected = canon)
+      if (is.null(ent) || ent == "") return("")
+      al <- alias_map()
+      if (ent %in% names(al)) unname(al[[ent]]) else ent
+    })
+
+    # Typed-text classification: canonical / alias / unrecognized / empty.
+    search_class <- reactive({
+      q <- tolower(trimws(input$entity_search %||% ""))
+      if (!nzchar(q)) return("empty")
+      ents <- entities()
+      if (any(grepl(q, tolower(ents), fixed = TRUE))) return("canonical")
+      al <- alias_map()
+      if (any(grepl(q, tolower(names(al)), fixed = TRUE))) return("alias")
+      "unrecognized"
+    })
+
+    output$entity_notification <- renderUI({
+      sc <- search_class()
+      if (sc == "alias") {
+        tags$div(
+          style = "margin:6px 0 0; padding:12px 14px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; color:#1d4ed8; font-size:14px;",
+          tags$strong("Recognized non-canonicalized RCD designation. "),
+          "The designation you entered is recognized by RCDome and has an associated operational definition. However, it is not included among the 53 canonicalized RCD-related entities in the current RCDome compilation."
+        )
+      } else if (sc == "unrecognized") {
+        tags$div(
+          style = "margin:6px 0 0; padding:12px 14px; background:#fff7ed; border:1px solid #fdba74; border-radius:8px; color:#9a3412; font-size:14px;",
+          tags$strong("Not found in the RCDome compilation. "),
+          "The RCD designation you entered was not recognized. It may be misspelled or absent from the current RCDome compilation."
+        )
       }
-    }, ignoreNULL = TRUE)
+    })
 
     ent_level <- reactive({
-      req(input$entity)
-      lv <- genes_df$rcdome_level[genes_df$rcd_form_canonical == input$entity]
+      req(nzchar(current_entity()))
+      lv <- genes_df$rcdome_level[genes_df$rcd_form_canonical == current_entity()]
       lv <- lv[!is.na(lv) & nzchar(lv)]
       if (length(lv) > 0) lv[[1]] else "L1"
     })
@@ -135,8 +169,8 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
     }
 
     output$entity_view <- renderUI({
-      req(input$entity)
-      ent <- input$entity
+      req(nzchar(current_entity()))
+      ent <- current_entity()
       lvl <- ent_level()
       lcol <- LEVEL_COLORS[[lvl]]
       if (is.null(lcol)) lcol <- "#FCBB18"
@@ -147,9 +181,10 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
       } else ""
 
       # preload the cartoon image so the full-page modal opens instantly on click
-      fig_file_pre <- file.path(RCD_ENT_FIG_DIR, RCD_ENT_FIG_LOOKUP[[tolower(ent)]])
+      fig_lookup <- RCD_ENT_FIG_LOOKUP[[tolower(ent)]]
+      fig_file_pre <- if (!is.null(fig_lookup)) file.path(RCD_ENT_FIG_DIR, fig_lookup) else NULL
       fig_url_pre  <- if (!is.null(fig_file_pre) && file.exists(fig_file_pre)) {
-        paste0("rcd_figs/", URLencode(RCD_ENT_FIG_LOOKUP[[tolower(ent)]], reserved = TRUE), "?v=20261204b")
+        paste0("rcd_figs/", URLencode(fig_lookup, reserved = TRUE), "?v=20261204b")
       } else ""
 
       desc_path <- file.path(RCD_ENT_DESC_DIR, paste0(ent, ".txt"))
@@ -212,11 +247,12 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
 
     # ── Full-page cartoon (large modal) ─────────────────────────────────────
     observeEvent(input$open_cartoon, {
-      req(input$entity)
-      ent <- input$entity
-      fig_file <- file.path(RCD_ENT_FIG_DIR, RCD_ENT_FIG_LOOKUP[[tolower(ent)]])
+      req(nzchar(current_entity()))
+      ent <- current_entity()
+      fig_lookup <- RCD_ENT_FIG_LOOKUP[[tolower(ent)]]
+      fig_file <- if (!is.null(fig_lookup)) file.path(RCD_ENT_FIG_DIR, fig_lookup) else NULL
       fig_url <- if (!is.null(fig_file) && file.exists(fig_file)) {
-        paste0("rcd_figs/", URLencode(RCD_ENT_FIG_LOOKUP[[tolower(ent)]], reserved = TRUE), "?v=20261204b")
+        paste0("rcd_figs/", URLencode(fig_lookup, reserved = TRUE), "?v=20261204b")
       } else ""
       showModal(modalDialog(
         title = tags$div(tags$strong(ent), style = "color:#1c1917;"),
@@ -252,12 +288,12 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
     # ── Watermarked download (© RCDome Group 2026. Cite us) ───────────────
     output$download_cartoon <- downloadHandler(
       filename = function() {
-        ent <- input$entity
+        ent <- current_entity()
         paste0(gsub("[^A-Za-z0-9_-]", "_", ent), "_cartoon_RCDome_Group_2026.png")
       },
       content = function(file) {
-        req(input$entity)
-        ent <- input$entity
+        req(nzchar(current_entity()))
+        ent <- current_entity()
         png_name <- RCD_ENT_FIG_LOOKUP[[tolower(ent)]]
         req(!is.null(png_name))
         fig_file <- file.path(RCD_ENT_FIG_DIR, png_name)
@@ -281,8 +317,8 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
 
     # ── Legend (modal) ──────────────────────────────────────────────────────
     show_legend_modal <- function() {
-      req(input$entity)
-      ent <- input$entity
+      req(nzchar(current_entity()))
+      ent <- current_entity()
       leg_file <- file.path(RCD_ENT_LEG_DIR, paste0(ent, ".txt"))
       leg <- if (file.exists(leg_file))
         paste(readLines(leg_file, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
