@@ -806,8 +806,8 @@ server <- function(input, output, session) {
       )
     } else {
       gpt_line <- ""
-      if (!is.null(extra) && !is.null(extra$gpt_verdict) && nzchar(extra$gpt_verdict)) {
-        gpt_v <- trimws(extra$gpt_verdict)
+      if (!is.null(extra) && !is.null(extra$gpt_verdict) && !is.na(extra$gpt_verdict) && nzchar(trimws(as.character(extra$gpt_verdict)))) {
+        gpt_v <- trimws(as.character(extra$gpt_verdict))
         gpt_v2 <- gpt_v
         if (gpt_v == "DEEPSEEK") {
           gpt_v2 <- switch(axis_key, role = f(r$cot_role), direction = f(r$cot_direction), f(r$cot_mechanistic))
