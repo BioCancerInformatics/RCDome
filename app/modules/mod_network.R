@@ -953,7 +953,7 @@ mod_network_server <- function(
         
         id = connected_genes,
         
-        label = italicize_gene_field(connected_genes),
+        label = connected_genes,
         
         group = "Gene",
         
@@ -1160,7 +1160,8 @@ mod_network_server <- function(
       ) %>%
         
         visGroups(
-          groupname = "Gene"
+          groupname = "Gene",
+          font = list(ital = TRUE)
         ) %>%
         
         visGroups(
