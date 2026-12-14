@@ -65,7 +65,9 @@ server <- function(input, output, session) {
       sym <- sub("\\|.*$", "", sym)   # alias values carry canonical|alias
       navigate_global_gene(sym)
     } else if (startsWith(val, "entity:")) {
-      navigate_global_entity(sub("^entity:", "", val))
+      ent <- sub("^entity:", "", val)
+      ent <- sub("\\|.*$", "", ent)   # alias values carry canonical|alias
+      navigate_global_entity(ent)
     }
     updateSelectizeInput(session, "global_search", selected = character(0))
   }, ignoreNULL = TRUE)

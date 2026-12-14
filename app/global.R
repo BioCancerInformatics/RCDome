@@ -194,7 +194,13 @@ get_search_choices <- function() {
         is_conf <- (fm$rcd_form %in% conflated) & (fm$rcd_form != fm$rcd_form_canonical)
         form_label[is_conf] <- paste0(fm$rcd_form[is_conf], " (", fm$rcd_form_canonical[is_conf], ")")
       }
-      form_choices <- setNames(paste0("entity:", fm$rcd_form_canonical), form_label)
+      # Non-canonical forms get a UNIQUE value (entity:canonical|form) so they
+      # never collide with the canonical entity in the selectize value-keyed store.
+      non_self <- fm$rcd_form != fm$rcd_form_canonical
+      form_vals <- ifelse(non_self,
+                          paste0("entity:", fm$rcd_form_canonical, "|", fm$rcd_form),
+                          paste0("entity:", fm$rcd_form_canonical))
+      form_choices <- setNames(form_vals, form_label)
 
       alias_choices <- character(0)
       hf <- "data/hgnc_complete_set.txt"
