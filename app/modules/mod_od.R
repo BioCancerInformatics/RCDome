@@ -89,25 +89,63 @@ mod_od_server <- function(id) {
       setNames(lv$rcdome_level, lv$rcd_form_canonical)
     })
 
+    # Recognized non-canonicalized designation -> canonical entity(ies), or NULL.
+    # Canonical matches take priority; only alias-only queries are resolved.
+    search_resolution <- reactive({
+      q <- trimws(input$od_search %||% "")
+      if (!nzchar(q)) return(NULL)
+      ql <- tolower(q)
+      canon <- ents()
+      if (any(grepl(ql, tolower(canon), fixed = TRUE))) return(NULL)
+      al <- get_entity_alias_map()
+      hits <- names(al)[grepl(ql, tolower(names(al)), fixed = TRUE)]
+      if (length(hits) == 0) return(NULL)
+      unique(unname(al[hits]))
+    })
+
     filtered <- reactive({
       q <- tolower(trimws(input$od_search %||% ""))
       e <- ents()
-      if (nzchar(q)) e <- e[grepl(q, tolower(e), fixed = TRUE)]
+      if (nzchar(q)) {
+        cm <- e[grepl(q, tolower(e), fixed = TRUE)]
+        if (length(cm) > 0) {
+          e <- cm
+        } else {
+          sr <- search_resolution()
+          e <- if (!is.null(sr)) sr else character(0)
+        }
+      }
       e
+    })
+
+    # Auto-retrieve: an unambiguous alias query selects its canonical entity.
+    observe({
+      sr <- search_resolution()
+      if (is.null(sr) || length(sr) == 0) return()
+      if (length(sr) == 1 && !identical(selected(), sr[1])) selected(sr[1])
     })
 
     output$od_list <- renderUI({
       e <- filtered()
       q <- tolower(trimws(input$od_search %||% ""))
+      sr <- search_resolution()
+      is_alias <- !is.null(sr)
       if (nzchar(q) && length(e) == 0) {
         tags$div(
           style = "padding:14px 16px; background:#fff7ed; border:1px solid #fdba74; border-radius:8px; color:#9a3412; font-size:14px;",
           tags$strong("Not found in the RCDome compilation. "),
-          "The RCD form you typed is not among the 53 canonicalized RCDome entities, or it may be misspelled. Check the spelling, or clear the search to browse the full list."
+          "The RCD designation you entered was not recognized. It may be misspelled or absent from the current RCDome compilation."
         )
       } else {
+        alias_banner <- if (is_alias) {
+          tags$div(
+            style = "padding:14px 16px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; color:#1d4ed8; font-size:14px; margin-bottom:10px;",
+            tags$strong("Recognized non-canonicalized RCD designation. "),
+            "The designation you entered is recognized by RCDome and has an associated operational definition. However, it is not included among the 53 canonicalized RCD-related entities in the current RCDome compilation."
+          )
+        } else NULL
         lv <- entity_level()
-        lapply(e, function(x) {
+        items <- lapply(e, function(x) {
         lvl <- lv[[x]] %||% "L5"
         col <- OD_LEVEL_COLORS[[lvl]] %||% "#FF6D00"
         sel <- identical(x, selected())
@@ -120,6 +158,7 @@ mod_od_server <- function(id) {
           onclick = sprintf("Shiny.setInputValue('%s', '%s', {priority:'event'})", ns("od_select"), x)
         )
       })
+        tagList(alias_banner, items)
       }
     })
 
