@@ -995,7 +995,7 @@ ui <- tagList(
   div(class = "global-search", style = "display:inline-block; vertical-align:middle; margin-left:15px; margin-top:7px; position:relative;",
     tags$span(style = "position:absolute; left:11px; top:50%; transform:translateY(-50%); pointer-events:none; z-index:2; display:inline-flex; align-items:center;",
       HTML("<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='#FF9800' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='7'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>")),
-    selectizeInput("global_search", NULL, choices = NULL, width = "240px",
+    selectizeInput("global_search", NULL, choices = NULL, width = "310px",
                    options = list(placeholder = "Search genes, entities, aliases…", maxOptions = 100))
   )
 )
