@@ -990,7 +990,7 @@ server <- function(input, output, session) {
       p("The discussion examines multi-database integration, terminology harmonization, complementary AI-assisted evidence assessment, ontology governance, evidence-first classification, and independent human expert curation and adjudication. It critically evaluates what distinguishes a mechanistically supported gene–RCD association from an indirect or insufficiently substantiated claim, while exploring how the Discrepancy Radar makes conflicting classifications and unresolved evidence transparent."),
       p("The central message is that provenance matters as much as association counts: AI agreement is not mechanistic proof, expert adjudication is not experimental validation, and insufficient evidence does not establish biological absence."),
       p("The podcast presents RCDome as an interactive, evidence-governed research resource that moves beyond conventional gene lists toward transparent, traceable, and scientifically interpretable knowledge."),
-      p(HTML('Explore RCDome at <a href="https://rcdome.org/" target="_blank" rel="noopener">https://rcdome.org/</a>.')),
+      p(HTML(paste0('Explore RCDome at <a href="', RCDOME_PUBLIC_URL, '" target="_blank" rel="noopener">', RCDOME_PUBLIC_URL, '</a>.'))),
       easyClose = TRUE,
       footer = modalButton("Close")
     ))
@@ -1005,7 +1005,7 @@ server <- function(input, output, session) {
       p("The video explores complementary AI-assisted evidence assessment through DeepSeek, Consensus, and Elicit, independent human expert curation and adjudication, the five-level RCD ontology, and the Evidence-first classification framework. It highlights the distinction between mechanistically supported associations and unresolved claims, emphasizing that AI agreement is not experimental validation and that uncertainty does not imply biological absence."),
       p("Through the interactive Shiny application, including the Discrepancy Radar, RCDome facilitates evidence inspection, mechanistic interpretation, source comparison, and transparent scientific exploration."),
       p("The central message is that RCDome moves beyond conventional gene lists toward an evidence-governed framework connecting computational discovery, scientific verification, accountable expert judgment, and interactive knowledge exploration."),
-      p(HTML('Explore RCDome at <a href="https://rcdome.org/" target="_blank" rel="noopener">https://rcdome.org/</a>.')),
+      p(HTML(paste0('Explore RCDome at <a href="', RCDOME_PUBLIC_URL, '" target="_blank" rel="noopener">', RCDOME_PUBLIC_URL, '</a>.'))),
       easyClose = TRUE,
       footer = modalButton("Close")
     ))

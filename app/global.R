@@ -406,6 +406,9 @@ if (fingerprint_cache_valid) {
   message("Fingerprint cache saved.")
 }
 
+# ─── Official public URL (single source of truth) ─────────────────────────
+RCDOME_PUBLIC_URL <- "https://rcdome.org/"
+
 # ─── Cite RCDome — single source of bibliographic truth ────────────────────
 # Update ONLY here once the manuscript is published (journal, year, volume, pages, DOI).
 CITATION <- list(
@@ -420,7 +423,7 @@ CITATION <- list(
   article_url = "https://www.biorxiv.org/content/10.64898/2026.10.29.761548v1",
   zenodo_doi  = "10.5281/zenodo.25048951",
   zenodo_concept_doi = "10.5281/zenodo.24090833",
-  website   = "https://rcdome.org/",
+  website   = RCDOME_PUBLIC_URL,
   github    = "https://github.com/BioCancerInformatics/RCDome",
   dataset   = "RCDome unified gene\u2013RCD association matrix (Dataset S1)"
 )

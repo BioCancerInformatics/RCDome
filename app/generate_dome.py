@@ -9,6 +9,7 @@ import pandas as pd, json, os
 from collections import Counter
 
 BASE = os.path.dirname(os.path.abspath(__file__))
+RCDOME_PUBLIC_URL = "https://rcdome.org/"
 v23 = pd.read_csv(os.path.join(BASE, "data", "unified_gene_rcd_matrix_V028.csv"),
                   dtype=str, keep_default_na=False)
 
@@ -325,7 +326,7 @@ landing = """<!DOCTYPE html>
   </div>
 
   <div class="footer">
-    RCDome &middot; https://lbtgenomica.uenf.br/rcdome/ &middot; a multi-database human gene atlas of regulated cell death
+    RCDome &middot; <a href="__URL__" target="_blank" rel="noopener" style="color:inherit;">__URL__</a> &middot; a multi-database human gene atlas of regulated cell death
   </div>
 
 __JS__
@@ -336,7 +337,8 @@ __JS__
 def render(template):
     return (template.replace("__JS__", JS)
                     .replace("__DATA__", json.dumps(DATA, ensure_ascii=False))
-                    .replace("__COUNTS__", json.dumps(counts)))
+                    .replace("__COUNTS__", json.dumps(counts))
+                    .replace("__URL__", RCDOME_PUBLIC_URL))
 
 open(os.path.join(BASE, "www", "dome_prototype.html"), "w", encoding="utf-8").write(render(standalone))
 open(os.path.join(BASE, "www", "landing_page.html"), "w", encoding="utf-8").write(render(landing))
