@@ -592,7 +592,7 @@ mod_board_server <- function(id, board_reactive) {
         return()
       }
       g <- unique(trimws(genes_df$gene_symbol[genes_df$rcd_form_canonical == ent]))
-      updateSelectizeInput(session, "board_gene", choices = c("(all genes)" = "", sort(g)), server = FALSE)
+      updateSelectizeInput(session, "board_gene", choices = c("(all genes)" = "", setNames(sort(g), sort(g)), get_gene_alias_choices(g)), server = FALSE)
     }, ignoreNULL = TRUE)
 
     observeEvent(input$board_gene, {
@@ -600,10 +600,11 @@ mod_board_server <- function(id, board_reactive) {
       ent <- input$board_entity
       if (is.null(gene) || gene == "" || is.null(ent) || ent == "") return()
       if (!ent %in% canonical_pathways) return()
+      gene <- resolve_gene_selection(gene)
       g_ok <- unique(trimws(genes_df$gene_symbol[genes_df$rcd_form_canonical == ent]))
       if (!gene %in% g_ok) {
         showNotification(paste0("Sorry, '", gene, "' is not associated with ", ent, " in the RCDome database."), type = "error")
-        updateSelectizeInput(session, "board_gene", choices = c("(all genes)" = "", sort(g_ok)), server = FALSE)
+        updateSelectizeInput(session, "board_gene", choices = c("(all genes)" = "", setNames(sort(g_ok), sort(g_ok)), get_gene_alias_choices(g_ok)), server = FALSE)
       }
     }, ignoreNULL = TRUE)
 
@@ -643,6 +644,7 @@ mod_board_server <- function(id, board_reactive) {
       gene <- input$board_gene
       if (is.null(gene) || gene == "") gene <- NULL
       if (!is.null(gene)) {
+        gene <- resolve_gene_selection(gene)
         g_ok <- unique(trimws(genes_df$gene_symbol[genes_df$rcd_form_canonical == ent]))
         if (!gene %in% g_ok) {
           showNotification(paste0("Sorry, '", gene, "' is not associated with ", ent, " in the RCDome database."), type = "error")
@@ -750,8 +752,9 @@ mod_board_server <- function(id, board_reactive) {
         ent <- ex$entity
         ctx <- build_entity_context(ent)
         updateSelectInput(session, "board_entity", selected = ent)
+        gene_opts <- sort(unique(genes_df$gene_symbol[genes_df$rcd_form_canonical == ent]))
         updateSelectizeInput(session, "board_gene",
-                             choices = c("(all genes)" = "", sort(unique(genes_df$gene_symbol[genes_df$rcd_form_canonical == ent]))),
+                             choices = c("(all genes)" = "", setNames(gene_opts, gene_opts), get_gene_alias_choices(gene_opts)),
                              server = FALSE)
         board_reactive(list(
           entity = ent,

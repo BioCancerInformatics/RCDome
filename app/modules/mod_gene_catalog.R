@@ -449,7 +449,8 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
     observe({
       df <- get_genes()
       if (nrow(df) == 0) return()
-      updateSelectizeInput(session, "f_gene", choices = sort(unique(df$gene_symbol)))
+      gene_syms <- sort(unique(df$gene_symbol))
+      updateSelectizeInput(session, "f_gene", choices = c(setNames(gene_syms, gene_syms), get_gene_alias_choices(gene_syms)))
       updateSelectizeInput(session, "f_biotype", choices = sort(unique(df$gene_biotype)))
       canon <- sort(unique(df$rcd_form_canonical))
       al <- get_entity_alias_map()
@@ -474,7 +475,10 @@ mod_gene_catalog_server <- function(id, evidence_trail_rv, gene_catalog_entity_r
     filtered_genes <- reactive({
       df <- get_genes()
       if (dedup_flag()) df <- df[!duplicated(paste(df$gene_symbol, df$rcd_form_canonical)), , drop = FALSE]
-      if (!is.null(input$f_gene) && length(input$f_gene) > 0) df <- df[df$gene_symbol %in% input$f_gene, , drop = FALSE]
+      if (!is.null(input$f_gene) && length(input$f_gene) > 0) {
+        sel <- resolve_gene_selection(input$f_gene)
+        df <- df[df$gene_symbol %in% sel, , drop = FALSE]
+      }
       if (!is.null(input$f_biotype) && length(input$f_biotype) > 0) df <- df[df$gene_biotype %in% input$f_biotype, , drop = FALSE]
       if (!is.null(input$f_rcd) && length(input$f_rcd) > 0) {
         sel <- resolve_entity_aliases(input$f_rcd)

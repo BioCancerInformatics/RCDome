@@ -75,6 +75,34 @@ resolve_gene_aliases <- function(tokens) {
   out
 }
 
+# Gene choices for selectize widgets (centralized). Canonical symbols use their
+# own value (plain); aliases use a unique "gene:CANONICAL|ALIAS" value so they
+# never collide with a canonical symbol in the value-keyed selectize store.
+# Restricted to a caller-supplied gene universe (defaults to the whole V028
+# compilation) so a dropdown only offers aliases whose canonical gene is present.
+get_gene_alias_choices <- function(genes = NULL) {
+  al <- get_gene_alias_map()
+  if (length(al) == 0) return(setNames(character(0), character(0)))
+  canon_set <- if (is.null(genes)) unique(genes_df$gene_symbol) else unique(as.character(genes))
+  keep <- unname(al) %in% canon_set
+  al <- al[keep]
+  if (length(al) == 0) return(setNames(character(0), character(0)))
+  setNames(paste0("gene:", unname(al), "|", names(al)), names(al))
+}
+
+# Resolve gene selection values to canonical HGNC symbols (centralized):
+#   "gene:CANONICAL|ALIAS" -> CANONICAL
+#   plain symbol           -> itself
+resolve_gene_selection <- function(vals) {
+  if (is.null(vals) || length(vals) == 0) return(vals)
+  out <- as.character(vals)
+  prefixed <- grepl("^gene:[^|]+\\|[^|]+$", out)
+  if (any(prefixed)) {
+    out[prefixed] <- sub("\\|.*$", "", sub("^gene:", "", out[prefixed]))
+  }
+  out
+}
+
 # Convert Markdown emphasis in ALREADY-ESCAPED text to HTML:
 #   **bold** -> <strong>bold</strong>  (defensive; the prompt forbids bold)
 #   *italic* -> <i>italic</i>          (gene symbols, per the prompt)

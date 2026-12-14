@@ -408,15 +408,7 @@ mod_network_server <- function(
         return(character(0))
       }
       
-      if (startsWith(term, "GENE::")) {
-        
-        return(
-          sub("^GENE::", "", term)
-        )
-        
-      }
-      
-      character(0)
+      resolve_gene_selection(term)
     }
     
     
@@ -425,15 +417,13 @@ mod_network_server <- function(
     observe({
       
       gene_names <- unique(genes_df$name)
-      gene_choices <- setNames(
-        object = paste0("GENE::", gene_names),
-        nm = gene_names
-      )
+      gene_choices <- setNames(gene_names, gene_names)
+      alias_choices <- get_gene_alias_choices(gene_names)
       
       updateSelectizeInput(
         session = session,
         inputId = "gene_search",
-        choices = gene_choices,
+        choices = c(gene_choices, alias_choices),
         server = FALSE,
         selected = character(0)
       )

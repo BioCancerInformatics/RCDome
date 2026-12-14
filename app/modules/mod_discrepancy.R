@@ -152,7 +152,8 @@ mod_discrepancy_server <- function(id, evidence_trail_rv) {
     observe({
       df <- disc_df()
       if (nrow(df) == 0) return()
-      updateSelectizeInput(session, "f_gene", choices = sort(unique(df$gene_symbol)), server = TRUE)
+      gene_syms <- sort(unique(df$gene_symbol))
+      updateSelectizeInput(session, "f_gene", choices = c(setNames(gene_syms, gene_syms), get_gene_alias_choices(gene_syms)), server = TRUE)
       updateSelectizeInput(session, "f_biotype", choices = sort(unique(df$gene_biotype[!is.na(df$gene_biotype) & df$gene_biotype != ""])))
       canon <- sort(unique(df$rcd_form_canonical))
       al <- get_entity_alias_map()
@@ -183,7 +184,10 @@ mod_discrepancy_server <- function(id, evidence_trail_rv) {
       if (nrow(df) == 0) return(integer(0))
       idx <- seq_len(nrow(df))
       # Pair-level filters.
-      if (!is.null(input$f_gene) && length(input$f_gene) > 0) idx <- idx[df$gene_symbol[idx] %in% input$f_gene]
+      if (!is.null(input$f_gene) && length(input$f_gene) > 0) {
+        sel <- resolve_gene_selection(input$f_gene)
+        idx <- idx[df$gene_symbol[idx] %in% sel]
+      }
       if (!is.null(input$f_biotype) && length(input$f_biotype) > 0) idx <- idx[df$gene_biotype[idx] %in% input$f_biotype]
       if (!is.null(input$f_rcd) && length(input$f_rcd) > 0) {
         sel <- resolve_entity_aliases(input$f_rcd)
