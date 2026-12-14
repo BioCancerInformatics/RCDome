@@ -62,17 +62,31 @@ mod_od_compare_server <- function(id) {
     })
 
     output$cmp_notfound <- renderUI({
-      q <- tolower(trimws(input$cmp_search %||% ""))
-      if (nzchar(q)) {
-        ents <- sort(unique(decoder_df$rcd_form))
-        if (!any(grepl(q, tolower(ents), fixed = TRUE))) {
-          tags$div(
-            style = "margin-top:6px; padding:10px 12px; background:#fff7ed; border:1px solid #fdba74; border-radius:8px; color:#9a3412; font-size:14px;",
-            tags$strong("Not found in the RCDome compilation. "),
-            "The RCD form you typed is not among the 53 canonicalized RCDome entities, or it may be misspelled."
-          )
-        }
+      q <- trimws(input$cmp_search %||% "")
+      if (!nzchar(q)) return(NULL)
+      ql <- tolower(q)
+      canon <- sort(unique(decoder_df$rcd_form))
+      al <- get_entity_alias_map()
+      alias_names <- names(al)
+
+      # 1) Canonical entity (typed or partial) → no notification.
+      if (any(grepl(ql, tolower(canon), fixed = TRUE))) return(NULL)
+
+      # 2) Recognized non-canonicalized designation → informational notification.
+      if (any(grepl(ql, tolower(alias_names), fixed = TRUE))) {
+        return(tags$div(
+          style = "margin-top:6px; padding:10px 12px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; color:#1d4ed8; font-size:14px;",
+          tags$strong("Recognized non-canonicalized RCD designation. "),
+          "The designation you entered is recognized by RCDome and has an associated operational definition. However, it is not included among the 53 canonicalized RCD-related entities in the current RCDome compilation."
+        ))
       }
+
+      # 3) Unrecognized, nonexistent, or misspelled → unsuccessful-search notification.
+      tags$div(
+        style = "margin-top:6px; padding:10px 12px; background:#fff7ed; border:1px solid #fdba74; border-radius:8px; color:#9a3412; font-size:14px;",
+        tags$strong("Not found in the RCDome compilation. "),
+        "The RCD designation you entered was not recognized. It may be misspelled or absent from the current RCDome compilation."
+      )
     })
 
     render_field <- function(r, f) {
