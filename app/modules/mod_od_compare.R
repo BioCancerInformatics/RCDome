@@ -45,8 +45,10 @@ mod_od_compare_server <- function(id) {
 
     observe({
       req(exists("decoder_df", inherits = TRUE))
+      canon <- sort(unique(decoder_df$rcd_form))
+      alias_choices <- get_entity_alias_choices()
       updateSelectizeInput(session, "cmp_entities",
-                           choices = sort(unique(decoder_df$rcd_form)), server = FALSE)
+                           choices = c(setNames(canon, canon), alias_choices), server = FALSE)
     })
 
     # ── Reset filters → restore the module to its initial state ─────────────
@@ -178,7 +180,7 @@ mod_od_compare_server <- function(id) {
 
     output$cmp_table <- renderUI({
       req(exists("decoder_df", inherits = TRUE))
-      ents <- input$cmp_entities
+      ents <- resolve_entity_aliases(input$cmp_entities)
       if (is.null(ents) || length(ents) < 2) {
         return(tags$p("Select at least two RCD entities to compare.", style = "color:#a8a29e;"))
       }
@@ -186,7 +188,7 @@ mod_od_compare_server <- function(id) {
     })
 
     output$cmp_download_ui <- renderUI({
-      ents <- input$cmp_entities
+      ents <- resolve_entity_aliases(input$cmp_entities)
       if (is.null(ents) || length(ents) < 2) return(NULL)
       tags$div(style = "margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;",
         downloadButton(ns("cmp_download_xlsx"), "Download Comparison (XLSX)", class = "btn"),
@@ -197,11 +199,11 @@ mod_od_compare_server <- function(id) {
 
     output$cmp_download <- downloadHandler(
       filename = function() {
-        ents <- input$cmp_entities
+        ents <- resolve_entity_aliases(input$cmp_entities)
         paste0("RCDome_Compare_", paste(gsub(" ", "_", ents), collapse = "_"), ".html")
       },
       content = function(file) {
-        ents <- input$cmp_entities
+        ents <- resolve_entity_aliases(input$cmp_entities)
         tbl <- build_cmp_table(ents, input$cmp_mode %||% "all")
         
         # Small RCDome logo (upper right), embedded base64 so the report is standalone.
@@ -229,11 +231,11 @@ mod_od_compare_server <- function(id) {
 
     output$cmp_download_xlsx <- downloadHandler(
       filename = function() {
-        ents <- input$cmp_entities
+        ents <- resolve_entity_aliases(input$cmp_entities)
         paste0("RCDome_Compare_", paste(gsub(" ", "_", ents), collapse = "_"), ".xlsx")
       },
       content = function(file) {
-        ents <- input$cmp_entities
+        ents <- resolve_entity_aliases(input$cmp_entities)
         df <- build_cmp_df(ents)
         df[] <- lapply(df, function(x) {
           if (!is.character(x)) return(x)
@@ -248,11 +250,11 @@ mod_od_compare_server <- function(id) {
 
     output$cmp_download_csv <- downloadHandler(
       filename = function() {
-        ents <- input$cmp_entities
+        ents <- resolve_entity_aliases(input$cmp_entities)
         paste0("RCDome_Compare_", paste(gsub(" ", "_", ents), collapse = "_"), ".csv")
       },
       content = function(file) {
-        ents <- input$cmp_entities
+        ents <- resolve_entity_aliases(input$cmp_entities)
         write.csv(build_cmp_df(ents), file, row.names = FALSE)
       }
     )
