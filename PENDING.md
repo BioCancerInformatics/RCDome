@@ -32,6 +32,14 @@
 | SC1 | **Replace the Scout's original 22-rule v2 runner** (`EVIDENCE_FIRST_RULEBOOK_v2.md`) **with the tuned evidence-first 22-rule runner from the amended V028 manuscript** — required so the Scout's association phase matches the manuscript (3,500 YES / 139 executors / 3,352 regulators / κ 0.756) | pending — design in progress | when Scout Co-Scientist development begins |
 | SC2 | Develop the tuned 22-rule runner into the **Evolution agent** (rule mutation + golden-pair benchmark + overfitting guard) | design-only — no code | after SC1, per `RCDome Scout/CoScout_Design/RCDome_CoScout_Design.md` |
 
+## Cross-cutting engineering contract
+
+- **Propagation contract:** any fix that applies to multiple modules (e.g., permissive
+  alias resolution, canonical/non-canonical RCD forms, gene aliases) MUST be propagated
+  to **all** affected modules in the same change — never left partially applied.
+  Audit checklist: global search, Board, Gene Catalog, Network, Discrepancy, RCD
+  entities (Deep Dive), RCD grid, OD Comparator, Board Q&A gene matcher.
+
 ## Manuscript / publication
 
 | # | Item | Status | Trigger / target |
