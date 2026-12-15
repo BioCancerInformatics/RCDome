@@ -138,11 +138,7 @@ mod_od_server <- function(id) {
         )
       } else {
         alias_banner <- if (is_alias) {
-          tags$div(
-            style = "padding:14px 16px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; color:#1d4ed8; font-size:14px; margin-bottom:10px;",
-            tags$strong("Recognized non-canonicalized RCD designation. "),
-            "The designation you entered is recognized by RCDome and has an associated operational definition. However, it is not included among the 53 canonicalized RCD-related entities in the current RCDome compilation."
-          )
+          build_noncanonical_notification(trimws(input$od_search %||% ""), search_resolution())
         } else NULL
         lv <- entity_level()
         items <- lapply(e, function(x) {

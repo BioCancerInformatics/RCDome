@@ -52,7 +52,7 @@ mod_rcd_entities_ui <- function(id) {
   )
 }
 
-mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
+mod_rcd_entities_server <- function(id, gene_catalog_entity_rv, deep_dive_entity_rv = NULL) {
   moduleServer(id, function(input, output, session) {
     ns <- session$ns
 
@@ -90,6 +90,16 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
       if (ent %in% names(al)) unname(al[[ent]]) else ent
     })
 
+    # External navigation: a non-canonical notification hyperlink (or another
+    # module) may request the Deep Dive for a specific canonical entity.
+    if (!is.null(deep_dive_entity_rv)) {
+      observeEvent(deep_dive_entity_rv(), {
+        ent <- deep_dive_entity_rv()
+        if (is.null(ent) || !nzchar(ent)) return()
+        updateSelectizeInput(session, "entity", selected = ent)
+      }, ignoreNULL = TRUE)
+    }
+
     # Typed-text classification: canonical / alias / unrecognized / empty.
     search_class <- reactive({
       q <- tolower(trimws(input$entity_search %||% ""))
@@ -101,14 +111,22 @@ mod_rcd_entities_server <- function(id, gene_catalog_entity_rv) {
       "unrecognized"
     })
 
+    # Canonical entity(ies) for a recognized non-canonicalized designation.
+    search_canonicals <- reactive({
+      q <- tolower(trimws(input$entity_search %||% ""))
+      if (!nzchar(q)) return(character(0))
+      ents <- entities()
+      if (any(grepl(q, tolower(ents), fixed = TRUE))) return(character(0))
+      al <- alias_map()
+      hits <- names(al)[grepl(q, tolower(names(al)), fixed = TRUE)]
+      if (length(hits) == 0) return(character(0))
+      unique(unname(al[hits]))
+    })
+
     output$entity_notification <- renderUI({
       sc <- search_class()
       if (sc == "alias") {
-        tags$div(
-          style = "margin:6px 0 0; padding:12px 14px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; color:#1d4ed8; font-size:14px;",
-          tags$strong("Recognized non-canonicalized RCD designation. "),
-          "The designation you entered is recognized by RCDome and has an associated operational definition. However, it is not included among the 53 canonicalized RCD-related entities in the current RCDome compilation."
-        )
+        build_noncanonical_notification(trimws(input$entity_search %||% ""), search_canonicals())
       } else if (sc == "unrecognized") {
         tags$div(
           style = "margin:6px 0 0; padding:12px 14px; background:#fff7ed; border:1px solid #fdba74; border-radius:8px; color:#9a3412; font-size:14px;",

@@ -74,11 +74,9 @@ mod_od_compare_server <- function(id) {
 
       # 2) Recognized non-canonicalized designation → informational notification.
       if (any(grepl(ql, tolower(alias_names), fixed = TRUE))) {
-        return(tags$div(
-          style = "margin-top:6px; padding:10px 12px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; color:#1d4ed8; font-size:14px;",
-          tags$strong("Recognized non-canonicalized RCD designation. "),
-          "The designation you entered is recognized by RCDome and has an associated operational definition. However, it is not included among the 53 canonicalized RCD-related entities in the current RCDome compilation."
-        ))
+        hits <- alias_names[grepl(ql, tolower(alias_names), fixed = TRUE)]
+        canon_hits <- unique(unname(al[hits]))
+        return(build_noncanonical_notification(q, canon_hits))
       }
 
       # 3) Unrecognized, nonexistent, or misspelled → unsuccessful-search notification.

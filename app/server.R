@@ -6,6 +6,7 @@ server <- function(input, output, session) {
   # Per-session Evidence Trail state (fixes the cross-session leak)
   evidence_trail_rv <- shiny::reactiveVal(NULL)
   gene_catalog_entity_rv <- shiny::reactiveVal(NULL)
+  deep_dive_entity_rv <- shiny::reactiveVal(NULL)
 
   # ── Anonymous device log (one record per session; informs responsive audit) ──
   observe({
@@ -72,6 +73,13 @@ server <- function(input, output, session) {
     updateSelectizeInput(session, "global_search", selected = character(0))
   }, ignoreNULL = TRUE)
 
+  # ── Non-canonical notification hyperlink → RCD Entity Deep Dive ────────
+  observeEvent(input$navigate_deep_dive, {
+    req(input$navigate_deep_dive)
+    deep_dive_entity_rv(input$navigate_deep_dive)
+    updateTabsetPanel(session, "main_nav", selected = "RCD Entities")
+  }, ignoreNULL = TRUE)
+
   # ── Global not-found pop-up: a value typed into any scroll-down that matches
   #    no option triggers this centered pop-up (value is never added). ──
   observeEvent(input$rcdome_not_found, {
@@ -107,7 +115,7 @@ server <- function(input, output, session) {
   mod_network_server("network", genes_df, evidence_trail_rv)
 
   # ── RCD Entity Definitions (separate sub-module) ─────────────────
-  mod_rcd_entities_server("rcd_entities", gene_catalog_entity_rv)
+  mod_rcd_entities_server("rcd_entities", gene_catalog_entity_rv, deep_dive_entity_rv)
 
   # ── Operational Definitions module ──────────────────────────────
   mod_od_server("od")

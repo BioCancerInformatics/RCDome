@@ -190,3 +190,56 @@ italicize_gene_text <- function(text) {
   }
   out
 }
+
+# ─── Standardized non-canonicalized RCD designation notification ─────────────
+# Single source of truth for the blue informational card. Consumes the
+# authoritative nomenclature mapping (get_entity_alias_map / resolve_entity_aliases)
+# via its `canonical` argument; no hardcoded synonyms. The canonical entity
+# name(s) are rendered as hyperlinks that navigate to the RCD Entity Deep Dive
+# page (server.R observes this top-level input and switches to the RCD Entities tab).
+DEEP_DIVE_NAV_INPUT <- "navigate_deep_dive"
+
+build_noncanonical_notification <- function(entered, canonical) {
+  entered <- as.character(entered)[1]
+  if (is.null(canonical) || length(canonical) == 0) canonical <- character(0)
+  canonical <- unique(as.character(canonical))
+  canonical <- canonical[!is.na(canonical) & nzchar(canonical)]
+
+  canon_link <- function(c) {
+    tags$a(
+      href = "#",
+      onclick = sprintf(
+        "Shiny.setInputValue('%s', '%s', {priority:'event'}); return false;",
+        DEEP_DIVE_NAV_INPUT, gsub("'", "\\'", c, fixed = TRUE)
+      ),
+      style = "color:#1d4ed8; text-decoration:underline; font-weight:700;",
+      c
+    )
+  }
+
+  if (length(canonical) == 0) {
+    body <- tagList("An operational definition is available for ", tags$strong(entered), ".")
+  } else if (length(canonical) == 1) {
+    body <- tagList(
+      "An operational definition is available for ", tags$strong(entered),
+      ", which maps to the canonicalized RCD-related entity ", canon_link(canonical[[1]]), "."
+    )
+  } else {
+    links <- lapply(canonical, canon_link)
+    parts <- list()
+    for (i in seq_along(links)) {
+      if (i > 1) parts[[length(parts) + 1]] <- if (i == length(links)) " and " else ", "
+      parts[[length(parts) + 1]] <- links[[i]]
+    }
+    body <- tagList(
+      "An operational definition is available for ", tags$strong(entered),
+      ", which maps to the canonicalized RCD-related entities ", parts, "."
+    )
+  }
+
+  tags$div(
+    style = "margin:6px 0; padding:12px 14px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; color:#1d4ed8; font-size:14px;",
+    tags$strong("Recognized non-canonicalized RCD designation. "),
+    body
+  )
+}
